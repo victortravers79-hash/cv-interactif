@@ -58,7 +58,7 @@
   }
   launcher.addEventListener('click',()=>{
     panel.hidden=!panel.hidden;launcher.setAttribute('aria-expanded',String(!panel.hidden));
-    launcher.classList.toggle('is-open',!panel.hidden);updateCompact();
+    launcher.classList.toggle('is-open',!panel.hidden);launcher.classList.remove('is-tucked');updateCompact();
     if(!panel.hidden)$('aiQuestion').focus({preventScroll:true});
   });
   $('aiClose').addEventListener('click',()=>closePanel());
@@ -67,6 +67,14 @@
   }));
   narrowScreen.addEventListener?.('change',updateCompact);
   updateCompact();
+  // Sur téléphone, le bouton rond s'efface quand on descend dans la lecture et revient dès qu'on remonte :
+  // il ne couvre jamais durablement une ligne de texte.
+  const phone=window.matchMedia('(max-width:760px)');let lastY=window.scrollY,tuckTick=false;
+  const tuck=()=>{tuckTick=false;const y=window.scrollY,dy=y-lastY;if(Math.abs(dy)<8)return;lastY=y;
+    const hide=phone.matches&&panel.hidden&&dy>0&&y>240&&document.activeElement!==launcher;
+    launcher.classList.toggle('is-tucked',hide);};
+  window.addEventListener('scroll',()=>{if(!tuckTick){tuckTick=true;requestAnimationFrame(tuck);}},{passive:true});
+  phone.addEventListener?.('change',()=>launcher.classList.remove('is-tucked'));
   // Signal d'appel une seule fois par visite (stockage de session du navigateur : ni cookie, ni suivi).
   try{if(sessionStorage.getItem('aiCallSeen'))launcher.classList.add('is-seen');else sessionStorage.setItem('aiCallSeen','1');}catch(e){}
   $('aiReset').addEventListener('click',reset);

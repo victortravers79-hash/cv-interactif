@@ -712,9 +712,9 @@
     @keyframes vt-pop{0%{transform:scale(.85)}60%{transform:scale(1.12)}100%{transform:none}}
 
     /* 1. headline-reveal : la photo se dévoile, puis le texte de l'accueil arrive par étapes (une seule fois). */
-    .intro .profile-photo{animation:vt-unveil .9s var(--ease-in-out) both}
-    .intro .profile-photo img{animation:vt-settle 1.4s var(--ease-out) both}
-    .intro .profile-photo figcaption{animation:vt-fade .4s var(--ease-out) .8s both}
+    .intro .hero-photo{animation:vt-unveil .9s var(--ease-in-out) both}
+    .intro .hero-photo img{animation:vt-settle 1.4s var(--ease-out) both}
+    .intro .hero-id figcaption{animation:vt-fade .4s var(--ease-out) .7s both}
     .intro .hero-entry h1{animation:vt-fade-up .6s var(--ease-out) .15s both}
     .intro .hero-entry h1.is-split{animation:none}
     .hl-line{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
@@ -733,11 +733,10 @@
     @media(min-width:761px){
       /* La frise : l'axe se trace, les colonnes descendent, puis les cartes arrivent étape par étape. */
       .reveal-ready .timeline[data-reveal]:not(.is-revealed){transform:none}
-      .reveal-ready .timeline .tl-axis{border-bottom-color:transparent}
-      .reveal-ready .timeline .tl-axis::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--ink);transform-origin:left center;transition:transform .9s var(--ease-in-out) .15s}
-      .reveal-ready .timeline:not(.is-revealed) .tl-axis::after{transform:scaleX(0)}
-      .reveal-ready .timeline .tl-axis span{transition:opacity .4s var(--ease-out);transition-delay:calc(var(--k,0) * 90ms + .2s)}
-      .reveal-ready .timeline:not(.is-revealed) .tl-axis span{opacity:0}
+      .reveal-ready .timeline .tl-axis-line{transform-origin:left center;transition:transform .9s var(--ease-in-out) .15s}
+      .reveal-ready .timeline:not(.is-revealed) .tl-axis-line{transform:scaleX(0)}
+      .reveal-ready .timeline .tl-when{transition:opacity .4s var(--ease-out);transition-delay:calc(var(--k,0) * 90ms + .2s)}
+      .reveal-ready .timeline:not(.is-revealed) .tl-when{opacity:0}
       .reveal-ready .timeline .tl-cols span+span::before{transform-origin:top center;transition:transform .7s var(--ease-out);transition-delay:calc(var(--k,0) * 90ms + .3s)}
       .reveal-ready .timeline:not(.is-revealed) .tl-cols span+span::before{transform:scaleY(0)}
       .reveal-ready .timeline .tl-item{transition:opacity .45s var(--ease-out),transform .45s var(--ease-out);transition-delay:calc(var(--s) * 90ms + .3s)}
@@ -748,14 +747,13 @@
     /* 3. animated-gallery : les cartes d'une grille entrent en scène l'une après l'autre. */
     @keyframes vt-wipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
     .motion .gallery-enter>*{animation:vt-fade-up .5s var(--ease-out) both;animation-delay:calc(min(var(--i,0),8) * 70ms + 60ms)}
-    .motion .gallery-enter .theme-image{animation:vt-wipe .7s var(--ease-in-out) both;animation-delay:calc(min(var(--i,0),8) * 70ms + 160ms)}
 
     /* 4. micro-interactions : une seule réaction par élément, avec les mêmes durées partout. */
-    .btn,.hero-contact-mail,.hero-contact-chat,.nav-cta,.view-home,.profile-contacts a{transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),scale var(--dur-press) var(--ease-out)}
-    .btn:active:not(:disabled),.hero-contact-mail:active,.hero-contact-chat:active,.nav-cta:active,.view-home:active{scale:.97}
-    @media(prefers-reduced-motion:reduce){.btn:active:not(:disabled),.hero-contact-mail:active,.hero-contact-chat:active,.nav-cta:active,.view-home:active{scale:none}}
+    .btn,.btn-link,.hero-contact-mail,.hero-contact-chat,.hero-contact-phone,.nav-cta,.back-to-cards{transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),scale var(--dur-press) var(--ease-out)}
+    .btn:active:not(:disabled),.hero-contact-mail:active,.hero-contact-chat:active,.nav-cta:active,.back-to-cards:active{scale:.97}
+    @media(prefers-reduced-motion:reduce){.btn:active:not(:disabled),.hero-contact-mail:active,.hero-contact-chat:active,.nav-cta:active,.back-to-cards:active{scale:none}}
     .theme-card,.catalogue-button,.project-card,.journey-card,.proof-figures a{transition:border-color var(--dur-mid) var(--ease-out)}
-    .journey-card strong,.proof-figures a span,.navlinks a,.tl-proofs a,.site-index a,.skill-check{transition:color var(--dur-fast) var(--ease-out),text-decoration-color var(--dur-fast) var(--ease-out)}
+    .journey-card strong,.theme-title,.catalogue-title,.card-title,.proof-figures a span,.navlinks a,.breadcrumb a,.footer-links a,.tl-proofs a,.site-index a,.skill-check{transition:color var(--dur-fast) var(--ease-out),text-decoration-color var(--dur-fast) var(--ease-out)}
     .catalogue-action-arrow,.card-arrow{display:inline-block;transition:transform var(--dur-mid) var(--ease-out)}
     @media(hover:hover){
       .theme-card:hover .catalogue-action-arrow,.catalogue-button:hover .catalogue-action-arrow{transform:translateX(5px)}
@@ -778,7 +776,6 @@
     @keyframes vt-in-left{from{opacity:0;transform:translateX(-28px)}}
     @keyframes vt-out-fade{to{opacity:0}}
     .vt-active .topnav{view-transition-name:vt-nav}
-    @media(min-width:931px){.vt-active .profile{view-transition-name:vt-profile}} /* sur téléphone, le profil fait partie de la page */
     .vt-active #aiLauncher{view-transition-name:vt-launcher}
     .vt-active #aiPanel:not([hidden]){view-transition-name:vt-chat}
     ::view-transition-old(root){animation:vt-out-left .16s var(--ease-in-out) both}
@@ -788,7 +785,7 @@
     html[data-nav-dir="lateral"]::view-transition-old(root){animation-name:vt-out-fade}
     html[data-nav-dir="lateral"]::view-transition-new(root){animation-name:vt-fade}
     ::view-transition-group(vt-title){animation-duration:.32s;animation-timing-function:var(--ease-out)}
-    ::view-transition-group(vt-nav),::view-transition-group(vt-profile),::view-transition-group(vt-launcher),::view-transition-group(vt-chat){animation-duration:var(--dur-slow)}
+    ::view-transition-group(vt-nav),::view-transition-group(vt-launcher),::view-transition-group(vt-chat){animation-duration:var(--dur-slow)}
 
     /* 6. Frise trop large pour l'écran : la suite à droite est signalée (dégradé, flèches, indication). */
     .timeline-shell{position:relative}
@@ -800,10 +797,259 @@
     .timeline-nav button:hover:not(:disabled){border-color:var(--teal);color:var(--teal)}
     .timeline-nav button:disabled{opacity:.35;cursor:default}
     .timeline-nav p{margin:0 0 0 6px;font-size:12.5px;color:var(--slate)}
-    /* Téléphone : l'étiquette de la catégorie reste visible pendant le défilement de la liste. */
-    @media(max-width:760px){.tl-lane h3{top:0;z-index:3;box-shadow:0 0 0 6px var(--paper)}}
 
-    @media print{.reveal-ready [data-reveal],.reveal-ready [data-reveal]>*,.reveal-ready .tl-item,.reveal-ready .tl-axis span{opacity:1!important;transform:none!important}}
+    /* V15 — Une seule identité : une colonne, l'en-tête présente la personne, des filets plutôt que des cadres.
+       Trois styles de boutons (principal, secondaire, lien) ; la flèche « ↗ » signale une page qui s'ouvre ailleurs. */
+    .layout{display:block;min-height:0}
+    .workspace{padding-bottom:0!important}
+    .wrap{width:min(100%,1080px)}
+    .skip-to-content{top:-80px;transform:none}
+    .skip-to-content:focus{top:10px;transform:none}
+
+    /* Boutons. */
+    .btn,.hero-contact-mail,.hero-contact-chat,.back-to-cards{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:11px 20px;border-radius:6px;font:inherit;font-size:14.5px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer;box-shadow:none}
+    .btn-primary,.hero-contact-mail,.navlinks .nav-cta{background:var(--ink);color:#fff;border:1px solid var(--ink)}
+    .btn-primary:hover:not(:disabled),.hero-contact-mail:hover,.navlinks .nav-cta:hover{background:var(--teal);border-color:var(--teal);color:#fff}
+    .btn-secondary,.btn-ghost,.hero-contact-chat,.back-to-cards{background:#fff;color:var(--ink);border:1px solid #aebdca}
+    .btn-secondary:hover,.btn-ghost:hover,.hero-contact-chat:hover,.back-to-cards:hover{background:#fff;border-color:var(--teal);color:var(--teal)}
+    .hero-contact-chat svg,.hero-contact-chat:hover svg{color:var(--teal)}
+    .btn-link,.hero-contact-phone{display:inline-flex;align-items:center;min-height:46px;padding:0;background:none;border:0;color:var(--teal);font-size:14.5px;font-weight:600;text-decoration:underline;text-decoration-color:rgba(13,110,120,.4);text-underline-offset:4px}
+    .btn-link:hover,.hero-contact-phone:hover{color:var(--ink);text-decoration-color:currentColor}
+    .btn:disabled{background:#dbe2e8;border-color:#dbe2e8;color:#5d6f80}
+    .navlinks{gap:20px;font-size:14px}
+    .navlinks .nav-cta{display:inline-flex;align-items:center;min-height:38px;padding:8px 15px;border-radius:6px;font-weight:600}
+
+    /* Fil d'Ariane : une ligne, sous le menu, sur toutes les vues sauf l'accueil. */
+    .breadcrumb{margin:-26px 0 30px;font-size:14px;line-height:1.5;color:var(--slate)}
+    .breadcrumb ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:baseline;row-gap:2px}
+    .breadcrumb li{min-width:0}
+    .breadcrumb li+li::before{content:"/";content:"/" / "";margin:0 10px;color:#93a3b1}
+    .breadcrumb a{color:var(--teal);text-decoration:underline;text-decoration-color:rgba(13,110,120,.35);text-underline-offset:3px}
+    .breadcrumb a:hover{color:var(--ink);text-decoration-color:currentColor}
+    .breadcrumb [aria-current]{color:var(--ink);font-weight:500}
+    #realisations,#formation,#selectionArea,#catalogueExplore,#catalogueDetailRoot{scroll-margin-top:100vh} /* une vue s'ouvre en haut de page, menu et fil d'Ariane visibles */
+
+    /* En-tête : photo, nom et disponibilité à côté du titre. */
+    .hero-top{display:grid;grid-template-columns:minmax(0,1fr) 232px;grid-template-areas:"title id" "desc id" ". id";grid-template-rows:auto auto 1fr;column-gap:64px;align-items:start}
+    .hero-top h1{grid-area:title;margin:0 0 22px}
+    .hero-top .hero-desc{grid-area:desc;margin:0}
+    .hero-id{grid-area:id;margin:6px 0 0}
+    .hero-photo{display:block;aspect-ratio:4/5;overflow:hidden;border-radius:8px;background:#dfe5ea}
+    .hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:49% 38%}
+    .hero-id figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:9px;margin-top:14px}
+    .hero-id strong{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.2;color:var(--ink)}
+    .hero-id .availability{display:flex;align-items:baseline;gap:8px;margin:0;padding:0;font-size:14px;font-weight:500;line-height:1.45;color:#0a5c64;background:none;border:0;border-radius:0}
+    .hero-id .availability:before{flex:none;width:8px;height:8px;background:#1f9d74;transform:translateY(-1px)}
+    @media(max-width:1000px){.hero-top{grid-template-columns:minmax(0,1fr) 190px;column-gap:40px}}
+
+    /* Ce que je peux apporter. */
+    .about{margin:64px 0 0;padding:28px 0 0;border-top:1px solid var(--rule)}
+    .about h2{font-family:var(--serif);font-weight:600;font-size:clamp(24px,2.5vw,32px);line-height:1.2;letter-spacing:-.01em;margin:0 0 14px;color:var(--ink)}
+    .about p{font-size:16px;line-height:1.7;color:var(--slate);max-width:66ch;margin:0 0 14px}
+    .about strong{color:var(--ink);font-weight:600}
+    .about-more summary{cursor:pointer;padding:8px 0;color:var(--teal);font-size:15px;font-weight:600}
+    .about-more summary:hover{color:var(--ink)}
+    .about-more[open] summary{margin-bottom:8px}
+
+    /* Frise : une liste par période. Sur ordinateur, une rangée par catégorie ; sur téléphone, l'ordre chronologique. */
+    .tl-formation,.tl-band-formation,.tl-track-formation{--lane:#2b5797;--lane-fill:#e3ebf6;--lane-text:#1f4a85}
+    .tl-pro,.tl-band-pro,.tl-track-pro{--lane:#0d6e78;--lane-fill:#d7edee;--lane-text:#0a5c64}
+    .tl-perso,.tl-band-perso,.tl-track-perso{--lane:#a0621a;--lane-fill:#f8ebd5;--lane-text:#7a4b0d}
+    .tl-periods,.tl-steps{list-style:none;margin:0;padding:0}
+    .tl-when{margin:0;font-family:var(--serif);font-weight:500;line-height:1.1;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+    .tl-when small{display:block;margin-bottom:5px;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:11.5px;font-weight:600;line-height:1.25;color:var(--teal);white-space:normal}
+    .tl-kind{display:none}
+    @media(min-width:761px){
+      .timeline-grid{display:grid;grid-template-columns:var(--tl-cols);column-gap:var(--tl-gap)}
+      .tl-cols{z-index:0}
+      .tl-periods,.tl-period,.tl-steps{display:contents}
+      .tl-when{grid-row:1;grid-column:var(--c);align-self:end;padding:0 0 10px 2px;font-size:clamp(15px,1.4vw,19px);white-space:nowrap}
+      .tl-axis-line{grid-row:1;grid-column:1/-1;align-self:end;height:2px;margin-bottom:-2px;background:var(--ink)}
+      .tl-band{grid-column:1/-1;margin:18px 0 8px;position:relative;z-index:1}
+      .tl-band span{position:sticky;left:0;display:inline-flex;padding:4px 11px;border-radius:3px;background:var(--lane);color:#fff;font-size:13px;font-weight:600;line-height:1.3}
+      .tl-band-formation{grid-row:2;margin-top:28px}.tl-track-formation{grid-row:3}
+      .tl-band-pro{grid-row:4}.tl-track-pro{grid-row:5}
+      .tl-band-perso{grid-row:6}.tl-track-perso{grid-row:7}
+      .tl-track{grid-column:1/-1;border-top:2px solid var(--lane);background:color-mix(in srgb,var(--lane) 5%,transparent)}
+      .tl-item{grid-column:var(--s)/var(--e);align-self:start;margin:8px 0;position:relative;z-index:1}
+      .tl-item.tl-formation{grid-row:3}.tl-item.tl-pro{grid-row:5}.tl-item.tl-perso{grid-row:7}
+      .tl-kind{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    }
+    @media(max-width:760px){
+      .tl-cols,.tl-axis-line,.tl-band,.tl-track{display:none}
+      .tl-period{margin-top:26px}
+      .tl-period:first-child{margin-top:18px}
+      .tl-when{position:sticky;top:0;z-index:2;padding:10px 0 9px;margin-bottom:10px;border-bottom:2px solid var(--ink);background:var(--paper);font-size:20px}
+      .tl-when small{display:inline;float:right;margin:5px 0 0 10px;font-size:12.5px}
+      .tl-steps{display:flex;flex-direction:column;gap:10px}
+      .tl-item{font-size:13.5px}
+      .tl-kind{display:inline-flex;align-self:flex-start;margin-bottom:5px;padding:2px 8px;border-radius:3px;background:var(--lane);color:#fff;font-size:12px;font-weight:600;line-height:1.4}
+    }
+
+    /* Cartes cliquables : un filet, un titre, une action. Plus d'illustrations ni d'icônes décoratives. */
+    .theme-grid{gap:40px 36px;margin:10px 0 0}
+    .theme-card,.catalogue-button,.project-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;width:100%;height:100%;min-height:0;margin:0;padding:16px 0 0;background:none;border:0;border-top:2px solid var(--ink);border-radius:0;box-shadow:none;overflow:visible;text-align:left;color:var(--ink);transform:none}
+    .theme-card:hover,.catalogue-button:hover,.project-card:hover{border-color:var(--teal);transform:none}
+    .theme-card:hover .theme-title,.catalogue-button:hover .catalogue-title,.project-card:hover .card-title{color:var(--teal)}
+    .project-card:before{display:none}
+    .theme-card .theme-title{margin:0;font-size:23px;line-height:1.25;color:var(--ink)}
+    .theme-card .theme-description{margin:0;font-size:15px;line-height:1.6;color:var(--slate);flex:0 0 auto}
+    .theme-list{display:flex;flex-direction:column;gap:7px;margin:6px 0 4px;width:100%}
+    .theme-list-item{display:block;position:relative;padding-left:16px;font-size:14.5px;line-height:1.45;color:var(--ink)}
+    .theme-list-item::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:1.5px;background:#8798a8}
+    .theme-card .theme-action,.catalogue-action,.card-bottom{width:auto;margin:auto 0 0;padding:6px 0 0;border:0;gap:8px;justify-content:flex-start;color:var(--teal);font-size:14.5px;font-weight:600}
+    .theme-action>span:first-child,.catalogue-action>span:first-child,.card-bottom>span:first-child{text-decoration:underline;text-decoration-color:rgba(13,110,120,.4);text-underline-offset:4px}
+    .catalogue-action-arrow,.card-arrow{text-decoration:none;font-size:16px;background:none;width:auto;height:auto}
+    .catalogue-list{gap:44px 36px}
+    .catalogue-context,.card-tag{font-size:13px;font-weight:500;color:var(--slate);margin:0}
+    .catalogue-title,.card-title{margin:0;font-size:21px;line-height:1.3;color:var(--ink)}
+    .catalogue-summary,.card-preview{margin:0;font-size:15px;line-height:1.65;color:var(--slate);flex:0 0 auto}
+    .card-inner{display:flex;flex-direction:column;gap:10px;min-height:0;width:100%;height:100%}
+    .card-top{width:100%}
+    .project-grid{gap:40px 32px}
+    .catalogue-heading h2,.education-heading h2,.results-head h2{font-size:clamp(28px,3.2vw,40px)}
+    .catalogue-heading p:not(.eyebrow),.education-heading>p:not(.eyebrow),.results-head p{font-size:16px;line-height:1.65;color:var(--slate);max-width:68ch}
+    .catalogue-section,.education-section{padding-top:0}
+
+    /* Sélection par compétences : sans numéros (ce sont des catégories, pas des étapes) ni cadre. */
+    .skill-section{background:none;border:0;padding:0;border-radius:0}
+    .section-heading h2{font-size:clamp(28px,3.2vw,40px);margin:0 0 10px}
+    .section-heading p{font-size:16px;line-height:1.65;color:var(--slate);max-width:68ch}
+    .selection-count{font-size:13px;padding:8px 12px}
+    .skill-category{padding:22px 0 18px;border-top:1px solid var(--rule)}
+    .skill-category h3{font-family:var(--serif);font-weight:600;font-size:19px;color:var(--ink)}
+    .skill-check{font-size:15px;font-weight:500;padding:13px 6px 13px 0;color:var(--ink);border-bottom-color:#e3e8ec}
+    .skill-check.selected{color:var(--teal);font-weight:600}
+    .skill-check input{width:20px;height:20px;flex-basis:20px;accent-color:var(--teal)}
+    .select-footer{border-top-color:var(--rule)}
+    .select-note{font-size:13.5px;line-height:1.6;color:var(--slate);max-width:52ch}
+    .criteria-chip{font-size:13px;background:#e6ecef;border-color:transparent;color:var(--ink)}
+    .coverage{font-size:14px}
+    .prospects{margin-top:44px;padding:24px 0 0;background:none;border:0;border-top:1px solid var(--rule);border-radius:0}
+    .prospects h3{font-family:var(--serif);font-weight:600;font-size:22px}
+    .prospects p,.prospects ul{font-size:15px;line-height:1.65;color:var(--slate)}
+    .result-footer-note{font-size:13px}
+
+    /* Fiche détaillée : plus de cadres dans des cadres ; un texte plus grand ; le tableau des indicateurs prend toute la largeur. */
+    .detail-panel{background:none;border:0;border-radius:0;padding:0}
+    .detail-category{font-size:14px}
+    .detail-panel h2{font-size:clamp(30px,3.4vw,42px);line-height:1.15;margin:8px 0 14px}
+    .detail-lede{font-size:17px;line-height:1.65;color:var(--slate);max-width:68ch;margin:0 0 26px}
+    .matched-line strong{font-size:13px}.matched-line span{font-size:12.5px}
+    .metrics{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;margin:0 0 40px}
+    .metric{padding:12px 0 0;background:none;border:0;border-top:2px solid var(--ink);border-radius:0}
+    .metric b{font-size:clamp(26px,2.3vw,32px);line-height:1.1}
+    .metric span{font-size:14px;line-height:1.5;color:var(--slate);margin-top:6px}
+    .detail-columns{gap:48px;margin:0 0 8px}
+    .detail-panel h3{font-size:17px;font-weight:600;color:var(--ink);margin:0 0 14px}
+    .method-steps{gap:16px}
+    .method-steps li{font-size:15.5px;line-height:1.65;color:var(--slate);padding-left:40px}
+    .method-steps li:before{width:26px;height:26px;font-size:12px}
+    .detail-side{padding-left:32px;gap:22px}
+    .detail-side p{font-size:15px;line-height:1.65;color:var(--slate)}
+    .outcome{padding:18px 20px;border-radius:0 6px 6px 0}
+    .detail-note{font-size:13.5px!important}
+    .research-case,.kpi-framework,.human-evidence{margin:48px 0 0;padding:30px 0 0;background:none;border:0;border-top:1px solid var(--rule);border-radius:0}
+    .research-case-kicker{font-size:14px;margin-bottom:6px}
+    .research-case-heading{margin-bottom:22px}
+    .research-case-heading h3,.kpi-framework-head h3,.human-evidence h3{font-family:var(--serif);font-weight:600;font-size:clamp(23px,2.4vw,29px);line-height:1.25;color:var(--ink);margin:0 0 10px}
+    .research-question{background:none;border-left:3px solid var(--teal);border-radius:0;padding:4px 0 4px 18px;margin:0 0 30px}
+    .research-question strong{font-size:14px}
+    .research-question p{font-size:18px;line-height:1.55;color:var(--ink);margin-top:6px}
+    .research-grid{gap:40px}
+    .research-column h4{font-size:15px;color:var(--teal);margin:0 0 6px}
+    .research-item{padding:16px 0;border-top-color:var(--rule)}
+    .research-item strong{font-size:16.5px;line-height:1.35;color:var(--ink)}
+    .research-item p{font-size:15px;line-height:1.65;color:var(--slate);margin-top:6px}
+    .research-critical{font-size:15px;line-height:1.65}
+    .research-source-note,.kpi-framework-note{font-size:13.5px;line-height:1.6;color:var(--slate)}
+    .kpi-framework-head p{font-size:16px;line-height:1.65;color:var(--slate);max-width:70ch}
+    .kpi-legend{margin:18px 0 20px}
+    .kpi-axes{gap:28px}
+    .kpi-axis{padding:12px 0 0;background:none;border:0;border-top:2px solid var(--ink);border-radius:0}
+    .kpi-axis h4{font-family:var(--serif);font-weight:600;font-size:19px;margin:0 0 4px}
+    .kpi-question{font-size:14px;margin:0 0 12px}
+    .kpi-axis li{font-size:14.5px;line-height:1.45;padding-top:9px;border-top-color:#e3e8ec}
+    .kpi-freq{font-size:11.5px;padding:2px 8px}
+    .human-evidence ul{gap:14px}
+    .human-evidence li{font-size:15px;line-height:1.65;color:var(--slate)}
+    .what-it-means{margin-top:32px;padding:18px 20px;font-size:15px;line-height:1.65;color:var(--ink);background:#e3eff0;border-radius:6px}
+    .detail-photos img{height:280px;border-radius:6px}
+    .detail-photos figcaption{font-size:13px}
+    .detail-end{margin-top:40px;padding-top:24px;gap:12px 22px;align-items:center;border-top-color:var(--rule)}
+    .detail-nav{margin-bottom:26px}
+    .back-to-cards{min-height:40px;padding:8px 14px;font-size:14px}
+    .detail-id{font-size:13px}
+
+    /* Formation : une liste séparée par des filets, comme le reste du site. */
+    .education-list{gap:0}
+    .education-card{grid-template-columns:150px minmax(0,1fr);gap:24px;padding:28px 0;background:none;border:0;border-top:1px solid var(--rule);border-radius:0}
+    .education-featured{border-left:0;padding-left:0}
+    .education-dates{margin-top:3px;font-family:var(--serif);font-weight:500;font-size:17px;color:var(--ink)}
+    .education-card h3{font-size:22px;line-height:1.3;margin:0 0 8px}
+    .education-school{font-size:14px!important;font-weight:600;color:var(--slate)!important}
+    .education-card-body>p.education-modules,.education-card-body>p.education-impact{font-size:15px;line-height:1.7;color:var(--slate)}
+    .education-card-body .education-modules strong,.education-card-body .education-impact strong{color:var(--ink);font-weight:600}
+    .education-card-body .education-impact{border-left-color:#9ecfd3}
+    .education-source,.education-case-link{font-size:14px}
+    .education-case-link{margin-left:18px;color:var(--teal);text-decoration:underline;text-decoration-color:rgba(13,110,120,.4);text-underline-offset:4px}
+    .education-footnote{font-size:13px;border-top:1px solid var(--rule);padding-top:18px}
+
+    /* Contact : sur fond clair, avec les boutons du site. */
+    .contact{display:block;min-height:0;margin:80px 0 0;padding:30px 0 0;overflow:visible;background:none;color:var(--ink);border:0;border-top:2px solid var(--ink);border-radius:0}
+    .contact h2{font-size:clamp(26px,2.8vw,34px);line-height:1.2;margin:0 0 10px;color:var(--ink)}
+    .contact p{font-size:16px;line-height:1.65;color:var(--slate);max-width:62ch;margin:0 0 22px}
+    .contact-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px}
+    .contact .contact-direct{display:flex;flex-wrap:wrap;gap:6px 24px;margin:18px 0 0;font-size:14.5px}
+    .contact-direct a{color:var(--ink);text-decoration:underline;text-decoration-color:#b5c2cc;text-underline-offset:4px}
+    .contact-direct a:hover{color:var(--teal);text-decoration-color:currentColor}
+    #contact{margin-bottom:0;scroll-margin-top:24px}
+
+    /* Pied de page court ; les pages des réalisations restent listées pour les moteurs de recherche. */
+    .site-footer{padding:56px clamp(22px,4.7vw,80px) 104px}
+    .site-footer>.wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 32px;padding-top:20px;border-top:1px solid var(--rule);font-size:14px;color:var(--slate)}
+    .footer-name{margin:0}
+    .footer-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px}
+    .footer-links a,.site-index a{color:var(--teal);text-decoration:underline;text-decoration-color:rgba(13,110,120,.35);text-underline-offset:3px}
+    .footer-links a:hover,.site-index a:hover{color:var(--ink);text-decoration-color:currentColor}
+    .site-index{flex-basis:100%;margin:0;padding:0;border:0}
+    .site-index summary{cursor:pointer;padding:6px 0;color:var(--slate)}
+    .site-index summary:hover{color:var(--ink)}
+    .site-index>p{font-size:14px;margin:10px 0 18px}
+    .site-index>ul{gap:20px 32px}
+    .site-index ul ul{font-size:14px}
+
+    /* Téléphone : menu, puis l'en-tête court (photo, nom, disponibilité), puis le titre. */
+    @media(max-width:760px){
+      .hero-top{grid-template-columns:minmax(0,1fr);grid-template-areas:"id" "title" "desc";grid-template-rows:auto}
+      .hero-id{display:flex;align-items:center;gap:14px;margin:0 0 22px}
+      .hero-photo{flex:0 0 76px;width:76px;aspect-ratio:1/1;border-radius:6px}
+      .hero-id figcaption{margin:0;gap:7px}
+      .hero-id strong{font-size:19px}
+      .hero-id .availability{font-size:13.5px}
+      .theme-grid,.catalogue-list,.project-grid{grid-template-columns:1fr;gap:32px}
+      .detail-columns{gap:28px}
+      .detail-side{padding:24px 0 0;border-left:0;border-top:1px solid var(--rule)}
+      .research-grid{grid-template-columns:1fr;gap:24px}
+      .education-card{grid-template-columns:1fr;gap:6px;padding:22px 0}
+      .education-case-link{margin-left:0;display:flex}
+      .breadcrumb{margin:-14px 0 24px}
+      /* Sur téléphone, le fil se réduit au niveau parent : un seul lien de retour au lieu de trois lignes. */
+      .breadcrumb li:not(:nth-last-child(2)){display:none}
+      .breadcrumb li:nth-last-child(2)::before{content:"← ";content:"← " / "";margin:0;color:var(--teal)}
+      .contact{margin-top:64px}
+      .site-footer{padding:40px 23px 96px}
+    }
+    @media(max-width:480px){
+      h1,.hero-top h1{font-size:31px;line-height:1.15}
+      .hero-desc,.hero-entry .hero-desc{font-size:16px}
+      .site-footer{padding:36px 14px 92px}
+      .breadcrumb{font-size:13.5px}
+      .detail-panel h2{font-size:28px}
+      .contact-actions .btn{flex:1 1 40%}
+    }
+
+    @media print{.reveal-ready [data-reveal],.reveal-ready [data-reveal]>*,.reveal-ready .tl-item,.reveal-ready .tl-when,.reveal-ready .tl-axis-line{opacity:1!important;transform:none!important}}
   </style>
   <link rel="stylesheet" href="chatbot/chat.css">
   <script type="application/ld+json" id="ld-home">
@@ -817,11 +1063,18 @@
     <div class="wrap">
       <nav class="topnav" aria-label="Navigation principale">
         <a class="brand" href="#accueil" data-view-target="home"><span class="brand-mark" aria-hidden="true">VT</span><span>Victor Travers <span style="color:#5d6b7c;font-weight:500">/ CV interactif</span></span></a>
-        <div class="navlinks"><a class="nav-projects" href="#realisations" data-view-target="catalogue">Réalisations</a><a class="nav-formation" href="#formation" data-view-target="formation">Formation</a><a href="cv-victor-travers.pdf" target="_blank" rel="noopener">CV PDF</a><a href="#contact" class="nav-cta">Me contacter ↗</a></div>
+        <div class="navlinks"><a class="nav-projects" href="#realisations" data-view-target="catalogue">Réalisations</a><a class="nav-formation" href="#formation" data-view-target="formation">Formation</a><a href="cv-victor-travers.pdf" target="_blank" rel="noopener">CV PDF</a><a href="#contact" class="nav-cta">Me contacter</a></div>
       </nav>
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Fil d’Ariane" hidden><ol></ol></nav>
       <header class="hero hero-entry" id="accueil" aria-labelledby="welcomeTitle">
-        <h1 id="welcomeTitle">Analyse de performance et marketing des offres : une vision transversale de l’assurance.</h1>
-        <p class="hero-desc">Je recherche dès le <strong>1er janvier 2027</strong> une opportunité en études, marketing des offres ou pilotage transverse en assurance. Mon expérience en sinistres, souscription et marketing m’a appris à croiser indicateurs techniques, besoins sociétaires et réalités de terrain pour éclairer les décisions.</p>
+        <div class="hero-top">
+          <figure class="hero-id">
+            <span class="hero-photo"><img src="assets/portrait-accueil.webp" width="850" height="567" alt="Portrait de Victor Travers en pull noir et lunettes" fetchpriority="high"></span>
+            <figcaption><strong>Victor Travers</strong><span class="availability">Disponible à partir de janvier 2027</span></figcaption>
+          </figure>
+          <h1 id="welcomeTitle">Analyse de performance et marketing des offres en assurance.</h1>
+          <p class="hero-desc">Je recherche dès le <strong>1er janvier 2027</strong> une opportunité en études, marketing des offres ou pilotage transverse en assurance. Mon expérience en sinistres, souscription et marketing m’a donné une vision transversale de l’assurance : j’ai appris à croiser indicateurs techniques, besoins sociétaires et réalités de terrain pour éclairer les décisions.</p>
+        </div>
         <ul class="proof-figures" aria-label="Quelques résultats mesurés">
           <li><a href="#projet-newsletter"><b>60&nbsp;%</b><span>d’ouverture pour ma newsletter de veille, diffusée à 200+ collaborateurs MAIF</span></a></li>
           <li><a href="#projet-social"><b>300 → 4&nbsp;800</b><span>relations LinkedIn en 18 mois, grâce à une ligne éditoriale sur l’assurance</span></a></li>
@@ -842,35 +1095,39 @@
           <div class="timeline-shell"><div class="timeline-scroll" role="region" tabindex="0" aria-label="Frise de mon parcours, de 2016 à 2026">
             <div class="timeline-grid">
               <div class="tl-cols" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-              <div class="tl-axis" aria-hidden="true"><span>2016–2018</span><span>2018–2021</span><span>2021–2022</span><span>2022–2023</span><span>2023–2024</span><span>2024–2026</span><span class="is-last"><small>Disponible en janvier 2027</small>2026</span></div>
-              <section class="tl-lane tl-lane-formation" aria-labelledby="laneFormation">
-                <h3 id="laneFormation">Formation</h3>
-                <ol>
-              <li class="tl-item" style="--s:1;--e:2"><span class="tl-dates">2016–2018</span><strong>DUT GEA</strong><span class="tl-place">IUT de Niort</span><span class="tl-desc">Gestion des entreprises : comptabilité, économie, marketing et droit des affaires.</span></li>
-              <li class="tl-item" style="--s:2;--e:3"><span class="tl-dates">2018–2021</span><strong>Licence de droit des assurances</strong><span class="tl-place">Pôle universitaire de Niort</span><span class="tl-desc">Droit des obligations, contrats d’assurance et initiation à la gestion des sinistres.</span></li>
-              <li class="tl-item" style="--s:3;--e:4"><span class="tl-dates">2021–2022</span><strong>Master 1 de droit des assurances</strong><span class="tl-place">Pôle universitaire de Niort</span><span class="tl-desc">Contrat d’assurance, responsabilité, assurances de dommages et de personnes.</span></li>
-              <li class="tl-item" style="--s:4;--e:5"><span class="tl-dates">2022–2023</span><strong>Master 2 de droit des assurances</strong><span class="tl-place">Pôle universitaire de Niort</span><span class="tl-desc">Année en alternance chez Groupama, conclue par un mémoire.</span><ul class="tl-proofs"><li><a href="#projet-memoire">Mémoire : l’assurabilité des collectivités</a></li></ul></li>
-              <li class="tl-item" style="--s:6;--e:7"><span class="tl-dates">2024–2026</span><strong>Titre RNCP Bac+5, marketing et relation client en assurance</strong><span class="tl-place">IFPASS et ICD Business School</span><span class="tl-desc">En alternance à la MAIF : segmentation, CRM, data marketing et mission conseil.</span><ul class="tl-proofs"><li><a href="#projet-auto">Mission-conseil Auto-Mission</a></li><li><a href="#projet-smart">Challenge S.M.A.R.T., 2e place</a></li></ul></li>
-                </ol>
-              </section>
-              <section class="tl-lane tl-lane-pro" aria-labelledby="lanePro">
-                <h3 id="lanePro">Expériences professionnelles</h3>
-                <ol>
-              <li class="tl-item" style="--s:3;--e:4"><span class="tl-dates">Juin–août 2022</span><strong>Groupama</strong><span class="tl-place">CDD, sinistres auto</span><span class="tl-desc">Déclarations de sinistres auto corporels légers et matériels.</span><ul class="tl-proofs"><li><a href="#projet-claims_groupama">Gestion des sinistres auto</a></li></ul></li>
-              <li class="tl-item" style="--s:4;--e:5"><span class="tl-dates">2022–2023</span><strong>Groupama</strong><span class="tl-place">Alternance, souscription</span><span class="tl-desc">Contrats multirisques et flottes auto des collectivités et associations.</span><ul class="tl-proofs"><li><a href="#projet-underwriting">Souscription des collectivités</a></li></ul></li>
-              <li class="tl-item" style="--s:5;--e:6"><span class="tl-dates">2023–2024</span><strong>MAPA</strong><span class="tl-place">CDD, sinistres corporels</span><span class="tl-desc">Portefeuille de sinistres corporels légers : GAV, auto et responsabilité civile.</span><ul class="tl-proofs"><li><a href="#projet-claims_mapa">Suivi des dossiers corporels</a></li></ul></li>
-              <li class="tl-item" style="--s:6;--e:7"><span class="tl-dates">2024–2026</span><strong>MAIF</strong><span class="tl-place">Alternance, marketing des offres IARD</span><span class="tl-desc">Analyse de portefeuille, études de marché et veille pour faire évoluer les offres.</span><ul class="tl-proofs"><li><a href="#projet-studies">Benchmarks des offres</a></li><li><a href="#projet-portfolio">Analyse de portefeuille</a></li><li><a href="#projet-newsletter">Newsletter de veille</a></li></ul></li>
-              <li class="tl-item" style="--s:7;--e:8"><span class="tl-dates">Sept.–déc. 2026</span><strong>MAIF VIE</strong><span class="tl-place">CDD, assurance de personnes</span><span class="tl-desc">Opérations et sinistres en assurance de personnes, règles fiscales comprises.</span><ul class="tl-proofs"><li><a href="#projet-claims_life">Clauses bénéficiaires</a></li></ul></li>
-                </ol>
-              </section>
-              <section class="tl-lane tl-lane-perso" aria-labelledby="lanePerso">
-                <h3 id="lanePerso">Projets et engagement</h3>
-                <ol>
-              <li class="tl-item" style="--s:3;--e:5"><span class="tl-dates">2021–2023</span><strong>Rotaract Niort</strong><span class="tl-place">Vice-président</span><span class="tl-desc">Organisation de six actions associatives avec une équipe de bénévoles.</span><ul class="tl-proofs"><li><a href="#projet-rotaract">Coordination de 11 bénévoles</a></li></ul></li>
-              <li class="tl-item is-open" style="--s:6;--e:7"><span class="tl-dates">Depuis 2025</span><strong>Communauté LinkedIn de l’assurance</strong><span class="tl-place">Projet personnel</span><span class="tl-desc">Ligne éditoriale sur les risques, la réglementation et le marketing.</span><ul class="tl-proofs"><li><a href="#projet-social">De 300 à 4 800 relations</a></li></ul></li>
-              <li class="tl-item is-open" style="--s:7;--e:8"><span class="tl-dates">Depuis juillet 2026</span><strong>Outil de veille stratégique avec l’IA</strong><span class="tl-place">Projet personnel</span><span class="tl-desc">Des sources assurance transformées en synthèses et en contenus.</span><ul class="tl-proofs"><li><a href="#projet-automation">Make, IA et WordPress</a></li></ul></li>
-                </ol>
-              </section>
+              <div class="tl-axis-line" aria-hidden="true"></div>
+              <div class="tl-band tl-band-formation" aria-hidden="true"><span>Formation</span></div><div class="tl-track tl-track-formation" aria-hidden="true"></div>
+              <div class="tl-band tl-band-pro" aria-hidden="true"><span>Expériences professionnelles</span></div><div class="tl-track tl-track-pro" aria-hidden="true"></div>
+              <div class="tl-band tl-band-perso" aria-hidden="true"><span>Projets et engagement</span></div><div class="tl-track tl-track-perso" aria-hidden="true"></div>
+              <ol class="tl-periods">
+                <li class="tl-period" style="--c:1"><h3 class="tl-when">2016–2018</h3><ul class="tl-steps">
+                  <li class="tl-item tl-formation" style="--s:1;--e:2"><span class="tl-kind">Formation</span><span class="tl-dates">2016–2018</span><strong>DUT GEA</strong><span class="tl-place">IUT de Niort</span><span class="tl-desc">Gestion des entreprises : comptabilité, économie, marketing et droit des affaires.</span></li>
+                </ul></li>
+                <li class="tl-period" style="--c:2"><h3 class="tl-when">2018–2021</h3><ul class="tl-steps">
+                  <li class="tl-item tl-formation" style="--s:2;--e:3"><span class="tl-kind">Formation</span><span class="tl-dates">2018–2021</span><strong>Licence de droit des assurances</strong><span class="tl-place">Pôle universitaire de Niort</span><span class="tl-desc">Droit des obligations, contrats d’assurance et initiation à la gestion des sinistres.</span></li>
+                </ul></li>
+                <li class="tl-period" style="--c:3"><h3 class="tl-when">2021–2022</h3><ul class="tl-steps">
+                  <li class="tl-item tl-formation" style="--s:3;--e:4"><span class="tl-kind">Formation</span><span class="tl-dates">2021–2022</span><strong>Master 1 de droit des assurances</strong><span class="tl-place">Pôle universitaire de Niort</span><span class="tl-desc">Contrat d’assurance, responsabilité, assurances de dommages et de personnes.</span></li>
+                  <li class="tl-item tl-pro" style="--s:3;--e:4"><span class="tl-kind">Expérience professionnelle</span><span class="tl-dates">Juin–août 2022</span><strong>Groupama</strong><span class="tl-place">CDD, sinistres auto</span><span class="tl-desc">Déclarations de sinistres auto corporels légers et matériels.</span><ul class="tl-proofs"><li><a href="#projet-claims_groupama">Gestion des sinistres auto</a></li></ul></li>
+                  <li class="tl-item tl-perso" style="--s:3;--e:5"><span class="tl-kind">Projet et engagement</span><span class="tl-dates">2021–2023</span><strong>Rotaract Niort</strong><span class="tl-place">Vice-président</span><span class="tl-desc">Organisation de six actions associatives avec une équipe de bénévoles.</span><ul class="tl-proofs"><li><a href="#projet-rotaract">Coordination de 11 bénévoles</a></li></ul></li>
+                </ul></li>
+                <li class="tl-period" style="--c:4"><h3 class="tl-when">2022–2023</h3><ul class="tl-steps">
+                  <li class="tl-item tl-formation" style="--s:4;--e:5"><span class="tl-kind">Formation</span><span class="tl-dates">2022–2023</span><strong>Master 2 de droit des assurances</strong><span class="tl-place">Pôle universitaire de Niort</span><span class="tl-desc">Année en alternance chez Groupama, conclue par un mémoire.</span><ul class="tl-proofs"><li><a href="#projet-memoire">Mémoire : l’assurabilité des collectivités</a></li></ul></li>
+                  <li class="tl-item tl-pro" style="--s:4;--e:5"><span class="tl-kind">Expérience professionnelle</span><span class="tl-dates">2022–2023</span><strong>Groupama</strong><span class="tl-place">Alternance, souscription</span><span class="tl-desc">Contrats multirisques et flottes auto des collectivités et associations.</span><ul class="tl-proofs"><li><a href="#projet-underwriting">Souscription des collectivités</a></li></ul></li>
+                </ul></li>
+                <li class="tl-period" style="--c:5"><h3 class="tl-when">2023–2024</h3><ul class="tl-steps">
+                  <li class="tl-item tl-pro" style="--s:5;--e:6"><span class="tl-kind">Expérience professionnelle</span><span class="tl-dates">2023–2024</span><strong>MAPA</strong><span class="tl-place">CDD, sinistres corporels</span><span class="tl-desc">Portefeuille de sinistres corporels légers : GAV, auto et responsabilité civile.</span><ul class="tl-proofs"><li><a href="#projet-claims_mapa">Suivi des dossiers corporels</a></li></ul></li>
+                </ul></li>
+                <li class="tl-period" style="--c:6"><h3 class="tl-when">2024–2026</h3><ul class="tl-steps">
+                  <li class="tl-item tl-formation" style="--s:6;--e:7"><span class="tl-kind">Formation</span><span class="tl-dates">2024–2026</span><strong>Titre RNCP Bac+5, marketing et relation client en assurance</strong><span class="tl-place">IFPASS et ICD Business School</span><span class="tl-desc">En alternance à la MAIF : segmentation, CRM, data marketing et mission conseil.</span><ul class="tl-proofs"><li><a href="#projet-auto">Mission-conseil Auto-Mission</a></li><li><a href="#projet-smart">Challenge S.M.A.R.T., 2e place</a></li></ul></li>
+                  <li class="tl-item tl-pro" style="--s:6;--e:7"><span class="tl-kind">Expérience professionnelle</span><span class="tl-dates">2024–2026</span><strong>MAIF</strong><span class="tl-place">Alternance, marketing des offres IARD</span><span class="tl-desc">Analyse de portefeuille, études de marché et veille pour faire évoluer les offres.</span><ul class="tl-proofs"><li><a href="#projet-studies">Benchmarks des offres</a></li><li><a href="#projet-portfolio">Analyse de portefeuille</a></li><li><a href="#projet-newsletter">Newsletter de veille</a></li></ul></li>
+                  <li class="tl-item tl-perso is-open" style="--s:6;--e:7"><span class="tl-kind">Projet et engagement</span><span class="tl-dates">Depuis 2025</span><strong>Communauté LinkedIn de l’assurance</strong><span class="tl-place">Projet personnel</span><span class="tl-desc">Ligne éditoriale sur les risques, la réglementation et le marketing.</span><ul class="tl-proofs"><li><a href="#projet-social">De 300 à 4 800 relations</a></li></ul></li>
+                </ul></li>
+                <li class="tl-period" style="--c:7"><h3 class="tl-when"><small>Disponible en janvier 2027</small>2026</h3><ul class="tl-steps">
+                  <li class="tl-item tl-pro" style="--s:7;--e:8"><span class="tl-kind">Expérience professionnelle</span><span class="tl-dates">Sept.–déc. 2026</span><strong>MAIF VIE</strong><span class="tl-place">CDD, assurance de personnes</span><span class="tl-desc">Opérations et sinistres en assurance de personnes, règles fiscales comprises.</span><ul class="tl-proofs"><li><a href="#projet-claims_life">Clauses bénéficiaires</a></li></ul></li>
+                  <li class="tl-item tl-perso is-open" style="--s:7;--e:8"><span class="tl-kind">Projet et engagement</span><span class="tl-dates">Depuis juillet 2026</span><strong>Outil de veille stratégique avec l’IA</strong><span class="tl-place">Projet personnel</span><span class="tl-desc">Des sources assurance transformées en synthèses et en contenus.</span><ul class="tl-proofs"><li><a href="#projet-automation">Make, IA et WordPress</a></li></ul></li>
+                </ul></li>
+              </ol>
             </div>
           </div></div>
           <p class="timeline-foot">Une colonne par étape du parcours ; les dates exactes figurent sur chaque carte. Réalisation transversale à toutes ces expériences : <a href="#projet-regulation">pratique contractuelle et réglementaire</a>. <a href="#formation" data-view-target="formation">Détail de mes formations</a>.</p>
@@ -882,6 +1139,13 @@
           <p>Sur le contrat Auto-Mission, j’ai rapproché rentabilité, sinistralité, portefeuille et retours des métiers. J’ai formulé des recommandations et conçu des KPI, repris par le chargé de marketing mobilité pour construire le futur dispositif de pilotage du contrat.</p>
           <a class="btn btn-primary" href="#projet-auto">Lire l’étude de cas Auto-Mission</a>
         </article>
+
+        <section class="about" aria-labelledby="aboutHeading" data-reveal>
+          <h2 id="aboutHeading">Ce que je peux apporter à votre équipe</h2>
+          <p>Je suis diplômé en <strong>marketing et droit des assurances</strong>, avec deux années au marketing des offres de la MAIF. Je souhaite mobiliser ce double regard dans des missions d’analyse de performance, de marketing des offres, d’études ou de pilotage transverse en assurance, sans renoncer à ma compétence juridique.</p>
+          <p>Mon parcours m’a conduit de la <strong>gestion des sinistres</strong> à la <strong>souscription</strong>, puis au <strong>marketing des offres</strong>, avec également une expérience en assurance de personnes. J’y ai appris à regarder les sujets sous plusieurs angles : les garanties, la réglementation, les réalités opérationnelles et les attentes des assurés.</p>
+          <details class="about-more"><summary>En savoir plus sur mon parcours et ma méthode</summary><p>Un échange avec un assuré confronté à un moment difficile m’a particulièrement marqué. Il m’a rappelé qu’au-delà des garanties, l’assurance doit être compréhensible et utile lorsqu’on en a besoin. Cette conviction nourrit mon intérêt pour les parcours clients.</p><p>En parallèle, j’ai construit des projets de veille stratégique, de production de contenus et d’automatisation. J’aime <strong>analyser un sujet, confronter les points de vue et transformer les constats en pistes d’amélioration</strong>.</p><p>Ce site vous laisse partir de vos critères de recrutement. Vous découvrirez des réalisations documentées et, pour chacune, ce qu’elles peuvent vous apprendre sur ma façon de travailler.</p><p>Je recherche un environnement où la qualité de l’analyse, la coopération entre métiers et la compréhension des contraintes techniques permettent de prendre de meilleures décisions. Je préfère distinguer clairement les résultats obtenus des recommandations formulées ou des pistes encore à approfondir.</p></details>
+        </section>
 
         <nav class="journey-grid" aria-label="Explorer le portfolio" data-reveal>
           <a class="journey-card" href="#realisations" data-view-target="catalogue">
@@ -897,7 +1161,6 @@
         </nav>
       </header>
       <section class="skill-section" id="selectionArea" aria-labelledby="skills-title" hidden>
-        <div class="view-switch"><a href="#accueil" data-view-target="home" class="view-home">← Changer de mode d'exploration</a><span class="view-label">Parcours personnalisé</span></div>
         <div class="section-heading"><div><h2 id="skills-title">Quelles compétences recherchez-vous&nbsp;?</h2><p>Vous pouvez cocher plusieurs critères, même dans des domaines différents. Je sélectionnerai trois expériences concrètes qui illustrent au mieux les compétences recherchées.</p></div><span class="selection-count" id="selectionCount" aria-live="polite">0 sélection</span></div>
         <form id="skillForm">
           <div id="skillGroups"></div>
@@ -911,17 +1174,15 @@
         <div id="resultsRoot"></div>
       </section>
       <section class="catalogue-section" id="realisations" aria-labelledby="catalogueHeading" hidden>
-        <div class="view-switch"><a href="#accueil" data-view-target="home" class="view-home">← Changer de mode d'exploration</a><span class="view-label">Exploration libre</span></div>
         <div id="catalogueLanding">
           <div class="catalogue-heading">
             
             <h2 id="catalogueHeading">Quelle thématique souhaitez-vous explorer&nbsp;?</h2>
-            <p>Choisissez un domaine pour consulter uniquement les réalisations correspondantes. Vous pourrez revenir à tout moment aux quatre thématiques.</p>
+            <p>Choisissez un domaine pour consulter uniquement les réalisations correspondantes. Chaque réalisation distingue ce que j’ai produit, ce que les équipes ont repris et ce qui reste au stade de la recommandation.</p>
           </div>
           <div class="theme-grid" id="themeGrid" aria-label="Thématiques de mes expériences et projets"></div>
         </div>
         <div id="catalogueExplore" hidden>
-          <div class="view-switch"><a href="#realisations" data-view-target="catalogue" class="view-home">← Choisir une autre thématique</a><span class="view-label">Expériences et projets</span></div>
           <div class="catalogue-heading">
             
             <h2 id="themeHeading" tabindex="-1"></h2>
@@ -932,7 +1193,6 @@
         </div>
       </section>
       <section class="education-section" id="formation" aria-labelledby="educationHeading" hidden>
-        <div class="view-switch"><a href="#accueil" data-view-target="home" class="view-home">← Changer de mode d'exploration</a><span class="view-label">Formation</span></div>
         <header class="education-heading">
           <h2 id="educationHeading" tabindex="-1">Mon parcours de formation</h2>
           <p>Un cursus initial en gestion puis en droit des assurances, complété par deux formations de niveau Bac+5 : un Master de droit des assurances et un titre RNCP spécialisé dans le marketing et la relation client en assurance.</p>
@@ -944,40 +1204,26 @@
         <p class="education-footnote">Intitulés, établissements et années repris de mon CV PDF. Les matières sont résumées à partir des programmes publics des établissements, qui ont pu évoluer depuis mes années d’études. Les apports décrivent la manière dont ces connaissances éclairent mon parcours ; ils ne constituent pas des responsabilités professionnelles supplémentaires. Le titre RNCP est distinct du diplôme national de master.</p>
       </section>
       <section class="contact" id="contact" aria-labelledby="contactHeading">
-        <img src="assets/portrait-contact.webp" width="650" height="975" alt="Victor Travers en veste marron devant un bâtiment" loading="lazy">
-        <div class="contact-body">
-          
-          <h2 id="contactHeading">Un besoin à discuter&nbsp;?</h2>
-          <p>Si une expérience fait écho à votre poste, je serais heureux d'en parler et de vous expliquer comment je pourrais contribuer à votre équipe.</p>
-          <div class="contact-links"><a href="mailto:victortravers79@gmail.com?subject=%C3%89change%20professionnel%20-%20Victor%20Travers">M’écrire</a><a href="tel:+33669230303">M’appeler</a><a href="https://www.linkedin.com/in/victor-travers" class="tertiary" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
-        </div>
+        <h2 id="contactHeading">Un besoin à discuter&nbsp;?</h2>
+        <p>Si une expérience fait écho à votre poste, je serais heureux d’en parler et de vous expliquer comment je pourrais contribuer à votre équipe.</p>
+        <div class="contact-actions"><a class="btn btn-primary" href="mailto:victortravers79@gmail.com?subject=%C3%89change%20professionnel%20-%20Victor%20Travers">M’écrire</a><a class="btn btn-secondary" href="tel:+33669230303">M’appeler</a><a class="btn-link" href="https://www.linkedin.com/in/victor-travers" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
+        <p class="contact-direct"><a href="mailto:victortravers79@gmail.com">victortravers79@gmail.com</a><a href="tel:+33669230303">06 69 23 03 03</a></p>
       </section>
-      <nav class="site-index" aria-labelledby="siteIndexTitle">
-        <h2 id="siteIndexTitle">Chaque réalisation a sa page</h2>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-name">Victor Travers, analyse de performance et marketing des offres en assurance</p>
+      <ul class="footer-links"><li><a href="#realisations" data-view-target="catalogue">Réalisations</a></li><li><a href="#formation" data-view-target="formation">Formation</a></li><li><a href="cv-victor-travers.pdf" target="_blank" rel="noopener">CV PDF ↗</a></li><li><a href="https://www.linkedin.com/in/victor-travers" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li></ul>
+      <details class="site-index">
+        <summary>Les 14 réalisations, une page chacune</summary>
         <p>Une adresse dédiée par réalisation, à partager ou à consulter sans le portfolio interactif. <a href="realisations/">Vue d’ensemble des 14 réalisations</a>.</p>
         <!-- pages-statiques:début -->
           <ul><li><span>Marketing, études et communication</span><ul><li><a href="realisations/benchmarks-etudes-de-marche-assurance/">Benchmarks pour éclairer l’évolution des offres</a></li><li><a href="realisations/analyse-de-portefeuille-sinistralite/">Analyse de portefeuille, sinistralité et usages clients</a></li><li><a href="realisations/mission-conseil-auto-mission-maif/">Auto-Mission : diagnostiquer la performance et concevoir des indicateurs de pilotage</a></li><li><a href="realisations/newsletter-de-veille-assurance/">Concevoir et diffuser une newsletter de veille à plus de 200 collaborateurs</a></li><li><a href="realisations/reseau-linkedin-assurance/">Développer un réseau LinkedIn de 300 à 4 800 relations</a></li></ul></li><li><span>Souscription &amp; Gestion de sinistres</span><ul><li><a href="realisations/souscription-collectivites-associations/">Analyser les risques et gérer les contrats des collectivités et associations</a></li><li><a href="realisations/sinistres-corporels-mapa/">Gérer un portefeuille de sinistres corporels et accompagner les assurés</a></li><li><a href="realisations/sinistres-auto-groupama/">Traiter les déclarations de sinistres automobiles et conseiller les assurés</a></li><li><a href="realisations/assurance-de-personnes-clauses-beneficiaires/">Instruire des dossiers en assurance de personnes et gérer les clauses bénéficiaires</a></li></ul></li><li><span>Droit des assurances et marchés publics</span><ul><li><a href="realisations/memoire-assurabilite-collectivites/">Étudier l’assurabilité des collectivités dans les marchés publics</a></li><li><a href="realisations/pratique-contractuelle-reglementaire/">Appliquer les règles contractuelles en souscription et assurance de personnes</a></li></ul></li><li><span>Innovation, projets et engagement</span><ul><li><a href="realisations/veille-strategique-ia-make/">Automatiser la veille stratégique en assurance avec Make et l’IA</a></li><li><a href="realisations/challenge-smart-education-financiere/">Concevoir une solution d’éducation financière — 2e au Challenge S.M.A.R.T.</a></li><li><a href="realisations/engagement-associatif-rotaract/">Coordonner 11 bénévoles et contribuer à six actions associatives</a></li></ul></li></ul>
           <!-- pages-statiques:fin -->
-      </nav>
+      </details>
     </div>
-  </main>
-  <aside class="profile" aria-label="Présentation de Victor Travers">
-    <div class="profile-top">
-      <figure class="profile-photo"><img src="assets/portrait-accueil.webp" width="850" height="567" alt="Portrait de Victor Travers en pull noir et lunettes"><figcaption>À propos de moi</figcaption></figure>
-      <div class="profile-heading"><h2>Victor Travers</h2><p class="profile-role">Analyse de performance, marketing des offres et droit des assurances</p><span class="availability">Disponible à partir de janvier 2027</span></div>
-    </div>
-    <div class="profile-story">
-      <div class="profile-divider"></div>
-      <h3>Ce que je peux apporter à votre équipe</h3>
-      <p>Je suis diplômé en <strong>marketing et droit des assurances</strong>, avec deux années au marketing des offres de la MAIF. Je souhaite mobiliser ce double regard dans des missions d’analyse de performance, de marketing des offres, d’études ou de pilotage transverse en assurance, sans renoncer à ma compétence juridique.</p>
-      <p>Mon parcours m’a conduit de la <strong>gestion des sinistres</strong> à la <strong>souscription</strong>, puis au <strong>marketing des offres</strong>, avec également une expérience en assurance de personnes. J’y ai appris à regarder les sujets sous plusieurs angles : les garanties, la réglementation, les réalités opérationnelles et les attentes des assurés.</p>
-    </div>
-    <details class="profile-more"><summary>En savoir plus sur mon parcours et ma méthode</summary><p>Un échange avec un assuré confronté à un moment difficile m’a particulièrement marqué. Il m’a rappelé qu’au-delà des garanties, l’assurance doit être compréhensible et utile lorsqu’on en a besoin. Cette conviction nourrit mon intérêt pour les parcours clients.</p><p>En parallèle, j’ai construit des projets de veille stratégique, de production de contenus et d’automatisation. J’aime <strong>analyser un sujet, confronter les points de vue et transformer les constats en pistes d’amélioration</strong>.</p><p>Ce site vous laisse partir de vos critères de recrutement. Vous découvrirez des réalisations documentées et, pour chacune, ce qu’elles peuvent vous apprendre sur ma façon de travailler.</p><p>Je recherche un environnement où la qualité de l’analyse, la coopération entre métiers et la compréhension des contraintes techniques permettent de prendre de meilleures décisions. Je préfère distinguer clairement les résultats obtenus des recommandations formulées ou des pistes encore à approfondir.</p></details>
-    <div class="profile-divider"></div>
-    <div class="profile-facts"><div class="profile-fact"><b>2 ans</b><span>marketing des offres MAIF</span></div><div class="profile-fact"><a class="profile-formation-link" href="#formation" data-view-target="formation"><b>Double Bac+5</b><span>marketing et droit des assurances</span><span class="profile-formation-cta">Voir mon cursus</span></a></div><div class="profile-fact"><b>3 regards</b><span>marketing, souscription, sinistres</span></div></div>
-    <div class="profile-contacts"><a href="cv-victor-travers.pdf" target="_blank" rel="noopener">Consulter mon CV PDF ↗</a><a href="mailto:victortravers79@gmail.com">✉ victortravers79@gmail.com</a><a href="tel:+33669230303">☎ 06 69 23 03 03</a></div>
-    <p class="profile-small">Chaque réalisation distingue ce que j’ai produit, ce que les équipes ont repris et ce qui reste au stade de la recommandation.</p>
-  </aside>
+  </footer>
 </div>
 <button class="ai-launcher" id="aiLauncher" type="button" aria-haspopup="dialog" aria-controls="aiPanel" aria-expanded="false" aria-label="Ouvrir le chatbot IA pour poser des questions sur mon parcours">
   <span class="ai-launch-icon" aria-hidden="true">
@@ -987,7 +1233,6 @@
     </svg>
   </span>
   <span class="ai-launch-copy"><strong>Chatbot IA</strong><small>Posez vos questions sur mon parcours</small></span>
-  <span class="ai-launch-arrow" aria-hidden="true">↗</span>
 </button>
 <section class="ai-panel" id="aiPanel" role="dialog" aria-modal="false" aria-labelledby="aiTitle" hidden>
   <header class="ai-head"><div><strong id="aiTitle">Chatbot IA · Mon parcours professionnel</strong><small>Réponses générées par IA à partir de mes expériences documentées</small></div><button type="button" class="ai-close" id="aiClose" aria-label="Fermer l’assistant">×</button></header>
@@ -1027,6 +1272,12 @@
     {slug:'innovation',name:'Innovation, projets et engagement',icon:'automation',description:'Mes projets de veille automatisée, mon expérience du Challenge S.M.A.R.T. et mon engagement associatif.',ids:['automation','smart','rotaract']}
   ];
   let activeResults=null,activeButton=null;
+  // Libellés courts des réalisations, repris des liens de la frise : cartes de thématique et fil d'Ariane.
+  const shortLabels={studies:'Benchmarks des offres',portfolio:'Analyse de portefeuille',auto:'Mission-conseil Auto-Mission',newsletter:'Newsletter de veille',social:'Réseau LinkedIn de 300 à 4 800 relations',underwriting:'Souscription des collectivités',claims_mapa:'Sinistres corporels chez MAPA',claims_groupama:'Sinistres auto chez Groupama',claims_life:'Clauses bénéficiaires chez MAIF VIE',memoire:'Mémoire : l’assurabilité des collectivités',regulation:'Pratique contractuelle et réglementaire',automation:'Veille stratégique avec Make et l’IA',smart:'Challenge S.M.A.R.T., 2e place',rotaract:'Coordination de 11 bénévoles au Rotaract'};
+  const shortLabel=p=>shortLabels[p.id]||p.shortTitle||p.title;
+  // Fiche ouverte dans chaque parcours : sert au fil d'Ariane et au retour vers la liste.
+  const openDetail={catalogue:null,selection:null};
+  const breadcrumb=$('breadcrumb');
   const contributionHints={marketResearch:'structurer des études de marché et des benchmarks ciblés',dataAnalysis:'documenter les arbitrages à partir des données de portefeuille et des indicateurs disponibles',offerStrategy:'préparer des diagnostics et des recommandations d’évolution d’offres',customerJourney:'confronter les parcours clients aux retours des équipes de gestion et de souscription',contractLaw:'analyser les contrats et les garanties dans le cadre du poste',regulatory:'contribuer à une veille juridique et à l’analyse de ses impacts opérationnels',publicProc:'étudier les cahiers des charges et les enjeux assurantiels des appels d’offres',riskUnderwriting:'apporter une expérience concrète de l’analyse des risques et du suivi des contrats IARD',claimsLife:'relier la gestion des sinistres à la qualité de l’accompagnement des assurés',lifeContract:'contribuer aux analyses contractuelles et aux opérations en assurance de personnes',watch:'organiser et partager une veille sectorielle exploitable',cross:'mettre en dialogue les besoins et les contraintes de plusieurs métiers',editorial:'produire des contenus utiles aux professionnels et suivre leur diffusion',automation:'concevoir et faire évoluer un processus de veille outillé'};
   function el(tag,klass,content){const n=document.createElement(tag);if(klass)n.className=klass;if(content!==undefined&&content!==null)n.textContent=content;return n;}
   function goTo(node){node.scrollIntoView({block:'start',behavior:instantScroll?'instant':window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
@@ -1081,6 +1332,7 @@
   }
   function showCatalogueState(){
     const group=groupForHash(window.location.hash);
+    openDetail.catalogue=null;catalogueHeadingFor(false);
     catalogueLanding.hidden=!!group;
     catalogueExplore.hidden=!group;
     catalogueRoot.hidden=false;
@@ -1093,6 +1345,8 @@
       showDetail(requestedProof,null,'catalogue');
     }
   }
+  // Une fiche ouverte depuis une thématique devient sa propre page : le titre de la thématique est masqué.
+  function catalogueHeadingFor(detailOpen){const heading=catalogueExplore.querySelector('.catalogue-heading');if(heading)heading.hidden=detailOpen;}
   function setView(view,focus=false){
     if(!Object.prototype.hasOwnProperty.call(viewHashes,view))return;
     const depth=navDepth(view),previous=lastDepth;
@@ -1108,6 +1362,7 @@
     catalogueArea.hidden=view!=='catalogue';
     educationArea.hidden=view!=='formation';
     if(view==='catalogue')showCatalogueState();
+    renderBreadcrumb();
     if(focus){
       const inProof=view==='catalogue'&&!!proofFromHash(window.location.hash);
       const node=view==='home'?homeArea:view==='criteria'?skillArea:view==='formation'?educationArea:inProof?catalogueDetailRoot:catalogueArea;
@@ -1115,6 +1370,24 @@
       const heading=view==='home'?$('welcomeTitle'):view==='criteria'?$('skills-title'):view==='formation'?$('educationHeading'):inProof?catalogueDetailRoot.querySelector('h2'):catalogueLanding.hidden?$('themeHeading'):$('catalogueHeading');
       if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
     }
+  }
+  function crumbLink(label,href,onClick){const a=el('a','',label);a.href=href;a.addEventListener('click',event=>{event.preventDefault();onClick();});return a;}
+  function renderBreadcrumb(){
+    const list=breadcrumb.querySelector('ol');list.textContent='';
+    breadcrumb.hidden=currentView==='home';
+    if(currentView==='home')return;
+    const trail=[crumbLink('Accueil','#accueil',()=>navigateView('home'))];
+    if(currentView==='catalogue'){
+      const group=catalogueExplore.hidden?null:groupForHash(window.location.hash),detail=group&&openDetail.catalogue;
+      trail.push(group?crumbLink('Réalisations','#realisations',()=>navigateView('catalogue')):'Réalisations');
+      if(group)trail.push(detail?crumbLink(group.name,'#theme-'+group.slug,detail.back):group.name);
+      if(detail)trail.push(detail.label);
+    }else if(currentView==='criteria'){
+      const detail=openDetail.selection;
+      trail.push(detail?crumbLink('Sélection par compétences','#selectionArea',detail.back):'Sélection par compétences');
+      if(detail)trail.push(detail.label);
+    }else if(currentView==='formation')trail.push('Formation');
+    trail.forEach(item=>{const li=el('li');if(typeof item==='string'){const here=el('span','',item);here.setAttribute('aria-current','page');li.append(here);}else li.append(item);list.append(li);});
   }
   function navigateView(view){
     if(!Object.prototype.hasOwnProperty.call(viewHashes,view))return;
@@ -1158,8 +1431,8 @@
   window.addEventListener('popstate',syncViewFromUrl);
   window.addEventListener('hashchange',syncViewFromUrl);
   function buildSkillForm(){const host=$('skillGroups');groups.forEach((g,i)=>{
-    const sec=el('section','skill-category');const header=el('div','skill-category-header');header.append(el('span','category-number',g.marker),el('h3','',g.title));sec.append(header);
-    const grid=el('div','skill-grid');g.items.forEach(s=>{const label=el('label','skill-check');const box=el('input');box.type='checkbox';box.name='competence';box.value=s.id;box.setAttribute('aria-label',s.label);label.append(box,el('span','',s.label));box.addEventListener('change',()=>{box.checked?selected.add(s.id):selected.delete(s.id);label.classList.toggle('selected',box.checked);updateCount();if(activeResults){activeResults=null;resultsArea.hidden=true;root.textContent='';}});grid.append(label);});sec.append(grid);host.append(sec);
+    const sec=el('section','skill-category');const header=el('div','skill-category-header');header.append(el('h3','',g.title));sec.append(header);
+    const grid=el('div','skill-grid');g.items.forEach(s=>{const label=el('label','skill-check');const box=el('input');box.type='checkbox';box.name='competence';box.value=s.id;box.setAttribute('aria-label',s.label);label.append(box,el('span','',s.label));box.addEventListener('change',()=>{box.checked?selected.add(s.id):selected.delete(s.id);label.classList.toggle('selected',box.checked);updateCount();if(activeResults){activeResults=null;resultsArea.hidden=true;root.textContent='';openDetail.selection=null;renderBreadcrumb();}});grid.append(label);});sec.append(grid);host.append(sec);
   });}
   function updateCount(){selectionCount.textContent=selected.size+' compétence'+(selected.size!==1?'s':'')+' sélectionnée'+(selected.size!==1?'s':'');selectionCount.classList.toggle('active',selected.size>0);generate.disabled=selected.size===0;selectionCount.classList.remove('bump');void selectionCount.offsetWidth;selectionCount.classList.add('bump');}
   function matchesFor(p){return Array.from(selected).filter(id=>(p.skillWeights?.[id]||0)>=3);}
@@ -1173,38 +1446,6 @@
     const others=proofs.filter(p=>!chosen.includes(p)).sort((a,b)=>matchesFor(b).length-matchesFor(a).length);
     return {chosen,others,covered};
   }
-  // Icônes vectorielles décoratives : aucun contenu factuel ajouté aux expériences.
-  const catalogueIconShapes={
-    studies:['M3 3v18h18','M7 16l4-4 3 2 5-6'],
-    portfolio:['M3 3v18h18','M7 17v-5','M12 17V9','M17 17V6'],
-    auto:['m5 11 2-5h10l2 5','M4 11h16v7H4z','M7 18v2','M17 18v2','M7 14h2','M15 14h2'],
-    newsletter:['M4 5h16v14H4z','m4 8 8 6 8-6'],
-    social:['M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2','M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8','M19 8a3 3 0 0 1 0 6','M21 20v-2a4 4 0 0 0-3-3.9'],
-    automation:['M6 6h5v5H6z','M14 15h5v5h-5z','M11 8h5a2 2 0 0 1 2 2v5','M6 18h5'],
-    underwriting:['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z','m9 12 2 2 4-4'],
-    claims_mapa:['M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z','M9 12h6','M12 9v6'],
-    claims_groupama:['m5 11 2-5h10l2 5','M4 11h16v7H4z','M7 18v2','M17 18v2','M7 14h2','M15 14h2'],
-    claims_life:['M6 3h9l4 4v14H6z','M15 3v4h4','m9 14 2 2 4-4'],
-    memoire:['M12 3v17','M5 7h14','M3 21h18','M5 7l-3 6h6L5 7Z','M19 7l-3 6h6l-3-6Z'],
-    regulation:['M12 5C9 3 6 3 3 5v14c3-2 6-2 9 0 3-2 6-2 9 0V5c-3-2-6-2-9 0Z','M12 5v14'],
-    smart:['M9 18h6','M9 21h6','M8 14a7 7 0 1 1 8 0c-1 1-1 2-1 4H9c0-2 0-3-1-4Z'],
-    rotaract:['M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2','M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8','M19 8a3 3 0 0 1 0 6','M21 20v-2a4 4 0 0 0-3-3.9']
-  };
-  function createCatalogueIcon(id){
-    const holder=el('span','catalogue-icon');
-    holder.setAttribute('aria-hidden','true');
-    const ns='http://www.w3.org/2000/svg';
-    const svg=document.createElementNS(ns,'svg');
-    svg.setAttribute('viewBox','0 0 24 24');
-    svg.setAttribute('class','catalogue-icon-svg');
-    for(const d of catalogueIconShapes[id]||catalogueIconShapes.studies){
-      const path=document.createElementNS(ns,'path');
-      path.setAttribute('d',d);
-      svg.append(path);
-    }
-    holder.append(svg);
-    return holder;
-  }
   function buildCatalogue(){
     const allIds=catalogueGroups.flatMap(g=>g.ids);
     if(allIds.length!==proofs.length||new Set(allIds).size!==proofs.length||allIds.some(id=>!proofs.some(p=>p.id===id)))throw new Error('Les quatre thématiques ne couvrent pas les 14 réalisations');
@@ -1213,18 +1454,15 @@
       const button=el('button','theme-card catalogue-theme-'+group.slug);
       button.type='button';
       button.setAttribute('aria-label','Voir la thématique : '+group.name);
-      const banner=el('img','theme-image');
-      banner.src='assets/themes/'+group.slug+'.svg';
-      banner.alt='';
-      banner.decoding='async';
-      banner.setAttribute('aria-hidden','true');
-      button.append(banner);
       button.append(el('strong','theme-title',group.name));
       button.append(el('span','theme-description',group.description));
+      const titles=el('span','theme-list');
+      group.ids.forEach(id=>titles.append(el('span','theme-list-item',shortLabel(proofs.find(p=>p.id===id)))));
+      button.append(titles);
       const action=el('span','theme-action');
       const arrow=el('span','catalogue-action-arrow','→');
       arrow.setAttribute('aria-hidden','true');
-      action.append(el('span','','Découvrir cette thématique'),arrow);
+      action.append(el('span','','Voir '+(group.ids.length>1?'les '+group.ids.length+' réalisations':'la réalisation')),arrow);
       button.append(action);
       button.addEventListener('click',()=>navigateTheme(group.slug));
       themeGrid.append(button);
@@ -1243,7 +1481,6 @@
       const button=el('button','catalogue-button');
       button.type='button';
       button.setAttribute('aria-label','Découvrir cette réalisation : '+p.title);
-      button.append(createCatalogueIcon(p.id));
       button.append(el('span','catalogue-context',p.contextLabel||p.tag));
       button.append(el('span','catalogue-title',p.title));
       button.append(el('span','catalogue-summary',p.preview));
@@ -1265,10 +1502,10 @@
   function cardTone(p){return ['memoire','regulation','claims_life'].includes(p.id)?'tone-legal':['smart','social','newsletter','rotaract'].includes(p.id)?'tone-creative':['underwriting','claims_mapa','claims_groupama'].includes(p.id)?'tone-insurance':'';}
   function miniProject(p,index){const article=el('article','project-item');const button=el('button','project-card '+cardTone(p));button.type='button';button.setAttribute('aria-label','Ouvrir la fiche complète : '+p.title);
     const inner=el('span','card-inner');const top=el('span','card-top');top.append(el('span','card-tag',p.contextLabel||p.category),el('span','card-num','0'+(index+1)));inner.append(top,el('span','card-title',p.shortTitle),el('span','card-preview',p.preview));
-    const bottom=el('span','card-bottom');bottom.append(el('span','','Découvrir cette expérience'),el('span','card-arrow','↗'));inner.append(bottom);button.append(inner);
+    const bottom=el('span','card-bottom');bottom.append(el('span','','Découvrir cette expérience'),el('span','card-arrow','→'));inner.append(bottom);button.append(inner);
     button.addEventListener('click',()=>{activeButton=button;runViewTransition(()=>showDetail(p,index),{dir:'forward',from:button.querySelector('.card-title'),to:()=>root.querySelector('.detail-panel h2')});});article.append(button);return article;
   }
-  function showCards(animate=true){if(!activeResults)return;root.textContent='';const head=resultsHeader();root.append(head);
+  function showCards(animate=true){if(!activeResults)return;openDetail.selection=null;renderBreadcrumb();root.textContent='';const head=resultsHeader();root.append(head);
     const chips=el('div','criteria-line');Array.from(selected).forEach(id=>chips.append(el('span','criteria-chip',skillNames[id])));root.append(chips);
     const grid=el('div','project-grid');activeResults.chosen.forEach((p,i)=>grid.append(miniProject(p,i)));root.append(grid);if(animate)playGallery(grid);
     const direct=activeResults.chosen.filter(p=>matchesFor(p).length).length;
@@ -1290,7 +1527,7 @@
     const fromCatalogue=source==='catalogue';
     if(!fromCatalogue&&!activeResults)return;
     const host=fromCatalogue?catalogueDetailRoot:root;
-    if(fromCatalogue){catalogueRoot.hidden=true;catalogueDetailRoot.hidden=false;}
+    if(fromCatalogue){catalogueRoot.hidden=true;catalogueDetailRoot.hidden=false;catalogueHeadingFor(true);}
     host.textContent='';
     const wrap=el('article','detail-panel');wrap.id=fromCatalogue?'catalogueDetailPanel':'detailPanel';
     const returnToOrigin=()=>runViewTransition(()=>{
@@ -1298,6 +1535,7 @@
         if(proofFromHash(window.location.hash))window.history.replaceState({cvTheme:groupForHash(window.location.hash)?.slug||'droit'},'','#theme-'+(groupForHash(window.location.hash)?.slug||'droit'));
         lastSyncedHash=window.location.hash;lastDepth=2;
         catalogueDetailRoot.textContent='';catalogueDetailRoot.hidden=true;catalogueRoot.hidden=false;
+        openDetail.catalogue=null;catalogueHeadingFor(false);renderBreadcrumb();
         goTo(catalogueExplore);activeButton?.focus({preventScroll:true});
       }else{
         showCards(false);
@@ -1305,10 +1543,13 @@
         (button||root.querySelector('.project-card'))?.focus({preventScroll:true});
       }
     },{dir:'back',from:wrap.querySelector('h2'),to:()=>fromCatalogue?activeButton?.querySelector('.catalogue-title'):Array.from(root.querySelectorAll('.project-card')).find(x=>x.getAttribute('aria-label')==='Ouvrir la fiche complète : '+p.title)?.querySelector('.card-title')});
-    const navigation=el('div','detail-nav');
-    const back=el('button','back-to-cards',fromCatalogue?'← Retour à cette thématique':'← Retour aux 3 expériences');
-    back.type='button';back.addEventListener('click',returnToOrigin);
-    navigation.append(back,el('span','detail-id',fromCatalogue?'Réalisation du portfolio':'Expérience 0'+(index+1)+' / 03'));wrap.append(navigation);
+    openDetail[fromCatalogue?'catalogue':'selection']={label:shortLabel(p),back:returnToOrigin};
+    if(!fromCatalogue){
+      const navigation=el('div','detail-nav');
+      const back=el('button','back-to-cards','← Retour aux 3 expériences');
+      back.type='button';back.addEventListener('click',returnToOrigin);
+      navigation.append(back,el('span','detail-id','Expérience '+(index+1)+' sur 3'));wrap.append(navigation);
+    }
     wrap.append(el('span','detail-category',p.tag),el('h2','',p.title),el('p','detail-lede',p.context));
     const matches=matchesFor(p);if(matches.length){const matched=el('div','matched-line');matched.append(el('strong','','Compétences recherchées illustrées :'));matches.forEach(id=>matched.append(el('span','',skillNames[id])));wrap.append(matched);}else if(selected.size&&!fromCatalogue)wrap.append(el('p','coverage','Cette expérience apporte un éclairage complémentaire sur mon parcours sans illustrer directement les critères cochés.'));
     const metrics=el('div','metrics');p.kpis.forEach(m=>{const item=el('div','metric');item.append(el('b','',m.value),el('span','',m.label));metrics.append(item);});wrap.append(metrics);
@@ -1352,7 +1593,8 @@
     if(p.id==='smart'){const fig=el('figure','detail-photos');const grid=el('div','detail-photos-grid');const img1=el('img');img1.src='assets/challenge-smart-action.webp';img1.alt='Victor Travers en pleine réflexion pendant le Challenge S.M.A.R.T. de France Assureurs';img1.loading='lazy';const img2=el('img');img2.src='assets/challenge-smart-portrait.webp';img2.alt='Victor Travers portant un sweat France Assureurs au Challenge S.M.A.R.T.';img2.loading='lazy';grid.append(img1,img2);fig.append(grid,el('figcaption','','Photographies prises lors du Challenge S.M.A.R.T. de France Assureurs en 2025.'));wrap.append(fig);}
     const soft=el('section','human-evidence');soft.append(el('h3','','Ce que cette expérience montre aussi de ma façon de travailler'));const ul=el('ul');p.behaviorHighlights.forEach(x=>{const li=el('li');li.append(el('b','',x.label+' — '),document.createTextNode(x.evidence));ul.append(li);});soft.append(ul);wrap.append(soft);
     const value=el('div','what-it-means');value.append(el('strong','','Ce que vous pouvez évaluer : '),document.createTextNode(p.contribution));wrap.append(value);
-    const end=el('div','detail-end');const prev=el('button','btn btn-secondary',fromCatalogue?'← Revenir à cette thématique':'← Revenir aux 3 expériences');prev.type='button';prev.addEventListener('click',returnToOrigin);end.append(prev);const pdf=el('a','btn btn-ghost','Consulter mon CV PDF ↗');pdf.href='cv-victor-travers.pdf';pdf.target='_blank';pdf.rel='noopener';const contact=el('a','btn btn-primary','En discuter par e-mail ↗');contact.href='mailto:victortravers79@gmail.com?subject=%C3%89change%20sur%20votre%20recrutement';end.append(pdf,contact);if(proofPages[p.id]){const page=el('a','btn btn-ghost','Page dédiée à partager');page.href='realisations/'+proofPages[p.id]+'/';end.append(page);}wrap.append(end);host.append(wrap);
+    const end=el('div','detail-end');const prev=el('button','btn btn-secondary',fromCatalogue?'← Revenir à cette thématique':'← Revenir aux 3 expériences');prev.type='button';prev.addEventListener('click',returnToOrigin);end.append(prev);const pdf=el('a','btn-link','Consulter mon CV PDF ↗');pdf.href='cv-victor-travers.pdf';pdf.target='_blank';pdf.rel='noopener';const contact=el('a','btn btn-primary','En discuter par e-mail');contact.href='mailto:victortravers79@gmail.com?subject=%C3%89change%20sur%20votre%20recrutement';end.append(contact,pdf);if(proofPages[p.id]){const page=el('a','btn-link','Page dédiée à partager');page.href='realisations/'+proofPages[p.id]+'/';end.append(page);}wrap.append(end);host.append(wrap);
+    renderBreadcrumb();
     goTo(fromCatalogue?catalogueDetailRoot:resultsArea);const title=wrap.querySelector('h2');title.tabIndex=-1;title.focus({preventScroll:true});
   }
   $('skillForm').addEventListener('submit',e=>{e.preventDefault();if(!selected.size)return;runViewTransition(()=>{activeResults=rank();resultsArea.hidden=false;showCards();});});
@@ -1390,7 +1632,8 @@
 
   // V14 — L'accueil en trois temps : chaque bloc apparaît une fois, quand il entre dans l'écran.
   if(motionOn()&&'IntersectionObserver' in window){
-    document.querySelectorAll('.tl-axis,.tl-cols').forEach(row=>Array.from(row.children).forEach((child,i)=>child.style.setProperty('--k',i)));
+    document.querySelectorAll('.tl-cols').forEach(row=>Array.from(row.children).forEach((child,i)=>child.style.setProperty('--k',i)));
+    document.querySelectorAll('.tl-when').forEach((when,i)=>when.style.setProperty('--k',i));
     const io=new IntersectionObserver(entries=>entries.forEach(entry=>{
       if(!entry.isIntersecting)return;
       const node=entry.target;io.unobserve(node);

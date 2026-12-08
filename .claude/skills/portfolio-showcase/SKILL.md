@@ -112,4 +112,4 @@ button.addEventListener('click',()=>runViewTransition(()=>showDetail(p),{dir:'fo
 - Un lien d'ancre ne déclenche qu'une seule transition ; le bouton « précédent » du navigateur part dans le sens « retour ».
 - Avec `reducedMotion: 'reduce'` et dans un navigateur sans l'API : changement instantané, aucune erreur.
 
-Exemple en production : `index.html` du portfolio, fonctions `runViewTransition`, `navDepth`, `setView` et bloc « V14 — Mouvement » (section 5).
+Exemple en production : `index.html` du portfolio, fonctions `runViewTransition`, `navDepth`, `setView` et bloc « V14 — Mouvement » (section 5). Depuis la V15, le fil d'Ariane (`renderBreadcrumb`) est reconstruit dans la même mise à jour que la vue : il fait partie de l'état « après » photographié par le navigateur, et il remplace les boutons de retour empilés.

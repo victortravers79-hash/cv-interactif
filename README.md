@@ -1,4 +1,4 @@
-# CV interactif — Victor Travers · V13
+# CV interactif — Victor Travers · V15
 
 **Site public :** https://victortravers79-hash.github.io/cv-interactif/
 
@@ -7,13 +7,13 @@ Version **V10.9**, destinée à permettre aux recruteurs de découvrir les expé
 ## Expérience recruteur
 
 - La page d'accueil annonce explicitement la recherche d'un poste en **marketing dans l'assurance dès le 1er janvier 2027**, avec accès direct à l'email et au téléphone.
-- Les coordonnées du profil restent visibles sur mobile. Le bouton chatbot centré devient plus compact pendant le défilement et propose des liens vers les réalisations associées à chaque réponse lorsque le backend les fournit.
+- Le bouton du chatbot est une pastille en bas à droite sur ordinateur et une icône ronde sur téléphone ; les réponses proposent des liens vers les réalisations associées lorsque le backend les fournit.
 - Navigation au clavier améliorée : lien d'évitement, repères de focus et accès direct aux fiches par le fragment `#projet-ID`.
 
 
 - La page d'accueil propose deux grandes cartes cliquables : **« Voir mes Expériences et Projets »** et **« Sélectionner vos critères »**.
-- Les deux modes sont de véritables vues distinctes : un seul parcours est affiché à la fois, avec **« Changer de mode d'exploration »** pour revenir à l'accueil.
-- Le parcours libre commence par un **choix intermédiaire de quatre thématiques**, sous forme de cartes. Une fois la thématique choisie, seules ses réalisations sont présentées (respectivement 5, 4, 2 et 3), sous forme de cartes visuelles avec icône, entreprise et contexte, titre complet, description contextualisée et accès à la fiche détaillée. Aucun tag, pastille de mots-clés ou indicateur chiffré isolé.
+- Les deux modes sont de véritables vues distinctes : un seul parcours est affiché à la fois. Un fil d’Ariane (Accueil / Réalisations / thématique / réalisation) permet de remonter d’un ou plusieurs niveaux.
+- Le parcours libre commence par un **choix intermédiaire de quatre thématiques**, sous forme de cartes. Une fois la thématique choisie, seules ses réalisations sont présentées (respectivement 5, 4, 2 et 3), sous forme de cartes avec entreprise et contexte, titre complet, description contextualisée et accès à la fiche détaillée. Aucun tag, pastille de mots-clés ou indicateur chiffré isolé.
 - Le parcours par critères propose la sélection de compétences techniques (sans soft skills), puis exactement **trois cartes personnalisées** pour mettre en valeur les expériences pertinentes.
 - Les liens `#realisations` et `#selectionArea` ouvrent les parcours correspondants ; `#theme-marketing`, `#theme-risques`, `#theme-droit` et `#theme-innovation` ouvrent directement une thématique. Le retour vers les quatre choix et la navigation arrière sont pris en charge.
 - Fiches fondées sur les expériences et réalisations documentées, leurs méthodes, leurs résultats et leurs limites, y compris le mémoire de Master en droit des assurances.
@@ -21,11 +21,11 @@ Version **V10.9**, destinée à permettre aux recruteurs de découvrir les expé
 - Réponses rédigées à la première personne, dans un ton factuel, avec indication explicite dans l'interface qu'elles sont générées par une IA.
 - Photos, CV PDF et coordonnées de contact.
 
-Les quatre cartes de thématiques affichent désormais des **illustrations SVG neutres et locales** en bandeau, sans logos ni texte dans les visuels. Leurs titres, descriptions et liens d'exploration restent inchangés. Les images sont décoratives et n'ajoutent aucune information factuelle.
+Les quatre cartes de thématiques listent les réalisations qu’elles contiennent (V15 : les illustrations en bandeau ont été retirées ; les fichiers restent dans `assets/themes/`).
 
 - Les quatre formations sont **visibles directement sur la page d’accueil**, avec leurs intitulés, établissements et dates. Le résumé est sur deux colonnes sur ordinateur et une colonne sur mobile, sans créer un troisième choix principal.
 - Chaque formation présente désormais **des matières issues des programmes publics** et **leur apport contextualisé au parcours professionnel dans l'assurance**. L’accueil reste synthétique ; la vue Formation explique le cursus et donne un lien vers la page officielle IFPASS/Université de Poitiers/IUT. Les maquettes ont pu évoluer depuis les années de formation ; aucune compétence de management ou de décision non attestée n’est revendiquée.
-- Rubrique **Formation** accessible depuis le menu (ordinateur et mobile) et depuis la mention « Double Bac+5 » du profil, sans créer un troisième choix principal sur l'accueil.
+- Rubrique **Formation** accessible depuis le menu (ordinateur et mobile) et depuis le pied de page, sans créer un troisième choix principal sur l'accueil.
 - Présentation chronologique de **4 formations** avec leurs noms officiels, établissements et années : DUT GEA (IUT de Niort, 2016–2018), Licence de droit des assurances (Pôle Universitaire de Niort, 2018–2021), Master de droit des assurances (Pôle Universitaire de Niort, 2021–2023) et titre RNCP Bac+5 « Management du Marketing et de la Relation Client en Assurance » (IFPASS & ICD Business School, 2024–2026).
 - Accès direct à l'étude de cas du mémoire de Master depuis la formation (fragment `#memoire`), avec retour vers la thématique droit. Le titre RNCP est distingué des diplômes universitaires.
 
@@ -34,9 +34,25 @@ Les quatre cartes de thématiques affichent désormais des **illustrations SVG n
 ## Référencement (SEO) et moteurs IA (GEO)
 
 - Chaque réalisation a sa propre page statique dans `realisations/<adresse>/`, avec titre court, description, adresse canonique, balises de partage (Open Graph) et données structurées (`CreativeWork`, fil d’Ariane). Une page d’ensemble, `realisations/`, les regroupe par thématique.
-- L’accueil déclare un `ProfilePage` relié à la fiche `Person` (formations, diplômes, domaines de compétence, LinkedIn) et à la liste des réalisations ; un index des 14 pages, lisible sans JavaScript, figure en bas de l’accueil, et chaque fiche interactive propose un lien « Page dédiée à partager ».
+- L’accueil déclare un `ProfilePage` relié à la fiche `Person` (formations, diplômes, domaines de compétence, LinkedIn) et à la liste des réalisations ; un index des 14 pages, lisible sans JavaScript, figure dans le pied de page (bloc dépliable « Les 14 réalisations, une page chacune »), et chaque fiche interactive propose un lien « Page dédiée à partager ».
 - `sitemap.xml` liste les 17 adresses ; `llms.txt` résume le profil pour les assistants IA et `llms-full.txt` contient le texte intégral des réalisations.
 - **Après toute modification d’une réalisation dans `index.html`, relancer** `python3 tools/build_seo.py` : le script régénère les pages, le sitemap, les fichiers `llms*.txt` et les blocs de l’accueil situés entre les repères `pages-statiques`. Ne pas changer une adresse déjà publiée.
+
+## V15 — refonte de la mise en page
+
+Objectif : une page plus calme, qui se lit d'un seul tenant, sur ordinateur comme sur téléphone.
+
+- **Une seule colonne.** La colonne sombre de droite est supprimée. La photo (pull noir), le nom et la disponibilité passent dans l'en-tête de l'accueil ; le texte de présentation devient la section « Ce que je peux apporter à votre équipe », avec un dépliant « En savoir plus sur mon parcours et ma méthode ».
+- **Accueil.** Titre raccourci (« Analyse de performance et marketing des offres en assurance. ») ; la vision transversale passe dans le texte d'introduction. Un bouton principal, le bouton du chatbot, puis des liens.
+- **Navigation.** Un fil d'Ariane remplace les boutons « ← » empilés (`renderBreadcrumb`). Chaque changement de vue ramène en haut, menu et fil visibles. Sur téléphone, le fil se réduit au niveau parent.
+- **Boutons.** Trois styles seulement : principal (plein), secondaire (contour), lien (souligné). La flèche « ↗ » est réservée aux liens externes ou qui s'ouvrent dans un nouvel onglet.
+- **Catalogue et fiches.** Plus d'illustrations ni d'icônes : chaque thématique liste ses réalisations. Cartes séparées par des filets plutôt que par des cadres. Fiche détaillée sans cadres emboîtés, texte plus grand, chiffres présentés sur des filets.
+- **Frise.** Le HTML est regroupé par période (`ol.tl-periods > li.tl-period > ul.tl-steps > li.tl-item`). Sur ordinateur, trois bandes alignées en haut ; sur téléphone, une liste chronologique où chaque étape porte son étiquette (Formation, Expérience professionnelle, Projet et engagement).
+- **Sélection par compétences.** Numéros 01/02/03 retirés des catégories.
+- **Contact et pied de page.** Bloc de contact clair, sans seconde photo. Pied de page court : rappel du nom, liens utiles et index des 14 pages statiques (conservé pour le référencement).
+- **Téléphone.** Le menu vient en premier, puis un en-tête compact (photo, nom, disponibilité, titre). Le bouton rond du chatbot s'efface quand on descend dans la lecture et revient dès qu'on remonte.
+
+Le code est dans le bloc CSS « V15 » de `index.html` et à la fin de `chatbot/chat.css`. `tools/build_seo.py` reste compatible : les repères `pages-statiques` sont désormais dans le pied de page.
 
 ## V14 — mouvement et transitions
 

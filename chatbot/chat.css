@@ -44,3 +44,53 @@
   .ai-sources a:focus-visible{outline:2px solid #139dad;outline-offset:2px}
   @media(max-width:480px){.ai-launcher.is-compact{width:174px;min-height:48px;bottom:9px}.ai-launcher.is-compact .ai-launch-icon{width:32px;height:32px;flex-basis:32px}}
   @media(prefers-reduced-motion:reduce){.ai-launcher{transition:none}.ai-launcher:hover{transform:translateX(-50%)}}
+
+  /* V11 : le bouton ne recouvre plus les appels à l'action du haut de page. */
+  @media(min-width:931px){
+    .ai-launcher{left:auto;right:22px;transform:none;width:320px}
+    .ai-launcher:hover{transform:translateY(-3px)}
+    .ai-panel{left:auto;right:22px;transform:none}
+  }
+  @media(min-width:931px) and (max-width:1200px){
+    .ai-launcher{right:10px;width:290px}
+    .ai-panel{right:10px}
+  }
+  @media(max-width:930px){
+    .ai-launcher,.ai-launcher.is-compact{left:auto;right:12px;transform:none}
+    .ai-launcher:hover{transform:none}
+  }
+  @media(min-width:481px) and (max-width:930px){.ai-panel{left:auto;right:12px;transform:none}}
+  @media(prefers-reduced-motion:reduce){.ai-launcher:hover{transform:none}}
+
+  /* V12 : bouton aux couleurs du site, sans dégradé violet. */
+  .ai-launcher{background:#13304d;border:1px solid rgba(255,255,255,.16);border-radius:10px;box-shadow:0 10px 30px rgba(19,48,77,.28)}
+  .ai-launcher:hover{box-shadow:0 14px 34px rgba(19,48,77,.34)}
+  .ai-launch-icon{background:#0d6e78;border-radius:8px;box-shadow:none}
+  .ai-launch-copy strong{font-weight:600;letter-spacing:0}
+  .ai-launch-arrow{color:#9fd6da}
+  .ai-head{background:#13304d}
+  .ai-panel{border-radius:10px}
+  .ai-send{background:#0d6e78;border-radius:6px}
+
+  /* V13 : bouton plus visible, aussi bien sur la colonne de profil sombre que sur le fond clair. */
+  .ai-launcher{background:#0b7a85;border:2px solid #fff;border-radius:12px;box-shadow:0 0 0 1px rgba(11,122,133,.5),0 12px 32px rgba(5,40,52,.4)}
+  .ai-launcher:hover{background:#086a74;box-shadow:0 0 0 1px rgba(11,122,133,.6),0 16px 38px rgba(5,40,52,.46)}
+  .ai-launcher:focus-visible{outline:2px solid transparent;box-shadow:0 0 0 3px #13304d,0 0 0 6px #f2b84b}
+  .ai-launch-icon{background:#fff;color:#0b7a85}
+  .ai-launch-copy strong{font-size:17px;font-weight:700}
+  .ai-launch-copy small{color:#fff;font-weight:500}
+  .ai-launch-arrow{color:#fff}
+  .ai-launcher::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid #0b7a85;opacity:0;pointer-events:none;animation:ai-call 1.6s ease-out 1.2s 3}
+  @keyframes ai-call{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.1,1.4)}}
+  @media(prefers-reduced-motion:reduce){.ai-launcher::after{animation:none}}
+
+  /* Bouton d'accès au chatbot placé dans le haut de page. */
+  .hero-contact-chat{display:inline-flex;align-items:center;gap:9px;padding:10px 16px 10px 12px;border:2px solid #0b7a85;border-radius:6px;background:#fff;color:#0a5c64;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  .hero-contact-chat svg{width:20px;height:20px;flex:0 0 20px;color:#0b7a85}
+  .hero-contact-chat:hover{background:#0b7a85;color:#fff}
+  .hero-contact-chat:hover svg{color:#fff}
+  .hero-contact-chat:focus-visible{outline:3px solid #13304d;outline-offset:2px}
+  @media(max-width:480px){.hero-contact-chat{flex:1 1 100%;justify-content:center}}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .ai-input{font-family:inherit}
+  .ai-input:focus-visible{outline:2px solid #0b7a85;outline-offset:1px}

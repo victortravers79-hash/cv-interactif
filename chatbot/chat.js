@@ -44,10 +44,12 @@
     }catch(err){msg(err?.message||'Une erreur est survenue, veuillez réessayer.','error');}
     finally{busy=false;$('aiSend').disabled=false;$('aiQuestion').focus({preventScroll:true});}
   }
-  const updateCompact=()=>launcher.classList.toggle('is-compact',panel.hidden&&window.scrollY>250);
+  const narrowScreen=window.matchMedia('(max-width:930px)');
+  const updateCompact=()=>launcher.classList.toggle('is-compact',panel.hidden&&narrowScreen.matches);
+  let opener=launcher;
   function closePanel(restoreFocus=true){
     panel.hidden=true;launcher.setAttribute('aria-expanded','false');launcher.classList.remove('is-open');
-    updateCompact();if(restoreFocus)launcher.focus({preventScroll:true});
+    updateCompact();if(restoreFocus)opener.focus({preventScroll:true});opener=launcher;
   }
   launcher.addEventListener('click',()=>{
     panel.hidden=!panel.hidden;launcher.setAttribute('aria-expanded',String(!panel.hidden));
@@ -55,7 +57,10 @@
     if(!panel.hidden)$('aiQuestion').focus({preventScroll:true});
   });
   $('aiClose').addEventListener('click',()=>closePanel());
-  window.addEventListener('scroll',updateCompact,{passive:true});
+  document.querySelectorAll('[data-open-chat]').forEach(btn=>btn.addEventListener('click',()=>{
+    if(panel.hidden){launcher.click();opener=btn;}else $('aiQuestion').focus({preventScroll:true});
+  }));
+  narrowScreen.addEventListener?.('change',updateCompact);
   updateCompact();
   $('aiReset').addEventListener('click',reset);
   $('aiForm').addEventListener('submit',e=>{e.preventDefault();send($('aiQuestion').value);});

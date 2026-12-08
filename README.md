@@ -1,4 +1,4 @@
-# CV interactif — Victor Travers · V10.9
+# CV interactif — Victor Travers · V13
 
 **Site public :** https://victortravers79-hash.github.io/cv-interactif/
 
@@ -30,6 +30,30 @@ Les quatre cartes de thématiques affichent désormais des **illustrations SVG n
 - Accès direct à l'étude de cas du mémoire de Master depuis la formation (fragment `#memoire`), avec retour vers la thématique droit. Le titre RNCP est distingué des diplômes universitaires.
 
 - **Aperçu LinkedIn :** métadonnées Open Graph et image PNG 1200 × 630 hébergée dans `assets/og-victor-travers.png`. Un rafraîchissement LinkedIn Post Inspector peut être nécessaire lors du premier partage.
+
+## V13 — chatbot plus visible et frise en couleurs
+
+- Bouton du chatbot en sarcelle avec un liseré blanc, lisible sur la colonne de profil sombre comme sur le fond clair ; il reste en grand format sur ordinateur et ne se réduit plus au défilement (seulement sur mobile).
+- Signal discret au chargement (trois pulsations), désactivé si l'utilisateur limite les animations.
+- Nouveau bouton « Poser une question au chatbot IA » dans le haut de page, à côté de la prise de contact ; à la fermeture, le focus revient au bouton qui a ouvert le chatbot.
+- Frise : une couleur par catégorie (formation en bleu, expériences professionnelles en sarcelle, projets personnels en ocre) appliquée à l'étiquette de la ligne, au bandeau de fond, aux cartes, aux dates et aux liens. Tous les textes respectent le contraste WCAG AA.
+- Frise par étapes : une colonne par période du parcours et une seule rangée par catégorie. Chaque alternance est alignée sur la formation suivie en parallèle (Master 2 et Groupama, titre RNCP et MAIF), le Master est donc présenté en deux années. Chaque carte porte une courte description du poste ou de la formation, le type de contrat (CDD ou alternance) et ses dates exactes ; le CDD Groupama (juin–août 2022) et l'alternance Groupama (2022–2023) sont distincts.
+- Champ de saisie du chatbot : police du site et étiquette réservée aux lecteurs d'écran (la classe `sr-only` n'était pas définie).
+
+## V12 — identité visuelle
+
+- Polices IBM Plex Serif (titres) et IBM Plex Sans (texte), hébergées dans `assets/fonts/` (licence OFL) : rendu identique sur tous les ordinateurs.
+- Palette resserrée : encre `#13304d`, ardoise `#4d6073`, papier `#f4f6f7`, sarcelle `#0d6e78` pour les liens et actions, ambre `#9a6412` réservé aux chiffres clés. Le violet est supprimé.
+- Accueil réorganisé : titre, accroche, chiffres clés, contact, puis la frise, l'étude Auto-Mission et les deux parcours.
+- Nouvelle frise à l'échelle du temps (1 colonne = 1 mois, 2016–2027) en trois lignes : formation, expériences professionnelles, projets et engagement. Chaque réalisation y est un lien vers sa fiche ; sur mobile, la frise devient une liste chronologique. Les logos hébergés chez des tiers ne sont plus utilisés.
+- Moins d'éléments décoratifs : étiquettes en casse normale, plus de flèches ajoutées aux boutons, cartes sans ombre ni dégradé.
+
+## V11
+
+- Bandeau « Quelques résultats mesurés » sur l'accueil : quatre chiffres déjà documentés dans les fiches (newsletter, LinkedIn, Auto-Mission, Challenge S.M.A.R.T.), chacun relié à sa fiche.
+- Bouton du chatbot placé en bas à droite sur ordinateur (il ne recouvre plus les liens du haut de page) et compact dès l'arrivée sur mobile et tablette.
+- Sur mobile, le résumé du profil est masqué (le même message figure dans l'accroche) pour que le titre principal apparaisse plus tôt.
+- Données structurées schema.org `Person` (JSON-LD) pour les moteurs de recherche ; logo MAIF chargé en SVG plutôt qu'en PNG de 3 840 px.
 
 ## Architecture
 

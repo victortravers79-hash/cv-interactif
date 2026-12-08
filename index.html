@@ -589,47 +589,43 @@
     .hero-contact-mail:hover{background:var(--teal)}
     .hero-contact-phone{color:var(--teal);font-size:13px;font-weight:500;text-decoration-color:rgba(13,110,120,.4)}
 
-    /* Frise : l'élément marquant, sur une échelle de temps réelle (1 colonne = 1 mois, 2016–2027). */
+    /* Frise : l'élément marquant. Une colonne par étape du parcours, une seule rangée par catégorie. */
     .timeline{margin:64px 0 0;scroll-margin-top:20px}
     .timeline h2{font-size:clamp(25px,2.6vw,34px);line-height:1.2;margin:0 0 10px;color:var(--ink)}
-    .timeline-intro{font-size:14px;line-height:1.6;color:var(--slate);max-width:62ch;margin:0}
-    .timeline-scroll{overflow-x:auto;margin:22px 0 0;padding:0 0 30px;scrollbar-width:thin;scrollbar-color:#9fb1bf transparent}
-    .timeline-grid{--spill:84px;position:relative;min-width:940px;padding-right:var(--spill);background-image:repeating-linear-gradient(to right,var(--rule) 0 1px,transparent 1px calc(100% / 12));background-size:calc(100% - var(--spill)) 100%;background-repeat:no-repeat}
-    .tl-axis{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border-bottom:2px solid var(--ink);margin-bottom:4px}
-    .tl-axis span{font-family:var(--serif);font-weight:500;font-size:clamp(17px,1.7vw,23px);line-height:1;color:var(--ink);padding:0 0 10px 7px;font-variant-numeric:lining-nums tabular-nums}
-    .tl-axis span:last-child{color:var(--teal)}
-    .tl-lane{margin-top:18px}
-    .tl-lane-formation{margin-top:30px}
+    .timeline-intro{font-size:14px;line-height:1.6;color:var(--slate);max-width:66ch;margin:0}
+    .timeline-scroll{overflow-x:auto;margin:22px 0 0;padding:0 0 26px;scrollbar-width:thin;scrollbar-color:#9fb1bf transparent}
+    .timeline-grid{--tl-cols:repeat(5,minmax(0,1fr)) minmax(0,1.3fr) minmax(0,1fr);--tl-gap:8px;position:relative;min-width:900px}
+    .tl-cols{position:absolute;inset:0;display:grid;grid-template-columns:var(--tl-cols);column-gap:var(--tl-gap);pointer-events:none}
+    .tl-cols span{position:relative}
+    .tl-cols span+span::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--tl-gap) / -2);width:1px;background:var(--rule)}
+    .tl-axis{position:relative;display:grid;grid-template-columns:var(--tl-cols);column-gap:var(--tl-gap);align-items:end;border-bottom:2px solid var(--ink);margin-bottom:4px}
+    .tl-axis span{font-family:var(--serif);font-weight:500;font-size:clamp(15px,1.4vw,19px);line-height:1.1;color:var(--ink);padding:0 0 10px 2px;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+    .tl-axis small{display:block;margin-bottom:5px;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:11.5px;font-weight:600;line-height:1.25;color:var(--teal);white-space:normal}
+    .tl-lane{position:relative;margin-top:18px}
+    .tl-lane-formation{margin-top:26px}
     /* Une couleur par catégorie : formation en bleu, expériences professionnelles en sarcelle, projets personnels en ocre. */
     .tl-lane-formation{--lane:#2b5797;--lane-fill:#e3ebf6;--lane-text:#1f4a85}
     .tl-lane-pro{--lane:#0d6e78;--lane-fill:#d7edee;--lane-text:#0a5c64}
     .tl-lane-perso{--lane:#a0621a;--lane-fill:#f8ebd5;--lane-text:#7a4b0d}
     .tl-lane h3{position:sticky;left:0;z-index:2;display:inline-flex;align-items:center;margin:0 0 8px;padding:4px 11px;border-radius:3px;background:var(--lane);font-size:13px;font-weight:600;line-height:1.3;color:#fff}
-    .tl-lane ol{list-style:none;margin:0;display:grid;align-items:start;grid-template-columns:repeat(144,minmax(0,1fr));grid-auto-flow:row dense;row-gap:6px;padding:8px 0;border-top:2px solid var(--lane);background:color-mix(in srgb,var(--lane) 5%,transparent)}
-    .tl-item{grid-column:var(--s)/var(--e);min-width:0;display:flex;flex-direction:column;gap:3px;padding:9px 10px 10px;background:var(--lane-fill);border:1px solid color-mix(in srgb,var(--lane) 38%,transparent);border-left:5px solid var(--lane);border-radius:3px;font-size:12px;line-height:1.4;color:var(--slate);position:relative;z-index:1}
+    .tl-lane ol{list-style:none;margin:0;display:grid;align-items:stretch;grid-template-columns:var(--tl-cols);column-gap:var(--tl-gap);padding:8px 0;border-top:2px solid var(--lane);background:color-mix(in srgb,var(--lane) 5%,transparent)}
+    .tl-item{grid-row:1;grid-column:var(--s)/var(--e);min-width:0;display:flex;flex-direction:column;gap:3px;padding:9px 9px 10px;background:var(--lane-fill);border:1px solid color-mix(in srgb,var(--lane) 38%,transparent);border-left:4px solid var(--lane);border-radius:3px;font-size:12px;line-height:1.4;color:var(--slate);overflow-wrap:break-word}
     .tl-dates{font-size:11.5px;font-weight:600;color:var(--lane-text);font-variant-numeric:tabular-nums}
     .tl-item strong{font-size:13px;font-weight:600;line-height:1.3;color:var(--ink)}
-    .tl-proofs{list-style:none;margin:5px 0 0;padding:6px 0 0;border-top:1px solid color-mix(in srgb,var(--lane) 30%,transparent);display:flex;flex-direction:column;gap:4px}
+    .tl-desc{margin-top:4px;color:#3f5266}
+    .tl-proofs{list-style:none;margin:auto 0 0;padding:7px 0 0;border-top:1px solid color-mix(in srgb,var(--lane) 30%,transparent);display:flex;flex-direction:column;gap:4px}
+    .tl-desc+.tl-proofs{margin-top:auto}
+    .tl-item:has(.tl-proofs) .tl-desc{margin-bottom:8px}
     .tl-proofs a{color:var(--lane-text);font-weight:500;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--lane-text) 45%,transparent);text-underline-offset:3px}
     .tl-proofs a:hover{color:var(--ink);text-decoration-color:currentColor}
     .tl-item.is-open{border-right-style:dashed}
-    .tl-row-1{grid-row:1}
-    .tl-row-2{grid-row:2}
-    .tl-item.is-short{overflow:visible;padding-right:0}
-    .tl-item.is-short>*{width:max-content;max-width:var(--spill-w,150px)}
-    .tl-item.is-short .tl-proofs{border-top:0;padding-top:0}
-    .tl-now{position:absolute;top:40px;left:calc((var(--s) - 1) * (100% - var(--spill)) / 144);margin:0;padding:3px 8px 0 0;border-right:2px solid var(--teal);height:22px;transform:translateX(-100%);pointer-events:none}
-    .tl-now span{display:block;white-space:nowrap;font-size:12px;font-weight:600;line-height:1.2;color:var(--teal)}
     .timeline-foot{font-size:12.5px;line-height:1.6;color:var(--slate);margin:4px 0 0;max-width:80ch}
     .timeline-foot a{color:var(--teal);text-underline-offset:3px}
     @media(max-width:760px){
       .timeline-scroll{overflow:visible;padding-bottom:0}
-      .timeline-grid{min-width:0;padding:0;background:none}
-      .tl-axis,.tl-now{display:none}
+      .timeline-grid{min-width:0}
+      .tl-axis,.tl-cols{display:none}
       .tl-lane ol{display:flex;flex-direction:column;align-items:stretch;gap:8px}
-      .tl-item.is-short{padding-right:10px}
-      .tl-item.is-short>*{width:auto;max-width:none}
-      .tl-item.is-short .tl-proofs{border-top:1px solid color-mix(in srgb,var(--lane) 30%,transparent);padding-top:6px}
     }
 
     /* Étude vedette et parcours : du texte composé plutôt que des cartes. */
@@ -728,41 +724,42 @@
 
         <section class="timeline" id="parcours-professionnel" aria-labelledby="careerHeading">
           <h2 id="careerHeading">Dix ans entre droit, sinistres et marketing</h2>
-          <p class="timeline-intro">Mes formations, expériences et projets, placés sur le calendrier réel. Les liens ouvrent la fiche détaillée de chaque réalisation.</p>
-          <div class="timeline-scroll" role="region" tabindex="0" aria-label="Frise chronologique de 2016 à 2027">
+          <p class="timeline-intro">Mes formations, expériences et projets, étape par étape : chaque alternance est placée sous la formation suivie en parallèle. Les liens ouvrent la fiche détaillée de chaque réalisation.</p>
+          <div class="timeline-scroll" role="region" tabindex="0" aria-label="Frise de mon parcours, de 2016 à 2026">
             <div class="timeline-grid">
-              <div class="tl-axis" aria-hidden="true"><span>2016</span><span>2017</span><span>2018</span><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span></div>
+              <div class="tl-cols" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="tl-axis" aria-hidden="true"><span>2016–2018</span><span>2018–2021</span><span>2021–2022</span><span>2022–2023</span><span>2023–2024</span><span>2024–2026</span><span class="is-last"><small>Disponible en janvier 2027</small>2026</span></div>
               <section class="tl-lane tl-lane-formation" aria-labelledby="laneFormation">
                 <h3 id="laneFormation">Formation</h3>
                 <ol>
-              <li class="tl-item" style="--s:9;--e:33"><span class="tl-dates">2016–2018</span><strong>DUT Gestion des entreprises et des administrations</strong><span class="tl-place">IUT de Niort</span></li>
-              <li class="tl-item" style="--s:33;--e:69"><span class="tl-dates">2018–2021</span><strong>Licence de droit des assurances</strong><span class="tl-place">Pôle universitaire de Niort</span></li>
-              <li class="tl-item" style="--s:69;--e:93"><span class="tl-dates">2021–2023</span><strong>Master de droit des assurances</strong><span class="tl-place">Pôle universitaire de Niort</span><ul class="tl-proofs"><li><a href="#projet-memoire">Mémoire : l’assurabilité des collectivités</a></li></ul></li>
-              <li class="tl-item" style="--s:105;--e:129"><span class="tl-dates">2024–2026</span><strong>Titre RNCP Bac+5, marketing et relation client en assurance</strong><span class="tl-place">IFPASS et ICD Business School</span><ul class="tl-proofs"><li><a href="#projet-auto">Mission-conseil Auto-Mission</a></li><li><a href="#projet-smart">Challenge S.M.A.R.T., 2e place</a></li></ul></li>
+              <li class="tl-item" style="--s:1;--e:2"><span class="tl-dates">2016–2018</span><strong>DUT GEA</strong><span class="tl-place">IUT de Niort</span><span class="tl-desc">Gestion des entreprises : comptabilité, économie, marketing et droit des affaires.</span></li>
+              <li class="tl-item" style="--s:2;--e:3"><span class="tl-dates">2018–2021</span><strong>Licence de droit des assurances</strong><span class="tl-place">Pôle universitaire de Niort</span><span class="tl-desc">Droit des obligations, contrats d’assurance et initiation à la gestion des sinistres.</span></li>
+              <li class="tl-item" style="--s:3;--e:4"><span class="tl-dates">2021–2022</span><strong>Master 1 de droit des assurances</strong><span class="tl-place">Pôle universitaire de Niort</span><span class="tl-desc">Contrat d’assurance, responsabilité, assurances de dommages et de personnes.</span></li>
+              <li class="tl-item" style="--s:4;--e:5"><span class="tl-dates">2022–2023</span><strong>Master 2 de droit des assurances</strong><span class="tl-place">Pôle universitaire de Niort</span><span class="tl-desc">Année en alternance chez Groupama, conclue par un mémoire.</span><ul class="tl-proofs"><li><a href="#projet-memoire">Mémoire : l’assurabilité des collectivités</a></li></ul></li>
+              <li class="tl-item" style="--s:6;--e:7"><span class="tl-dates">2024–2026</span><strong>Titre RNCP Bac+5, marketing et relation client en assurance</strong><span class="tl-place">IFPASS et ICD Business School</span><span class="tl-desc">En alternance à la MAIF : segmentation, CRM, data marketing et mission conseil.</span><ul class="tl-proofs"><li><a href="#projet-auto">Mission-conseil Auto-Mission</a></li><li><a href="#projet-smart">Challenge S.M.A.R.T., 2e place</a></li></ul></li>
                 </ol>
               </section>
               <section class="tl-lane tl-lane-pro" aria-labelledby="lanePro">
                 <h3 id="lanePro">Expériences professionnelles</h3>
                 <ol>
-              <li class="tl-item is-short tl-row-1" style="--s:78;--e:81;--spill-w:74px"><span class="tl-dates">Été 2022</span><strong>Groupama</strong><span class="tl-place">CDD, sinistres auto</span><ul class="tl-proofs"><li><a href="#projet-claims_groupama">Gestion des sinistres auto</a></li></ul></li>
-              <li class="tl-item is-short tl-row-2" style="--s:81;--e:93;--spill-w:128px"><span class="tl-dates">2022–2023</span><strong>Groupama</strong><span class="tl-place">Alternance, souscription</span><ul class="tl-proofs"><li><a href="#projet-underwriting">Collectivités et associations</a></li></ul></li>
-              <li class="tl-item is-short tl-row-1" style="--s:93;--e:103"><span class="tl-dates">2023–2024</span><strong>MAPA</strong><span class="tl-place">CDD, sinistres corporels</span><ul class="tl-proofs"><li><a href="#projet-claims_mapa">Suivi des dossiers corporels</a></li></ul></li>
-              <li class="tl-item tl-row-2" style="--s:105;--e:129"><span class="tl-dates">2024–2026</span><strong>MAIF</strong><span class="tl-place">Alternance, marketing des offres</span><ul class="tl-proofs"><li><a href="#projet-studies">Benchmarks des offres</a></li><li><a href="#projet-portfolio">Analyse de portefeuille</a></li><li><a href="#projet-newsletter">Newsletter de veille</a></li></ul></li>
-              <li class="tl-item is-short tl-row-2" style="--s:129;--e:133"><span class="tl-dates">2026</span><strong>MAIF VIE</strong><span class="tl-place">CDD, assurance de personnes</span><ul class="tl-proofs"><li><a href="#projet-claims_life">Clauses bénéficiaires</a></li></ul></li>
+              <li class="tl-item" style="--s:3;--e:4"><span class="tl-dates">Juin–août 2022</span><strong>Groupama</strong><span class="tl-place">CDD, sinistres auto</span><span class="tl-desc">Déclarations de sinistres auto corporels légers et matériels.</span><ul class="tl-proofs"><li><a href="#projet-claims_groupama">Gestion des sinistres auto</a></li></ul></li>
+              <li class="tl-item" style="--s:4;--e:5"><span class="tl-dates">2022–2023</span><strong>Groupama</strong><span class="tl-place">Alternance, souscription</span><span class="tl-desc">Contrats multirisques et flottes auto des collectivités et associations.</span><ul class="tl-proofs"><li><a href="#projet-underwriting">Souscription des collectivités</a></li></ul></li>
+              <li class="tl-item" style="--s:5;--e:6"><span class="tl-dates">2023–2024</span><strong>MAPA</strong><span class="tl-place">CDD, sinistres corporels</span><span class="tl-desc">Portefeuille de sinistres corporels légers : GAV, auto et responsabilité civile.</span><ul class="tl-proofs"><li><a href="#projet-claims_mapa">Suivi des dossiers corporels</a></li></ul></li>
+              <li class="tl-item" style="--s:6;--e:7"><span class="tl-dates">2024–2026</span><strong>MAIF</strong><span class="tl-place">Alternance, marketing des offres IARD</span><span class="tl-desc">Analyse de portefeuille, études de marché et veille pour faire évoluer les offres.</span><ul class="tl-proofs"><li><a href="#projet-studies">Benchmarks des offres</a></li><li><a href="#projet-portfolio">Analyse de portefeuille</a></li><li><a href="#projet-newsletter">Newsletter de veille</a></li></ul></li>
+              <li class="tl-item" style="--s:7;--e:8"><span class="tl-dates">Sept.–déc. 2026</span><strong>MAIF VIE</strong><span class="tl-place">CDD, assurance de personnes</span><span class="tl-desc">Opérations et sinistres en assurance de personnes, règles fiscales comprises.</span><ul class="tl-proofs"><li><a href="#projet-claims_life">Clauses bénéficiaires</a></li></ul></li>
                 </ol>
               </section>
               <section class="tl-lane tl-lane-perso" aria-labelledby="lanePerso">
                 <h3 id="lanePerso">Projets et engagement</h3>
                 <ol>
-              <li class="tl-item is-engagement" style="--s:69;--e:93"><span class="tl-dates">2021–2023</span><strong>Rotaract Niort</strong><span class="tl-place">Vice-présidence</span><ul class="tl-proofs"><li><a href="#projet-rotaract">Coordination de 11 bénévoles</a></li></ul></li>
-              <li class="tl-item is-open is-engagement" style="--s:109;--e:133"><span class="tl-dates">2025 → aujourd’hui</span><strong>Communauté LinkedIn de l’assurance</strong><span class="tl-place">Projet personnel</span><ul class="tl-proofs"><li><a href="#projet-social">De 300 à 4 800 relations</a></li></ul></li>
-              <li class="tl-item is-short is-open is-engagement" style="--s:127;--e:133"><span class="tl-dates">Juillet 2026 → aujourd’hui</span><strong>Outil de veille stratégique avec l’IA</strong><span class="tl-place">Projet personnel</span><ul class="tl-proofs"><li><a href="#projet-automation">Make, IA et WordPress</a></li></ul></li>
+              <li class="tl-item" style="--s:3;--e:5"><span class="tl-dates">2021–2023</span><strong>Rotaract Niort</strong><span class="tl-place">Vice-président</span><span class="tl-desc">Organisation de six actions associatives avec une équipe de bénévoles.</span><ul class="tl-proofs"><li><a href="#projet-rotaract">Coordination de 11 bénévoles</a></li></ul></li>
+              <li class="tl-item is-open" style="--s:6;--e:7"><span class="tl-dates">Depuis 2025</span><strong>Communauté LinkedIn de l’assurance</strong><span class="tl-place">Projet personnel</span><span class="tl-desc">Ligne éditoriale sur les risques, la réglementation et le marketing.</span><ul class="tl-proofs"><li><a href="#projet-social">De 300 à 4 800 relations</a></li></ul></li>
+              <li class="tl-item is-open" style="--s:7;--e:8"><span class="tl-dates">Depuis juillet 2026</span><strong>Outil de veille stratégique avec l’IA</strong><span class="tl-place">Projet personnel</span><span class="tl-desc">Des sources assurance transformées en synthèses et en contenus.</span><ul class="tl-proofs"><li><a href="#projet-automation">Make, IA et WordPress</a></li></ul></li>
                 </ol>
               </section>
-              <p class="tl-now" style="--s:133"><span>Disponible en janvier 2027</span></p>
             </div>
           </div>
-          <p class="timeline-foot">Positions au mois près à titre indicatif ; les dates écrites font foi. Réalisation transversale à toutes ces expériences : <a href="#projet-regulation">pratique contractuelle et réglementaire</a>. <a href="#formation" data-view-target="formation">Détail de mes formations</a>.</p>
+          <p class="timeline-foot">Une colonne par étape du parcours ; les dates exactes figurent sur chaque carte. Réalisation transversale à toutes ces expériences : <a href="#projet-regulation">pratique contractuelle et réglementaire</a>. <a href="#formation" data-view-target="formation">Détail de mes formations</a>.</p>
         </section>
 
         <article class="featured-study" aria-labelledby="featuredStudyHeading">

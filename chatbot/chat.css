@@ -61,3 +61,13 @@
   }
   @media(min-width:481px) and (max-width:930px){.ai-panel{left:auto;right:12px;transform:none}}
   @media(prefers-reduced-motion:reduce){.ai-launcher:hover{transform:none}}
+
+  /* V12 : bouton aux couleurs du site, sans dégradé violet. */
+  .ai-launcher{background:#13304d;border:1px solid rgba(255,255,255,.16);border-radius:10px;box-shadow:0 10px 30px rgba(19,48,77,.28)}
+  .ai-launcher:hover{box-shadow:0 14px 34px rgba(19,48,77,.34)}
+  .ai-launch-icon{background:#0d6e78;border-radius:8px;box-shadow:none}
+  .ai-launch-copy strong{font-weight:600;letter-spacing:0}
+  .ai-launch-arrow{color:#9fd6da}
+  .ai-head{background:#13304d}
+  .ai-panel{border-radius:10px}
+  .ai-send{background:#0d6e78;border-radius:6px}

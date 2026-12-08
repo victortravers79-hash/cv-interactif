@@ -1,4 +1,4 @@
-# CV interactif — Victor Travers · V11
+# CV interactif — Victor Travers · V12
 
 **Site public :** https://victortravers79-hash.github.io/cv-interactif/
 
@@ -30,6 +30,14 @@ Les quatre cartes de thématiques affichent désormais des **illustrations SVG n
 - Accès direct à l'étude de cas du mémoire de Master depuis la formation (fragment `#memoire`), avec retour vers la thématique droit. Le titre RNCP est distingué des diplômes universitaires.
 
 - **Aperçu LinkedIn :** métadonnées Open Graph et image PNG 1200 × 630 hébergée dans `assets/og-victor-travers.png`. Un rafraîchissement LinkedIn Post Inspector peut être nécessaire lors du premier partage.
+
+## V12 — identité visuelle
+
+- Polices IBM Plex Serif (titres) et IBM Plex Sans (texte), hébergées dans `assets/fonts/` (licence OFL) : rendu identique sur tous les ordinateurs.
+- Palette resserrée : encre `#13304d`, ardoise `#4d6073`, papier `#f4f6f7`, sarcelle `#0d6e78` pour les liens et actions, ambre `#9a6412` réservé aux chiffres clés. Le violet est supprimé.
+- Accueil réorganisé : titre, accroche, chiffres clés, contact, puis la frise, l'étude Auto-Mission et les deux parcours.
+- Nouvelle frise à l'échelle du temps (1 colonne = 1 mois, 2016–2027) en trois lignes : formation, expériences professionnelles, projets et engagement. Chaque réalisation y est un lien vers sa fiche ; sur mobile, la frise devient une liste chronologique. Les logos hébergés chez des tiers ne sont plus utilisés.
+- Moins d'éléments décoratifs : étiquettes en casse normale, plus de flèches ajoutées aux boutons, cartes sans ombre ni dégradé.
 
 ## V11
 

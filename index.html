@@ -25,6 +25,8 @@
   <meta name="twitter:image" content="https://victortravers79-hash.github.io/cv-interactif/assets/og-portfolio-linkedin-2026.jpg?v=20261112-2">
   <meta name="twitter:image:alt" content="Victor Travers — Portfolio interactif dans l’assurance">
   <title>Victor Travers — Analyse de performance et marketing en assurance | Portfolio</title>
+  <link rel="preload" href="assets/fonts/ibm-plex-serif-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     :root{
       font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
@@ -527,6 +529,162 @@
     .featured-study .btn{text-decoration:none}
     .hero-entry .journey-card{min-height:0}
     .hero-entry .home-education-head{margin-bottom:0}
+
+    /* V12 — identité visuelle : IBM Plex, palette encre / sarcelle / ambre, frise à l'échelle du temps. */
+    @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+    @font-face{font-family:"IBM Plex Sans";font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-sans-latin-400-italic.woff2) format("woff2")}
+    @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2")}
+    @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+    @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:700 900;font-display:swap;src:url(assets/fonts/ibm-plex-sans-latin-700-normal.woff2) format("woff2")}
+    @font-face{font-family:"IBM Plex Serif";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/ibm-plex-serif-latin-500-normal.woff2) format("woff2")}
+    @font-face{font-family:"IBM Plex Serif";font-style:normal;font-weight:600 900;font-display:swap;src:url(assets/fonts/ibm-plex-serif-latin-600-normal.woff2) format("woff2")}
+    :root{
+      font-family:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+      --serif:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+      --ink:#13304d;--slate:#4d6073;--paper:#f4f6f7;--teal:#0d6e78;--amber:#9a6412;--rule:#d5dde3;
+      --muted:#4d6073;--soft:#5d6f80;--bg:#f4f6f7;--line:#d5dde3;--cyan:#0d6e78;--violet:#0d6e78;--shadow:none;
+      background:var(--paper);color:var(--ink);
+    }
+    [tabindex="-1"]:focus{outline:none}
+    :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+    /* Typographie : serif pour les titres, sans pour le texte. */
+    h1,.timeline h2,.featured-study h2,.catalogue-heading h2,.education-heading h2,.results-head h2,.detail-panel h2,.contact h2,.profile h2,.section-heading h2,.theme-title,.catalogue-title,.card-title,.education-card h3{font-family:var(--serif);font-weight:600;letter-spacing:-.012em}
+    h1{font-size:clamp(34px,4.1vw,54px);line-height:1.12;max-width:21ch;margin:0 0 22px;color:var(--ink)}
+    .hero{padding-top:8px}
+    .hero-desc,.hero-entry .hero-desc{font-size:17px;line-height:1.65;color:var(--slate);max-width:62ch}
+    .hero-desc strong{color:var(--ink);font-weight:600}
+
+    /* Étiquettes : casse normale, sans espacement forcé. */
+    .eyebrow,.card-tag,.detail-category,.detail-id,.career-proof-top,.research-case-kicker,.catalogue-context,.related-meta{text-transform:none!important;letter-spacing:0!important}
+    .eyebrow{font-size:13px;font-weight:600;color:var(--slate)}
+    .eyebrow-dot,.view-label{display:none}
+    .detail-category,.research-case-kicker{font-size:13px;font-weight:600;color:var(--teal)}
+    .catalogue-context{font-size:12px;color:var(--slate);font-weight:500}
+
+    /* Navigation et boutons. */
+    .brand{font-size:14px;font-weight:600;letter-spacing:0}
+    .brand-mark{background:var(--ink);border-radius:6px;box-shadow:none;font-family:var(--serif);letter-spacing:0;font-weight:600}
+    .navlinks{font-size:13px;font-weight:500}
+    .navlinks a{color:var(--slate)}.navlinks a:hover{color:var(--teal)}
+    .navlinks .nav-formation{color:var(--slate);font-weight:500}
+    .navlinks .nav-cta{background:var(--ink);border-radius:6px;color:#fff}
+    .btn{border-radius:6px;font-size:13px;font-weight:600}
+    .btn:hover:not(:disabled){transform:none}
+    .btn-primary{background:var(--ink);box-shadow:none}.btn-primary:hover:not(:disabled){background:var(--teal)}
+    .btn-secondary{background:#e6ecef;color:var(--ink)}
+    .view-home,.back-to-cards{border-radius:6px;background:#e6ecef;border-color:transparent;color:var(--ink);font-weight:500}
+
+    /* Chiffres clés : des nombres, pas des cartes. */
+    .proof-figures{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:36px 0 8px}
+    .proof-figures li{border-top:2px solid var(--ink)}
+    .proof-figures a{padding:14px 0 0;background:none;border:0;border-radius:0;box-shadow:none;gap:6px;color:var(--slate)}
+    .proof-figures a:hover{transform:none}.proof-figures a:hover span{color:var(--ink)}
+    .proof-figures b{font-family:var(--serif);font-weight:600;white-space:nowrap;font-size:clamp(26px,2.3vw,34px);line-height:1.05;letter-spacing:-.01em;color:var(--amber)}
+    .proof-figures span{font-size:13px;line-height:1.5}
+    @media(max-width:1100px){.proof-figures{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
+
+    .hero-contact{margin:28px 0 0;gap:12px 22px}
+    .hero-contact-mail{background:var(--ink);border-radius:6px;font-size:13px;font-weight:600;padding:12px 18px}
+    .hero-contact-mail:hover{background:var(--teal)}
+    .hero-contact-phone{color:var(--teal);font-size:13px;font-weight:500;text-decoration-color:rgba(13,110,120,.4)}
+
+    /* Frise : l'élément marquant, sur une échelle de temps réelle (1 colonne = 1 mois, 2016–2027). */
+    .timeline{margin:64px 0 0;scroll-margin-top:20px}
+    .timeline h2{font-size:clamp(25px,2.6vw,34px);line-height:1.2;margin:0 0 10px;color:var(--ink)}
+    .timeline-intro{font-size:14px;line-height:1.6;color:var(--slate);max-width:62ch;margin:0}
+    .timeline-scroll{overflow-x:auto;margin:22px 0 0;padding:0 0 30px;scrollbar-width:thin;scrollbar-color:#9fb1bf transparent}
+    .timeline-grid{--spill:84px;position:relative;min-width:940px;padding-right:var(--spill);background-image:repeating-linear-gradient(to right,var(--rule) 0 1px,transparent 1px calc(100% / 12));background-size:calc(100% - var(--spill)) 100%;background-repeat:no-repeat}
+    .tl-axis{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border-bottom:2px solid var(--ink);margin-bottom:4px}
+    .tl-axis span{font-family:var(--serif);font-weight:500;font-size:clamp(17px,1.7vw,23px);line-height:1;color:var(--ink);padding:0 0 10px 7px;font-variant-numeric:lining-nums tabular-nums}
+    .tl-axis span:last-child{color:var(--teal)}
+    .tl-lane{margin-top:18px}
+    .tl-lane-formation{margin-top:30px}
+    .tl-lane h3{position:sticky;left:0;display:inline-block;margin:0 0 8px;padding:2px 8px 2px 0;background:var(--paper);font-size:13px;font-weight:600;color:var(--slate)}
+    .tl-lane ol{list-style:none;margin:0;padding:0;display:grid;align-items:start;grid-template-columns:repeat(144,minmax(0,1fr));grid-auto-flow:row dense;row-gap:6px}
+    .tl-item{grid-column:var(--s)/var(--e);min-width:0;display:flex;flex-direction:column;gap:3px;padding:9px 10px 10px;background:#fff;border:1px solid var(--rule);border-left:3px solid var(--ink);border-radius:3px;font-size:12px;line-height:1.4;color:var(--slate);position:relative;z-index:1}
+    .tl-dates{font-size:11.5px;font-weight:500;color:var(--slate);font-variant-numeric:tabular-nums}
+    .tl-item strong{font-size:13px;font-weight:600;line-height:1.3;color:var(--ink)}
+    .tl-proofs{list-style:none;margin:5px 0 0;padding:6px 0 0;border-top:1px solid var(--rule);display:flex;flex-direction:column;gap:4px}
+    .tl-proofs a{color:var(--teal);font-weight:500;text-decoration:underline;text-decoration-color:rgba(13,110,120,.35);text-underline-offset:3px}
+    .tl-proofs a:hover{color:var(--ink);text-decoration-color:currentColor}
+    .tl-lane-pro .tl-item{background:#e3eff0;border-color:#c3dcdf;border-left-color:var(--teal)}
+    .tl-lane-perso .tl-item{background:rgba(255,255,255,.55);border-style:dashed;border-left:3px solid var(--slate)}
+    .tl-item.is-open{border-right-style:dashed}
+    .tl-item.is-short{overflow:visible;padding-right:0}
+    .tl-item.is-short>*{width:max-content;max-width:150px}
+    .tl-item.is-short .tl-proofs{border-top:0;padding-top:0}
+    .tl-now{position:absolute;top:40px;left:calc((var(--s) - 1) * (100% - var(--spill)) / 144);margin:0;padding:3px 8px 0 0;border-right:2px solid var(--teal);height:22px;transform:translateX(-100%);pointer-events:none}
+    .tl-now span{display:block;white-space:nowrap;font-size:12px;font-weight:600;line-height:1.2;color:var(--teal)}
+    .timeline-foot{font-size:12.5px;line-height:1.6;color:var(--slate);margin:4px 0 0;max-width:80ch}
+    .timeline-foot a{color:var(--teal);text-underline-offset:3px}
+    @media(max-width:760px){
+      .timeline-scroll{overflow:visible;padding-bottom:0}
+      .timeline-grid{min-width:0;padding:0;background:none}
+      .tl-axis,.tl-now{display:none}
+      .tl-lane ol{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+      .tl-item.is-short{padding-right:10px}
+      .tl-item.is-short>*{width:auto;max-width:none}
+      .tl-item.is-short .tl-proofs{border-top:1px solid var(--rule);padding-top:6px}
+    }
+
+    /* Étude vedette et parcours : du texte composé plutôt que des cartes. */
+    .featured-study{margin:64px 0 0;padding:28px 0 0;border:0;border-top:1px solid var(--rule);border-radius:0;background:none}
+    .featured-kicker{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--teal)}
+    .featured-study h2{font-size:clamp(24px,2.5vw,32px);line-height:1.2;margin:0 0 12px;color:var(--ink)}
+    .featured-study p:not(.featured-kicker){font-size:15px;line-height:1.7;color:var(--slate);max-width:64ch;margin:0 0 20px}
+    .journey-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin:56px 0 0}
+    .journey-card{min-height:0;padding:16px 0 0;gap:14px;background:none;border:0;border-top:2px solid var(--ink);border-radius:0;box-shadow:none}
+    .journey-card:hover{transform:none;box-shadow:none}.journey-card:hover strong{color:var(--teal)}
+    .journey-copy strong{font-family:var(--serif);font-weight:600;font-size:clamp(19px,1.8vw,23px);letter-spacing:-.01em;color:var(--ink)}
+    .journey-copy>span{font-size:14px;line-height:1.6;color:var(--slate)}
+    .journey-foot{padding:0;border:0;color:var(--teal);font-size:13px;font-weight:600;text-decoration:underline;text-decoration-color:rgba(13,110,120,.4);text-underline-offset:4px;justify-content:flex-start}
+    @media(max-width:760px){.journey-grid{grid-template-columns:1fr;gap:22px}}
+    @media(max-width:480px){.hero-contact-mail{flex:1 1 100%;justify-content:center}.hero-contact-phone{padding:6px 0}.proof-figures{gap:20px 16px}}
+
+    /* Vues secondaires : bordures fines, rayons discrets, sans ombre ni dégradé décoratif. */
+    .project-card,.catalogue-button,.theme-card,.detail-panel,.skill-section,.education-card,.research-case,.kpi-framework,.kpi-axis,.metric,.prospects,.human-evidence,.what-it-means{box-shadow:none!important;border-radius:8px}
+    .project-card:hover,.catalogue-button:hover,.theme-card:hover{transform:none;box-shadow:none;border-color:var(--teal)}
+    .project-card:before{background:var(--teal)}
+    .project-card.tone-legal:before,.project-card.tone-creative:before,.project-card.tone-insurance:before{background:var(--ink)}
+    .catalogue-action-arrow,.card-arrow{display:none}
+    .catalogue-icon{border-radius:6px}
+    .catalogue-theme-marketing,.catalogue-group.catalogue-theme-marketing{--cat-accent:#0d6e78;--cat-soft:#e3eff0}
+    .catalogue-theme-risques,.catalogue-group.catalogue-theme-risques{--cat-accent:#1f4a73;--cat-soft:#e5ecf3}
+    .catalogue-theme-droit,.catalogue-group.catalogue-theme-droit{--cat-accent:#5a4632;--cat-soft:#efe9e2}
+    .catalogue-theme-innovation,.catalogue-group.catalogue-theme-innovation{--cat-accent:#2f6150;--cat-soft:#e4eee9}
+    .theme-card{border-top-width:1px}
+    .research-case{background:#fff;border-color:var(--rule)}
+    .research-question{border-left-color:var(--teal)}
+    .research-question strong{color:var(--ink)}
+    .research-case-kicker{color:var(--teal)}
+    .human-evidence{background:#fff;border-color:var(--rule)}.human-evidence h3,.human-evidence li b{color:var(--ink)}
+    .prospects{background:#fff;border-color:var(--rule)}
+    .outcome{background:#e3eff0;border-left-color:var(--teal)}.outcome h3{color:var(--teal)}
+    .metric{background:#fff;border-color:var(--rule)}.metric b{font-family:var(--serif);font-weight:600;color:var(--amber)}
+    .method-steps li:before{background:#e3eff0;color:var(--teal);border-radius:4px}
+    .category-number,.skill-category:nth-of-type(2) .category-number,.skill-category:nth-of-type(3) .category-number{background:#e6ecef;color:var(--ink);border-radius:4px}
+    .matched-line span,.criteria-chip,.selection-count{border-radius:4px}
+    .kpi-framework{background:#fff;border-color:var(--rule)}
+    .card-tag{color:var(--slate)}
+    .research-source-note,.detail-note,.result-footer-note{color:var(--slate)}
+
+    /* Contact final et colonne de profil. */
+    .contact{background:var(--ink);border-radius:10px}
+    .contact h2{font-size:26px}
+    .contact-links a{border-radius:6px;font-size:12px;font-weight:600}
+    .profile{background:#12304c}
+    .profile h2{font-size:30px;letter-spacing:-.01em}
+    .profile-role{font-size:13px;font-weight:500}
+    .profile h3{font-family:var(--serif);font-weight:600;font-size:18px;letter-spacing:0}
+    .profile-story p,.profile-more p{font-size:13px!important;line-height:1.7!important;color:#d3e0ea!important;margin:0 0 12px}
+    .profile-more{display:block}
+    .profile-more summary{font-size:13px;font-weight:600;color:#9fd6da}
+    .profile-more[open] summary{margin-bottom:10px}
+    .profile-fact b{font-family:var(--serif);font-weight:600;letter-spacing:0}
+    .profile-contacts a{border-radius:6px}
+    .profile-photo{border-radius:8px}
+    @media(max-width:930px){.profile .profile-more p{font-size:13px!important}}
   </style>
   <link rel="stylesheet" href="chatbot/chat.css">
   <script type="application/ld+json">
@@ -549,19 +707,8 @@
         <div class="navlinks"><a class="nav-projects" href="#realisations" data-view-target="catalogue">Réalisations</a><a class="nav-formation" href="#formation" data-view-target="formation">Formation</a><a href="cv-victor-travers.pdf" target="_blank" rel="noopener">CV PDF</a><a href="#contact" class="nav-cta">Me contacter ↗</a></div>
       </nav>
       <header class="hero hero-entry" id="accueil" aria-labelledby="welcomeTitle">
-        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Votre recrutement, mon parcours</p>
-        <h1 id="welcomeTitle">Analyse de performance et marketing des offres : <span class="title-highlight">une vision transversale de l’assurance.</span></h1>
+        <h1 id="welcomeTitle">Analyse de performance et marketing des offres : une vision transversale de l’assurance.</h1>
         <p class="hero-desc">Je recherche dès le <strong>1er janvier 2027</strong> une opportunité en études, marketing des offres ou pilotage transverse en assurance. Mon expérience en sinistres, souscription et marketing m’a appris à croiser indicateurs techniques, besoins sociétaires et réalités de terrain pour éclairer les décisions.</p>
-        <article class="featured-study" aria-labelledby="featuredStudyHeading">
-          <p class="eyebrow">Mission-conseil · MAIF ACE · 2026</p>
-          <h2 id="featuredStudyHeading">Comment piloter la performance d’une offre d’assurance ?</h2>
-          <p>Sur le contrat Auto-Mission, j’ai rapproché rentabilité, sinistralité, portefeuille et retours des métiers. J’ai formulé des recommandations et conçu des KPI, repris par le chargé de marketing mobilité pour construire le futur dispositif de pilotage du contrat.</p>
-          <a class="btn btn-primary" href="#projet-auto">Découvrir ma mission Auto-Mission <span aria-hidden="true">→</span></a>
-        </article>
-        <nav class="proof-shortcuts" aria-label="Deux autres réalisations">
-          <a href="#projet-automation">Découvrir mon outil de veille stratégique en assurance <span aria-hidden="true">↗</span></a>
-          <a href="#projet-underwriting">Voir comment j’analyse les risques des collectivités et associations chez Groupama <span aria-hidden="true">↗</span></a>
-        </nav>
         <ul class="proof-figures" aria-label="Quelques résultats mesurés">
           <li><a href="#projet-newsletter"><b>60&nbsp;%</b><span>d’ouverture pour ma newsletter de veille, diffusée à 200+ collaborateurs MAIF</span></a></li>
           <li><a href="#projet-social"><b>300 → 4&nbsp;800</b><span>relations LinkedIn en 18 mois, grâce à une ligne éditoriale sur l’assurance</span></a></li>
@@ -569,113 +716,77 @@
           <li><a href="#projet-smart"><b>2<sup>e</sup>&nbsp;/&nbsp;6</b><span>équipes au Challenge S.M.A.R.T., devant un jury de 10 membres</span></a></li>
         </ul>
         <div class="hero-contact" aria-label="Disponibilité et contact">
-          <span class="hero-contact-availability"><span aria-hidden="true">●</span> Disponible à partir du 1er janvier 2027</span>
-          <a href="mailto:victortravers79@gmail.com?subject=%C3%89change%20professionnel%20-%20Assurance" class="hero-contact-mail">Me proposer un échange <span aria-hidden="true">→</span></a>
+          <a href="mailto:victortravers79@gmail.com?subject=%C3%89change%20professionnel%20-%20Assurance" class="hero-contact-mail">Me proposer un échange</a>
           <a href="tel:+33669230303" class="hero-contact-phone">M’appeler</a>
+          <a href="cv-victor-travers.pdf" target="_blank" rel="noopener" class="hero-contact-phone">Télécharger mon CV</a>
         </div>
-        <nav class="journey-grid" aria-label="Explorer le portfolio">
-          <a class="journey-card" href="#realisations" data-view-target="catalogue">
-            <span class="journey-copy"><strong>Explorer les 14 réalisations par thématique</strong></span>
-            <span class="journey-foot">Choisir une thématique <span aria-hidden="true">→</span></span>
-          </a>
-          <a class="journey-card" href="#selectionArea" data-view-target="criteria">
-            <span class="journey-copy"><strong>Trouver les réalisations qui correspondent à votre poste</strong>
-              <span>Choisissez les compétences recherchées pour découvrir trois exemples de mon travail.</span></span>
-            <span class="journey-foot">Choisir les compétences <span aria-hidden="true">→</span></span>
-          </a>
-        </nav>
 
-        <section class="career-timeline" id="parcours-professionnel" aria-labelledby="careerHeading">
-          <p class="eyebrow">Formations, expériences, réalisations</p>
-          <h2 id="careerHeading">Mon parcours et mes réalisations</h2>
-          <p class="career-intro">Explorez dix ans de parcours : les aires colorées situent mes formations et mes expériences, tandis que les cartes distinguent les expériences professionnelles, les missions d’alternance, les réalisations académiques, les projets personnels et les engagements associatifs.</p>
-          <div class="career-legend" aria-label="Légende des couleurs des réalisations">
-            <strong>Comprendre les couleurs des cartes :</strong>
-            <span class="career-key career-key-pro">Turquoise · Expérience professionnelle</span>
-            <span class="career-key career-key-alternance">Bleu · Mission en alternance</span>
-            <span class="career-key career-key-academic">Violet · Réalisation académique</span>
-            <span class="career-key career-key-personal">Orange · Projet personnel (bande sur plusieurs périodes)</span>
-            <span class="career-key career-key-association">Rose · Engagement associatif</span>
-          </div>
-          <div class="career-navigator">
-            <span class="career-swipe-hint">← Faites défiler les périodes de 2016 à 2026 →</span>
-            <div class="career-navigation" aria-label="Parcourir la frise chronologique">
-              <button type="button" id="careerBack" class="career-arrow" aria-label="Afficher la période précédente" title="Période précédente">←</button>
-              <span id="careerPosition" class="career-position" aria-live="polite">1 / 6</span>
-              <button type="button" id="careerForward" class="career-arrow" aria-label="Afficher la période suivante" title="Période suivante">→</button>
+        <section class="timeline" id="parcours-professionnel" aria-labelledby="careerHeading">
+          <h2 id="careerHeading">Dix ans entre droit, sinistres et marketing</h2>
+          <p class="timeline-intro">Mes formations, expériences et projets, placés sur le calendrier réel. Les liens ouvrent la fiche détaillée de chaque réalisation.</p>
+          <div class="timeline-scroll" role="region" tabindex="0" aria-label="Frise chronologique de 2016 à 2027">
+            <div class="timeline-grid">
+              <div class="tl-axis" aria-hidden="true"><span>2016</span><span>2017</span><span>2018</span><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span></div>
+              <section class="tl-lane tl-lane-formation" aria-labelledby="laneFormation">
+                <h3 id="laneFormation">Formation</h3>
+                <ol>
+              <li class="tl-item" style="--s:9;--e:33"><span class="tl-dates">2016–2018</span><strong>DUT Gestion des entreprises et des administrations</strong><span class="tl-place">IUT de Niort</span></li>
+              <li class="tl-item" style="--s:33;--e:69"><span class="tl-dates">2018–2021</span><strong>Licence de droit des assurances</strong><span class="tl-place">Pôle universitaire de Niort</span></li>
+              <li class="tl-item" style="--s:69;--e:93"><span class="tl-dates">2021–2023</span><strong>Master de droit des assurances</strong><span class="tl-place">Pôle universitaire de Niort</span><ul class="tl-proofs"><li><a href="#projet-memoire">Mémoire : l’assurabilité des collectivités</a></li></ul></li>
+              <li class="tl-item" style="--s:105;--e:129"><span class="tl-dates">2024–2026</span><strong>Titre RNCP Bac+5, marketing et relation client en assurance</strong><span class="tl-place">IFPASS et ICD Business School</span><ul class="tl-proofs"><li><a href="#projet-auto">Mission-conseil Auto-Mission</a></li><li><a href="#projet-smart">Challenge S.M.A.R.T., 2e place</a></li></ul></li>
+                </ol>
+              </section>
+              <section class="tl-lane tl-lane-pro" aria-labelledby="lanePro">
+                <h3 id="lanePro">Expériences professionnelles</h3>
+                <ol>
+              <li class="tl-item" style="--s:69;--e:93"><span class="tl-dates">2021–2023</span><strong>Groupama</strong><span class="tl-place">Alternance et CDD</span><ul class="tl-proofs"><li><a href="#projet-underwriting">Souscription : collectivités et associations</a></li><li><a href="#projet-claims_groupama">Gestion des sinistres auto</a></li></ul></li>
+              <li class="tl-item" style="--s:93;--e:105"><span class="tl-dates">2023–2024</span><strong>MAPA</strong><span class="tl-place">Sinistres corporels</span><ul class="tl-proofs"><li><a href="#projet-claims_mapa">Suivi des dossiers corporels</a></li></ul></li>
+              <li class="tl-item" style="--s:105;--e:129"><span class="tl-dates">2024–2026</span><strong>MAIF, marketing des offres</strong><span class="tl-place">Alternance</span><ul class="tl-proofs"><li><a href="#projet-studies">Benchmarks des offres</a></li><li><a href="#projet-portfolio">Analyse de portefeuille</a></li><li><a href="#projet-newsletter">Newsletter de veille</a></li></ul></li>
+              <li class="tl-item is-short" style="--s:129;--e:133"><span class="tl-dates">2026</span><strong>MAIF VIE</strong><span class="tl-place">CDD, assurance de personnes</span><ul class="tl-proofs"><li><a href="#projet-claims_life">Clauses bénéficiaires</a></li></ul></li>
+                </ol>
+              </section>
+              <section class="tl-lane tl-lane-perso" aria-labelledby="lanePerso">
+                <h3 id="lanePerso">Projets et engagement</h3>
+                <ol>
+              <li class="tl-item is-engagement" style="--s:69;--e:93"><span class="tl-dates">2021–2023</span><strong>Rotaract Niort</strong><span class="tl-place">Vice-présidence</span><ul class="tl-proofs"><li><a href="#projet-rotaract">Coordination de 11 bénévoles</a></li></ul></li>
+              <li class="tl-item is-open is-engagement" style="--s:109;--e:133"><span class="tl-dates">2025 → aujourd’hui</span><strong>Communauté LinkedIn de l’assurance</strong><span class="tl-place">Projet personnel</span><ul class="tl-proofs"><li><a href="#projet-social">De 300 à 4 800 relations</a></li></ul></li>
+              <li class="tl-item is-short is-open is-engagement" style="--s:127;--e:133"><span class="tl-dates">Juillet 2026 → aujourd’hui</span><strong>Outil de veille stratégique avec l’IA</strong><span class="tl-place">Projet personnel</span><ul class="tl-proofs"><li><a href="#projet-automation">Make, IA et WordPress</a></li></ul></li>
+                </ol>
+              </section>
+              <p class="tl-now" style="--s:133"><span>Disponible en janvier 2027</span></p>
             </div>
           </div>
-          <div class="career-viewport" id="careerViewport" role="region" tabindex="0" aria-label="Frise chronologique horizontale, de 2016 à 2026">
-            <ol class="career-track">
-              <li class="career-period career-period-dut" aria-label="2016–2018 : DUT Gestion des Entreprises et des Administrations"><div class="career-period-head career-period-head--logos"><span class="career-period-years">2016–2018</span><div class="career-period-logos" role="group" aria-label="Établissement de formation"><span class="career-logo-asset"><img class="career-period-logo career-logo-up" src="https://www.univ-poitiers.fr/wp-content/uploads/sites/10/2026/09/Logo-de-luniversite-de-Poitiers-couleurs-PNG-1-300x207.png.pagespeed.ce.V69Mxjfzk8.png" alt="Logo Université de Poitiers" title="Université de Poitiers" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span class="career-logo-fallback" aria-hidden="true">Université de Poitiers</span></span></div><h3>DUT Gestion des Entreprises et des Administrations</h3><p class="career-period-context">IUT de Niort</p></div><p class="career-degree-desc">Gestion, économie, comptabilité et premiers fondamentaux du marketing.</p><a href="#formation" data-view-target="formation" class="career-degree-link">Consulter la formation ↗</a></li>
-              <li class="career-period career-period-licence" aria-label="2018–2021 : Licence de Droit des Assurances"><div class="career-period-head career-period-head--logos"><span class="career-period-years">2018–2021</span><div class="career-period-logos" role="group" aria-label="Établissement de formation"><span class="career-logo-asset"><img class="career-period-logo career-logo-up" src="https://www.univ-poitiers.fr/wp-content/uploads/sites/10/2026/09/Logo-de-luniversite-de-Poitiers-couleurs-PNG-1-300x207.png.pagespeed.ce.V69Mxjfzk8.png" alt="Logo Université de Poitiers" title="Université de Poitiers" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span class="career-logo-fallback" aria-hidden="true">Université de Poitiers</span></span></div><h3>Licence de Droit des Assurances</h3><p class="career-period-context">Pôle Universitaire de Niort</p></div><p class="career-degree-desc">Droit des contrats, garanties et mécanismes fondamentaux de l’assurance.</p><a href="#formation" data-view-target="formation" class="career-degree-link">Consulter la formation ↗</a></li>
-              <li class="career-period career-period-master" aria-label="2021–2023 : Master de Droit des Assurances"><div class="career-period-head career-period-head--logos"><span class="career-period-years">2021–2023</span><div class="career-period-logos" role="group" aria-label="Établissements et entreprise d’alternance"><span class="career-logo-asset"><img class="career-period-logo career-logo-up" src="https://www.univ-poitiers.fr/wp-content/uploads/sites/10/2026/09/Logo-de-luniversite-de-Poitiers-couleurs-PNG-1-300x207.png.pagespeed.ce.V69Mxjfzk8.png" alt="Logo Université de Poitiers" title="Université de Poitiers" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span class="career-logo-fallback" aria-hidden="true">Université de Poitiers</span></span><span class="career-logo-asset"><img class="career-period-logo career-logo-groupama" src="https://images.ctfassets.net/8tpbxzn2rg50/1lU4ekQZcrTPRSYfKd5JE9/122d8e3d4306829a71ede8d5f224341a/groupama-nouveau-logo.png" alt="Logo Groupama" title="Groupama" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span class="career-logo-fallback" aria-hidden="true">Groupama</span></span></div><h3>Master de Droit des Assurances</h3><p class="career-period-context">Pôle Universitaire de Niort</p></div><p class="career-degree-desc">Formation d’approfondissement en droit des assurances, associant analyse des contrats, des risques et application du cadre juridique aux situations assurantielles, complétée par une alternance chez Groupama.</p><div class="career-proof-grid">
-                <a class="career-proof career-proof-pro" href="#projet-claims_groupama" aria-label="Expérience professionnelle : Groupama · Sinistres auto — voir la fiche détaillée"><span class="career-proof-top"><svg class="career-proof-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Expérience professionnelle</span><strong>Groupama · Sinistres auto</strong><span class="career-proof-desc">Gestion des dossiers automobiles et conseil aux assurés.</span><span class="career-proof-action">Découvrir la fiche ↗</span></a>
-                <a class="career-proof career-proof-pro" href="#projet-underwriting" aria-label="Expérience professionnelle : Groupama · Souscription — voir la fiche détaillée"><span class="career-proof-top"><svg class="career-proof-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Expérience professionnelle</span><strong>Groupama · Souscription</strong><span class="career-proof-desc">Risques, contrats des collectivités et associations.</span><span class="career-proof-action">Découvrir la fiche ↗</span></a>
-                <a class="career-proof career-proof-academic" href="#projet-memoire" aria-label="Réalisation académique : Mémoire de Master — voir la fiche détaillée"><span class="career-proof-top"><svg class="career-proof-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3.5 3 8.5 3 12 0v-5M22 9v6"/></svg>Réalisation académique</span><strong>Mémoire de Master</strong><span class="career-proof-desc">Assurabilité des collectivités et marchés publics.</span><span class="career-proof-action">Découvrir la fiche ↗</span></a>
-                <a class="career-proof career-proof-association" href="#projet-rotaract" aria-label="Engagement associatif : Rotaract Niort — voir la fiche détaillée"><span class="career-proof-top"><svg class="career-proof-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>Engagement associatif</span><strong>Rotaract Niort</strong><span class="career-proof-desc">Vice-présidence et coordination de bénévoles.</span><span class="career-proof-action">Découvrir la fiche ↗</span></a>
-              </div><a href="#formation" data-view-target="formation" class="career-degree-link">Consulter la formation ↗</a></li>
-              <li class="career-period career-period-mapa" aria-label="2023–2024 : MAPA, CDD"><div class="career-period-head"><span class="career-period-years">2023–2024</span><h3>MAPA · CDD</h3><p class="career-period-context">Expérience professionnelle · Gestion des sinistres corporels</p></div><div class="career-proof-grid">
-                <a class="career-proof career-proof-pro" href="#projet-claims_mapa" aria-label="Expérience professionnelle : Gestion des sinistres corporels — voir la fiche détaillée"><span class="career-proof-top"><svg class="career-proof-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Expérience professionnelle</span><strong>Gestion des sinistres corporels</strong><span class="career-proof-desc">Suivi des dossiers et accompagnement des assurés.</span><span class="career-proof-action">Découvrir la fiche ↗</span></a>
-              </div></li>
-              <li class="career-period career-period-rncp" aria-label="2024–2026 : Titre RNCP Bac+5 · Marketing et relation client en assurance"><div class="career-period-head career-period-head--logos"><span class="career-period-years">2024–2026</span><div class="career-period-logos" role="group" aria-label="Établissements et entreprise d’alternance"><span class="career-logo-asset"><img class="career-period-logo career-logo-ifpass" src="https://www.planetecsca.fr/app/uploads/2024/06/ifpass.png" alt="Logo IFPASS" title="IFPASS" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span class="career-logo-fallback" aria-hidden="true">IFPASS</span></span><span class="career-logo-asset"><img class="career-period-logo career-logo-igensia" src="https://www.igensia-education.fr/sites/igensia/files/igs/2026-06/Logo_ISB.png" alt="Logo IGENSIA School of Business (ex ICD)" title="IGENSIA School of Business (ex ICD)" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span class="career-logo-fallback" aria-hidden="true">IGENSIA</span></span><span class="career-logo-asset"><img class="career-period-logo career-logo-maif" src="https://upload.wikimedia.org/wikipedia/commons/9/97/Logo_Maif_2019.svg" alt="Logo MAIF" title="MAIF" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span class="career-logo-fallback" aria-hidden="true">MAIF</span></span></div><h3>Titre RNCP Bac+5 · Marketing et relation client en assurance</h3><p class="career-period-context">IFPASS &amp; ICD Business School · Alternance MAIF</p></div><p class="career-degree-desc">Formation centrée sur le marketing des offres, la relation client et l’analyse de marché en assurance, mise en pratique au cours de mon alternance à la MAIF.</p><div class="career-proof-grid">
-                <a class="career-proof career-proof-alternance" href="#projet-studies" aria-label="Mission en alternance : MAIF · Études de marché — voir la fiche détaillée"><span class="career-proof-top"><svg class="career-proof-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M8.5 13l2.5 2.5 4.5-5"/></svg>Mission en alternance</span><strong>MAIF · Études de marché</strong><span class="career-proof-desc">Benchmarks et analyse du positionnement des offres.</span><span class="career-proof-action">Découvrir la fiche ↗</span></a>
-                <a class="career-proof career-proof-academic" href="#projet-auto" aria-label="Réalisation académique : Mission conseil Auto-Mission — voir la fiche détaillée"><span class="career-proof-top"><svg class="career-proof-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3.5 3 8.5 3 12 0v-5M22 9v6"/></svg>Réalisation académique</span><strong>Mission conseil Auto-Mission</strong><span class="career-proof-desc">Analyse de performance et KPI repris pour le pilotage du contrat.</span><span class="career-proof-action">Découvrir la fiche ↗</span></a>
-                <a class="career-proof career-proof-alternance" href="#projet-portfolio" aria-label="Mission en alternance : MAIF · Analyse de portefeuille — voir la fiche détaillée"><span class="career-proof-top"><svg class="career-proof-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M8.5 13l2.5 2.5 4.5-5"/></svg>Mission en alternance</span><strong>MAIF · Analyse de portefeuille</strong><span class="career-proof-desc">Sinistralité, indicateurs et usages clients.</span><span class="career-proof-action">Découvrir la fiche ↗</span></a>
-                <a class="career-proof career-proof-academic" href="#projet-smart" aria-label="Réalisation académique : Challenge S.M.A.R.T. — voir la fiche détaillée"><span class="career-proof-top"><svg class="career-proof-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3.5 3 8.5 3 12 0v-5M22 9v6"/></svg>Réalisation académique</span><strong>Challenge S.M.A.R.T.</strong><span class="career-proof-desc">2e place : projet d’éducation financière.</span><span class="career-proof-action">Découvrir la fiche ↗</span></a>
-                <a class="career-proof career-proof-alternance" href="#projet-newsletter" aria-label="Mission en alternance : MAIF · Newsletter de veille — voir la fiche détaillée"><span class="career-proof-top"><svg class="career-proof-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M8.5 13l2.5 2.5 4.5-5"/></svg>Mission en alternance</span><strong>MAIF · Newsletter de veille</strong><span class="career-proof-desc">Communication de veille auprès des équipes.</span><span class="career-proof-action">Découvrir la fiche ↗</span></a>
-              </div><a href="#formation" data-view-target="formation" class="career-degree-link">Consulter la formation ↗</a></li>
-              <li class="career-period career-period-maifvie" aria-label="2026 : MAIF VIE, contrat à durée déterminée">
-                <div class="career-period-head">
-                  <span class="career-period-years">2026</span>
-                  <h3>MAIF VIE · CDD</h3>
-                  <p class="career-period-context">Expérience professionnelle indépendante du titre RNCP et de l’alternance MAIF</p>
-                </div>
-                <div class="career-proof-grid">
-                  <a class="career-proof career-proof-pro" href="#projet-claims_life" aria-label="Expérience professionnelle en CDD : MAIF VIE · Assurance de personnes — voir la fiche détaillée"><span class="career-proof-top"><svg class="career-proof-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Expérience professionnelle</span><strong>MAIF VIE · Assurance de personnes</strong><span class="career-proof-desc">CDD · Gestion des dossiers et clauses bénéficiaires.</span><span class="career-proof-action">Découvrir la fiche ↗</span></a>
-                </div>
-              </li>
-            <li class="career-project-lanes" aria-label="Projets personnels menés en parallèle, de 2025 à aujourd’hui">
-                <p class="career-project-heading">Projets personnels en parallèle</p>
-                <a href="#projet-social" class="career-project-band career-project-linkedin" aria-label="Projet personnel : Animation d’une communauté de professionnels de l’assurance, de 2025 à aujourd’hui — découvrir la fiche">
-                  <span class="career-project-band-main">
-                    <span class="career-project-band-kicker">Projet personnel</span>
-                    <strong>Animation d’une communauté de professionnels de l’assurance</strong>
-                    <span class="career-project-band-dates">2025 → Aujourd’hui</span>
-                  </span>
-                  <span class="career-project-band-arrow" aria-hidden="true">↗</span>
-                </a>
-                <a href="#projet-automation" class="career-project-band career-project-ia" aria-label="Projet personnel : Création d’un outil de veille stratégique IA, depuis juillet 2026 jusqu’à aujourd’hui — découvrir la fiche">
-                  <span class="career-project-band-main">
-                    <span class="career-project-band-kicker">Projet personnel</span>
-                    <strong>Création d’un outil de veille stratégique IA</strong>
-                    <span class="career-project-band-dates">Juillet 2026 → Aujourd’hui</span>
-                  </span>
-                  <span class="career-project-band-arrow" aria-hidden="true">↗</span>
-                </a>
-              </li>
-            </ol>
-          </div>
-          
-          <p class="career-additional">Autre réalisation transversale : <a href="#projet-regulation">pratique contractuelle et réglementaire ↗</a></p>
-          <div class="career-footer">
-            
-            <a class="career-all" href="#realisations" data-view-target="catalogue">Explorer les 14 réalisations <span aria-hidden="true">→</span></a>
-          </div>
+          <p class="timeline-foot">Positions au mois près à titre indicatif ; les dates écrites font foi. Réalisation transversale à toutes ces expériences : <a href="#projet-regulation">pratique contractuelle et réglementaire</a>. <a href="#formation" data-view-target="formation">Détail de mes formations</a>.</p>
         </section>
-        <section class="home-education" aria-labelledby="homeEducationHeading">
-          <div class="home-education-head"><h2 id="homeEducationHeading">Ma formation en droit et marketing de l’assurance</h2></div>
-          <a class="home-education-more" href="#formation" data-view-target="formation">Consulter mon cursus détaillé <span aria-hidden="true">→</span></a>
-        </section>
+
+        <article class="featured-study" aria-labelledby="featuredStudyHeading">
+          <p class="featured-kicker">Mission-conseil pour la MAIF, 2026</p>
+          <h2 id="featuredStudyHeading">Comment piloter la performance d’une offre d’assurance ?</h2>
+          <p>Sur le contrat Auto-Mission, j’ai rapproché rentabilité, sinistralité, portefeuille et retours des métiers. J’ai formulé des recommandations et conçu des KPI, repris par le chargé de marketing mobilité pour construire le futur dispositif de pilotage du contrat.</p>
+          <a class="btn btn-primary" href="#projet-auto">Lire l’étude de cas Auto-Mission</a>
+        </article>
+
+        <nav class="journey-grid" aria-label="Explorer le portfolio">
+          <a class="journey-card" href="#realisations" data-view-target="catalogue">
+            <span class="journey-copy"><strong>Parcourir les 14 réalisations</strong>
+              <span>Classées en quatre thématiques : marketing et études, souscription et sinistres, droit des assurances, innovation et engagement.</span></span>
+            <span class="journey-foot">Choisir une thématique</span>
+          </a>
+          <a class="journey-card" href="#selectionArea" data-view-target="criteria">
+            <span class="journey-copy"><strong>Partir des compétences de votre poste</strong>
+              <span>Cochez les compétences recherchées : je vous montre les trois réalisations qui les illustrent le mieux.</span></span>
+            <span class="journey-foot">Choisir les compétences</span>
+          </a>
+        </nav>
       </header>
       <section class="skill-section" id="selectionArea" aria-labelledby="skills-title" hidden>
         <div class="view-switch"><a href="#accueil" data-view-target="home" class="view-home">← Changer de mode d'exploration</a><span class="view-label">Parcours personnalisé</span></div>
-        <div class="section-heading"><div><p class="eyebrow">Sélection des compétences · Parcours personnalisé</p><h2 id="skills-title">Quelles compétences recherchez-vous&nbsp;?</h2><p>Vous pouvez cocher plusieurs critères, même dans des domaines différents. Je sélectionnerai trois expériences concrètes qui illustrent au mieux les compétences recherchées.</p></div><span class="selection-count" id="selectionCount" aria-live="polite">0 sélection</span></div>
+        <div class="section-heading"><div><h2 id="skills-title">Quelles compétences recherchez-vous&nbsp;?</h2><p>Vous pouvez cocher plusieurs critères, même dans des domaines différents. Je sélectionnerai trois expériences concrètes qui illustrent au mieux les compétences recherchées.</p></div><span class="selection-count" id="selectionCount" aria-live="polite">0 sélection</span></div>
         <form id="skillForm">
           <div id="skillGroups"></div>
           <div class="select-footer">
             <p class="select-note"><strong>Votre sélection reste privée.</strong> Aucun formulaire envoyé, aucun cookie, aucun suivi. Les choix servent seulement à personnaliser les exemples.</p>
-            <button type="submit" id="generate" class="btn btn-primary" disabled>Découvrir mes 3 exemples <span aria-hidden="true">→</span></button>
+            <button type="submit" id="generate" class="btn btn-primary" disabled>Découvrir mes 3 exemples</button>
           </div>
         </form>
       </section>
@@ -686,7 +797,7 @@
         <div class="view-switch"><a href="#accueil" data-view-target="home" class="view-home">← Changer de mode d'exploration</a><span class="view-label">Exploration libre</span></div>
         <div id="catalogueLanding">
           <div class="catalogue-heading">
-            <p class="eyebrow">Exploration libre · À vous de choisir</p>
+            
             <h2 id="catalogueHeading">Quelle thématique souhaitez-vous explorer&nbsp;?</h2>
             <p>Choisissez un domaine pour consulter uniquement les réalisations correspondantes. Vous pourrez revenir à tout moment aux quatre thématiques.</p>
           </div>
@@ -695,7 +806,7 @@
         <div id="catalogueExplore" hidden>
           <div class="view-switch"><a href="#realisations" data-view-target="catalogue" class="view-home">← Choisir une autre thématique</a><span class="view-label">Expériences et projets</span></div>
           <div class="catalogue-heading">
-            <p class="eyebrow">Mes expériences et projets</p>
+            
             <h2 id="themeHeading" tabindex="-1"></h2>
             <p id="themeDescription"></p>
           </div>
@@ -705,12 +816,12 @@
       </section>
       <section class="education-section" id="formation" aria-labelledby="educationHeading" hidden>
         <div class="view-switch"><a href="#accueil" data-view-target="home" class="view-home">← Changer de mode d'exploration</a><span class="view-label">Formation</span></div>
-        <header class="education-heading"><p class="eyebrow">Diplômes universitaires et titre RNCP</p>
+        <header class="education-heading">
           <h2 id="educationHeading" tabindex="-1">Mon parcours de formation</h2>
           <p>Un cursus initial en gestion puis en droit des assurances, complété par deux formations de niveau Bac+5 : un Master de droit des assurances et un titre RNCP spécialisé dans le marketing et la relation client en assurance.</p>
         </header>
         <div class="education-list"><article class="education-card education-featured"><div class="education-dates">2024 – 2026</div><div class="education-card-body"><h3>Titre RNCP Bac+5 — Management du Marketing et de la Relation Client en Assurance</h3><p class="education-school">IFPASS &amp; ICD Business School · Niort</p><p class="education-modules"><strong>Contenu de la formation :</strong> veille stratégique appliquée à l’assurance, segmentation, plans d’action marketing omnicanal, personnalisation du parcours client, marketing relationnel, CRM, data marketing, conformité et mission conseil.</p><p class="education-impact"><strong>Ce que cela m’a apporté dans l’assurance :</strong> des méthodes pour mettre les attentes des sociétaires en regard des données de portefeuille, étudier le positionnement des offres et structurer des recommandations. J’ai pu les confronter à la pratique durant mon alternance au marketing des offres IARD et Services de la MAIF.</p><a class="education-source" href="https://www.ifpass.fr/niveau-7-ou-bac5/manager-du-marketing-et-de-la-relation-client-en-assurance-formation-en-alternance" target="_blank" rel="noopener noreferrer">Consulter les enseignements publiés par l’établissement <span aria-hidden="true">↗</span></a></div></article>
-<article class="education-card education-featured"><div class="education-dates">2021 – 2023</div><div class="education-card-body"><h3>Master de Droit des Assurances</h3><p class="education-school">Pôle Universitaire de Niort · Niort</p><p class="education-modules"><strong>Contenu de la formation :</strong> droit du contrat d’assurance, responsabilité, assurances de dommages et de personnes, indemnisation des préjudices corporels et matériels, assurance-vie et techniques patrimoniales.</p><p class="education-impact"><strong>Ce que cela m’a apporté dans l’assurance :</strong> une méthode d’analyse juridique pour rapprocher les faits, les garanties contractuelles et les règles applicables, notamment dans l’étude des contrats et des sinistres. J’ai approfondi cette démarche dans mon mémoire de 2023 sur l’assurabilité des collectivités territoriales et les marchés publics.</p><a class="education-source" href="https://formations.univ-poitiers.fr/fr/index/master-XB/master-XB/master-droit-des-assurances-JAMIB61R.html" target="_blank" rel="noopener noreferrer">Consulter les enseignements publiés par l’établissement <span aria-hidden="true">↗</span></a><a class="education-case-link" href="#memoire" id="educationMemoireLink">Découvrir l’étude de cas de mon mémoire <span aria-hidden="true">→</span></a></div></article>
+<article class="education-card education-featured"><div class="education-dates">2021 – 2023</div><div class="education-card-body"><h3>Master de Droit des Assurances</h3><p class="education-school">Pôle Universitaire de Niort · Niort</p><p class="education-modules"><strong>Contenu de la formation :</strong> droit du contrat d’assurance, responsabilité, assurances de dommages et de personnes, indemnisation des préjudices corporels et matériels, assurance-vie et techniques patrimoniales.</p><p class="education-impact"><strong>Ce que cela m’a apporté dans l’assurance :</strong> une méthode d’analyse juridique pour rapprocher les faits, les garanties contractuelles et les règles applicables, notamment dans l’étude des contrats et des sinistres. J’ai approfondi cette démarche dans mon mémoire de 2023 sur l’assurabilité des collectivités territoriales et les marchés publics.</p><a class="education-source" href="https://formations.univ-poitiers.fr/fr/index/master-XB/master-XB/master-droit-des-assurances-JAMIB61R.html" target="_blank" rel="noopener noreferrer">Consulter les enseignements publiés par l’établissement <span aria-hidden="true">↗</span></a><a class="education-case-link" href="#memoire" id="educationMemoireLink">Découvrir l’étude de cas de mon mémoire</a></div></article>
 <article class="education-card"><div class="education-dates">2018 – 2021</div><div class="education-card-body"><h3>Licence de Droit des Assurances</h3><p class="education-school">Pôle Universitaire de Niort · Niort</p><p class="education-modules"><strong>Contenu de la formation :</strong> droit civil et droit des obligations, droit administratif, contrats d’assurance automobile, assurances incendie et risques divers, assurance de personnes, distribution d’assurance et initiation à la gestion des sinistres.</p><p class="education-impact"><strong>Ce que cela m’a apporté dans l’assurance :</strong> une base de raisonnement juridique, utile pour lire un contrat, identifier les règles qui encadrent une garantie et comprendre les étapes d’un dossier de sinistre ou de souscription. Cette formation a préparé ma spécialisation en master.</p><a class="education-source" href="https://formations.univ-poitiers.fr/fr/index/licence-XA/licence-XA/licence-droit-JAJRUHA1/licence-droit-site-de-niort-JB3NIMY5.html" target="_blank" rel="noopener noreferrer">Consulter les enseignements publiés par l’établissement <span aria-hidden="true">↗</span></a></div></article>
 <article class="education-card"><div class="education-dates">2016 – 2018</div><div class="education-card-body"><h3>DUT Gestion des Entreprises et des Administrations</h3><p class="education-school">IUT de Niort · Niort</p><p class="education-modules"><strong>Contenu de la formation :</strong> comptabilité, économie, fiscalité, mathématiques de gestion, marketing, droit des affaires, communication et organisation des entreprises.</p><p class="education-impact"><strong>Ce que cela m’a apporté dans l’assurance :</strong> des repères pour lire des données économiques, comprendre le fonctionnement d’une organisation et dialoguer avec différents métiers. Ce socle complète aujourd’hui mon approche des analyses de portefeuille et des études marketing en assurance.</p><a class="education-source" href="https://iutp.univ-poitiers.fr/wp-content/uploads/sites/100/2019/11/DUT-Gestion-des-entreprises-et-des-Administrations-Niort.pdf" target="_blank" rel="noopener noreferrer">Consulter les enseignements publiés par l’établissement <span aria-hidden="true">↗</span></a></div></article></div>
         <p class="education-footnote">Intitulés, établissements et années repris de mon CV PDF. Les matières sont résumées à partir des programmes publics des établissements, qui ont pu évoluer depuis mes années d’études. Les apports décrivent la manière dont ces connaissances éclairent mon parcours ; ils ne constituent pas des responsabilités professionnelles supplémentaires. Le titre RNCP est distinct du diplôme national de master.</p>
@@ -718,7 +829,7 @@
       <section class="contact" id="contact" aria-labelledby="contactHeading">
         <img src="assets/portrait-contact.webp" width="650" height="975" alt="Victor Travers en veste marron devant un bâtiment" loading="lazy">
         <div class="contact-body">
-          <p class="eyebrow">Poursuivons la discussion</p>
+          
           <h2 id="contactHeading">Un besoin à discuter&nbsp;?</h2>
           <p>Si une expérience fait écho à votre poste, je serais heureux d'en parler et de vous expliquer comment je pourrais contribuer à votre équipe.</p>
           <div class="contact-links"><a href="mailto:victortravers79@gmail.com?subject=%C3%89change%20professionnel%20-%20Victor%20Travers">M’écrire</a><a href="tel:+33669230303">M’appeler</a><a href="https://www.linkedin.com/in/victor-travers" class="tertiary" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
@@ -729,20 +840,17 @@
   <aside class="profile" aria-label="Présentation de Victor Travers">
     <div class="profile-top">
       <figure class="profile-photo"><img src="assets/portrait-accueil.webp" width="850" height="567" alt="Portrait de Victor Travers en pull noir et lunettes"><figcaption>À propos de moi</figcaption></figure>
-      <div class="profile-heading"><p class="eyebrow">Bonjour, je suis</p><h2>Victor Travers</h2><p class="profile-role">Analyse de performance · Marketing des offres · Droit des assurances</p><span class="availability">Disponible à partir de janvier 2027</span></div>
+      <div class="profile-heading"><h2>Victor Travers</h2><p class="profile-role">Analyse de performance, marketing des offres et droit des assurances</p><span class="availability">Disponible à partir de janvier 2027</span></div>
     </div>
     <div class="profile-story">
       <div class="profile-divider"></div>
       <h3>Ce que je peux apporter à votre équipe</h3>
       <p>Je suis diplômé en <strong>marketing et droit des assurances</strong>, avec deux années au marketing des offres de la MAIF. Je souhaite mobiliser ce double regard dans des missions d’analyse de performance, de marketing des offres, d’études ou de pilotage transverse en assurance, sans renoncer à ma compétence juridique.</p>
       <p>Mon parcours m’a conduit de la <strong>gestion des sinistres</strong> à la <strong>souscription</strong>, puis au <strong>marketing des offres</strong>, avec également une expérience en assurance de personnes. J’y ai appris à regarder les sujets sous plusieurs angles : les garanties, la réglementation, les réalités opérationnelles et les attentes des assurés.</p>
-      <p>Un échange avec un assuré confronté à un moment difficile m’a particulièrement marqué. Il m’a rappelé qu’au-delà des garanties, l’assurance doit être compréhensible et utile lorsqu’on en a besoin. Cette conviction nourrit mon intérêt pour les parcours clients.</p>
-      <p>En parallèle, j’ai construit des projets de veille stratégique, de production de contenus et d’automatisation. J’aime <strong>analyser un sujet, confronter les points de vue et transformer les constats en pistes d’amélioration</strong>.</p>
-      <p>Ce site vous laisse partir de vos critères de recrutement. Vous découvrirez des réalisations documentées et, pour chacune, ce qu’elles peuvent vous apprendre sur ma façon de travailler.</p>
     </div>
-    <details class="profile-more"><summary>En savoir plus sur mon parcours et ma méthode</summary><p style="font-size:12px;color:#d3e2ed;line-height:1.75">Je recherche un environnement où la qualité de l’analyse, la coopération entre métiers et la compréhension des contraintes techniques permettent de prendre de meilleures décisions. Je préfère distinguer clairement les résultats obtenus des recommandations formulées ou des pistes encore à approfondir.</p></details>
+    <details class="profile-more"><summary>En savoir plus sur mon parcours et ma méthode</summary><p>Un échange avec un assuré confronté à un moment difficile m’a particulièrement marqué. Il m’a rappelé qu’au-delà des garanties, l’assurance doit être compréhensible et utile lorsqu’on en a besoin. Cette conviction nourrit mon intérêt pour les parcours clients.</p><p>En parallèle, j’ai construit des projets de veille stratégique, de production de contenus et d’automatisation. J’aime <strong>analyser un sujet, confronter les points de vue et transformer les constats en pistes d’amélioration</strong>.</p><p>Ce site vous laisse partir de vos critères de recrutement. Vous découvrirez des réalisations documentées et, pour chacune, ce qu’elles peuvent vous apprendre sur ma façon de travailler.</p><p>Je recherche un environnement où la qualité de l’analyse, la coopération entre métiers et la compréhension des contraintes techniques permettent de prendre de meilleures décisions. Je préfère distinguer clairement les résultats obtenus des recommandations formulées ou des pistes encore à approfondir.</p></details>
     <div class="profile-divider"></div>
-    <div class="profile-facts"><div class="profile-fact"><b>2 ans</b><span>marketing des offres MAIF</span></div><div class="profile-fact"><a class="profile-formation-link" href="#formation" data-view-target="formation"><b>Double Bac+5</b><span>marketing et droit des assurances</span><span class="profile-formation-cta">Voir mon cursus →</span></a></div><div class="profile-fact"><b>3 regards</b><span>marketing, souscription, sinistres</span></div></div>
+    <div class="profile-facts"><div class="profile-fact"><b>2 ans</b><span>marketing des offres MAIF</span></div><div class="profile-fact"><a class="profile-formation-link" href="#formation" data-view-target="formation"><b>Double Bac+5</b><span>marketing et droit des assurances</span><span class="profile-formation-cta">Voir mon cursus</span></a></div><div class="profile-fact"><b>3 regards</b><span>marketing, souscription, sinistres</span></div></div>
     <div class="profile-contacts"><a href="cv-victor-travers.pdf" target="_blank" rel="noopener">Consulter mon CV PDF ↗</a><a href="mailto:victortravers79@gmail.com">✉ victortravers79@gmail.com</a><a href="tel:+33669230303">☎ 06 69 23 03 03</a></div>
     <p class="profile-small">Chaque réalisation distingue ce que j’ai produit, ce que les équipes ont repris et ce qui reste au stade de la recommandation.</p>
   </aside>
@@ -1038,7 +1146,7 @@
     const pr=el('section','prospects');pr.append(el('h3','','Comment je pourrais contribuer à votre équipe'),el('p','','À partir de vos critères, voici des contributions envisageables à discuter selon les responsabilités du poste :'));
     const ul=el('ul');Array.from(selected).slice(0,4).forEach(id=>ul.append(el('li','',contributionHints[id])));pr.append(ul);root.append(pr);
     const browse=el('div','browse-full');
-    const browseLink=el('a','btn btn-secondary','Explorer les réalisations par thématique →');
+    const browseLink=el('a','btn btn-secondary','Explorer les réalisations par thématique');
     browseLink.href='#realisations';
     browseLink.addEventListener('click',e=>{e.preventDefault();navigateView('catalogue');});
     browse.append(browseLink);root.append(browse);

@@ -613,8 +613,10 @@
     .tl-proofs a{color:var(--lane-text);font-weight:500;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--lane-text) 45%,transparent);text-underline-offset:3px}
     .tl-proofs a:hover{color:var(--ink);text-decoration-color:currentColor}
     .tl-item.is-open{border-right-style:dashed}
+    .tl-row-1{grid-row:1}
+    .tl-row-2{grid-row:2}
     .tl-item.is-short{overflow:visible;padding-right:0}
-    .tl-item.is-short>*{width:max-content;max-width:150px}
+    .tl-item.is-short>*{width:max-content;max-width:var(--spill-w,150px)}
     .tl-item.is-short .tl-proofs{border-top:0;padding-top:0}
     .tl-now{position:absolute;top:40px;left:calc((var(--s) - 1) * (100% - var(--spill)) / 144);margin:0;padding:3px 8px 0 0;border-right:2px solid var(--teal);height:22px;transform:translateX(-100%);pointer-events:none}
     .tl-now span{display:block;white-space:nowrap;font-size:12px;font-weight:600;line-height:1.2;color:var(--teal)}
@@ -742,10 +744,11 @@
               <section class="tl-lane tl-lane-pro" aria-labelledby="lanePro">
                 <h3 id="lanePro">Expériences professionnelles</h3>
                 <ol>
-              <li class="tl-item" style="--s:69;--e:93"><span class="tl-dates">2021–2023</span><strong>Groupama</strong><span class="tl-place">Alternance et CDD</span><ul class="tl-proofs"><li><a href="#projet-underwriting">Souscription : collectivités et associations</a></li><li><a href="#projet-claims_groupama">Gestion des sinistres auto</a></li></ul></li>
-              <li class="tl-item" style="--s:93;--e:105"><span class="tl-dates">2023–2024</span><strong>MAPA</strong><span class="tl-place">Sinistres corporels</span><ul class="tl-proofs"><li><a href="#projet-claims_mapa">Suivi des dossiers corporels</a></li></ul></li>
-              <li class="tl-item" style="--s:105;--e:129"><span class="tl-dates">2024–2026</span><strong>MAIF, marketing des offres</strong><span class="tl-place">Alternance</span><ul class="tl-proofs"><li><a href="#projet-studies">Benchmarks des offres</a></li><li><a href="#projet-portfolio">Analyse de portefeuille</a></li><li><a href="#projet-newsletter">Newsletter de veille</a></li></ul></li>
-              <li class="tl-item is-short" style="--s:129;--e:133"><span class="tl-dates">2026</span><strong>MAIF VIE</strong><span class="tl-place">CDD, assurance de personnes</span><ul class="tl-proofs"><li><a href="#projet-claims_life">Clauses bénéficiaires</a></li></ul></li>
+              <li class="tl-item is-short tl-row-1" style="--s:78;--e:81;--spill-w:74px"><span class="tl-dates">Été 2022</span><strong>Groupama</strong><span class="tl-place">CDD, sinistres auto</span><ul class="tl-proofs"><li><a href="#projet-claims_groupama">Gestion des sinistres auto</a></li></ul></li>
+              <li class="tl-item is-short tl-row-2" style="--s:81;--e:93;--spill-w:128px"><span class="tl-dates">2022–2023</span><strong>Groupama</strong><span class="tl-place">Alternance, souscription</span><ul class="tl-proofs"><li><a href="#projet-underwriting">Collectivités et associations</a></li></ul></li>
+              <li class="tl-item is-short tl-row-1" style="--s:93;--e:103"><span class="tl-dates">2023–2024</span><strong>MAPA</strong><span class="tl-place">CDD, sinistres corporels</span><ul class="tl-proofs"><li><a href="#projet-claims_mapa">Suivi des dossiers corporels</a></li></ul></li>
+              <li class="tl-item tl-row-2" style="--s:105;--e:129"><span class="tl-dates">2024–2026</span><strong>MAIF</strong><span class="tl-place">Alternance, marketing des offres</span><ul class="tl-proofs"><li><a href="#projet-studies">Benchmarks des offres</a></li><li><a href="#projet-portfolio">Analyse de portefeuille</a></li><li><a href="#projet-newsletter">Newsletter de veille</a></li></ul></li>
+              <li class="tl-item is-short tl-row-2" style="--s:129;--e:133"><span class="tl-dates">2026</span><strong>MAIF VIE</strong><span class="tl-place">CDD, assurance de personnes</span><ul class="tl-proofs"><li><a href="#projet-claims_life">Clauses bénéficiaires</a></li></ul></li>
                 </ol>
               </section>
               <section class="tl-lane tl-lane-perso" aria-labelledby="lanePerso">

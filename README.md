@@ -37,6 +37,7 @@ Les quatre cartes de thématiques affichent désormais des **illustrations SVG n
 - Signal discret au chargement (trois pulsations), désactivé si l'utilisateur limite les animations.
 - Nouveau bouton « Poser une question au chatbot IA » dans le haut de page, à côté de la prise de contact ; à la fermeture, le focus revient au bouton qui a ouvert le chatbot.
 - Frise : une couleur par catégorie (formation en bleu, expériences professionnelles en sarcelle, projets personnels en ocre) appliquée à l'étiquette de la ligne, au bandeau de fond, aux cartes, aux dates et aux liens. Tous les textes respectent le contraste WCAG AA.
+- Frise : le CDD Groupama (juin–août 2022, sinistres auto) et l'alternance Groupama (sept. 2022–sept. 2023, souscription) sont désormais deux cartes distinctes, aux dates du CV ; MAPA est recalée sur sept. 2023–juin 2024. Chaque expérience indique son type de contrat (CDD ou alternance), et la ligne se lit en zigzag chronologique sur deux rangées.
 - Champ de saisie du chatbot : police du site et étiquette réservée aux lecteurs d'écran (la classe `sr-only` n'était pas définie).
 
 ## V12 — identité visuelle

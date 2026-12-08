@@ -58,4 +58,4 @@ Si la grille s'affiche pendant une transition View Transitions (skill `portfolio
 - Avec `prefers-reduced-motion: reduce` : grille affichée immédiatement (pas de classe `.motion`).
 - Les cartes restent cliquables et focalisables pendant l'animation.
 
-Exemple en production : `index.html` du portfolio, fonction `playGallery` (grille des thématiques, liste des réalisations, trois résultats de la sélection) et bloc « V14 — Mouvement » (section 3).
+Exemple en production : `index.html` du portfolio, fonction `playGallery` (grille des thématiques, liste des réalisations, trois résultats de la sélection) et bloc « V14 — Mouvement » (section 3). Depuis la V15, ces cartes n'ont plus d'image : seule l'entrée décalée reste, ce qui montre que l'effet tient sans visuel. Le rideau d'image ne sert que si la carte porte une vraie image.

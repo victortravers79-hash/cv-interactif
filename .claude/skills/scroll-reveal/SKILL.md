@@ -81,4 +81,4 @@ Sur téléphone, quand la frise devient une simple liste, garde seulement l'appa
 - Avec `prefers-reduced-motion: reduce` : rien n'est caché, rien ne bouge.
 - Grand écran où le deuxième bloc est visible au chargement : il attend la fin de l'arrivée du titre.
 
-Exemple en production : `index.html` du portfolio, attributs `data-reveal` de l'accueil (frise, étude de cas Auto-Mission, exploration) et bloc « V14 — Mouvement » (section 2).
+Exemple en production : `index.html` du portfolio, attributs `data-reveal` de l'accueil (frise, étude de cas Auto-Mission, présentation, exploration) et bloc « V14 — Mouvement » (section 2).

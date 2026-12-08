@@ -85,22 +85,50 @@
   @media(prefers-reduced-motion:reduce){.ai-launcher::after{animation:none}}
 
   /* Bouton d'accès au chatbot placé dans le haut de page. */
-  .hero-contact-chat{display:inline-flex;align-items:center;gap:9px;padding:10px 16px 10px 12px;border:2px solid #0b7a85;border-radius:6px;background:#fff;color:#0a5c64;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
-  .hero-contact-chat svg{width:20px;height:20px;flex:0 0 20px;color:#0b7a85}
-  .hero-contact-chat:hover{background:#0b7a85;color:#fff}
-  .hero-contact-chat:hover svg{color:#fff}
+  .hero-contact-chat{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:11px 20px 11px 16px;border:1px solid #aebdca;border-radius:6px;background:#fff;color:#13304d;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+  .hero-contact-chat svg{width:20px;height:20px;flex:0 0 20px;color:#0d6e78}
+  .hero-contact-chat:hover{background:#fff;border-color:#0d6e78;color:#0d6e78}
+  .hero-contact-chat:hover svg{color:#0d6e78}
   .hero-contact-chat:focus-visible{outline:3px solid #13304d;outline-offset:2px}
   @media(max-width:480px){.hero-contact-chat{flex:1 1 100%;justify-content:center}}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   .ai-input{font-family:inherit}
   .ai-input:focus-visible{outline:2px solid #0b7a85;outline-offset:1px}
 
-/* V14 — Mouvement du chatbot : la fenêtre s'ouvre en grandissant, trois points pendant la réponse. */
-@keyframes ai-open{from{opacity:0;scale:.96;translate:0 12px}to{opacity:1;scale:1;translate:0 0}}
+/* V14 — Mouvement du chatbot : la fenêtre s'ouvre depuis le bouton et se referme plus vite qu'elle ne s'ouvre ;
+   trois points pendant la rédaction de la réponse. */
+.ai-panel{transform-origin:bottom right;transition:opacity 200ms cubic-bezier(.23,1,.32,1),translate 200ms cubic-bezier(.23,1,.32,1),scale 200ms cubic-bezier(.23,1,.32,1),display 200ms allow-discrete}
+.ai-panel[hidden]{opacity:0;translate:0 8px;scale:.98;transition-duration:150ms}
+@starting-style{.ai-panel{opacity:0;translate:0 8px;scale:.98}}
+@media(max-width:480px){.ai-panel{transform-origin:bottom center}.ai-panel[hidden]{translate:0 32px;scale:1}@starting-style{.ai-panel{translate:0 32px;scale:1}}}
+@media(prefers-reduced-motion:reduce){.ai-panel,.ai-panel[hidden]{transition:none}}
+/* Le signal d'appel ne joue qu'à la première page vue de la visite. */
+.ai-launcher.is-seen::after{animation:none}
+/* 16 px minimum : en dessous, Safari sur iPhone zoome sur la page quand on touche le champ. */
+@media(max-width:930px){.ai-input{font-size:16px}}
 @keyframes ai-dot{0%,80%,100%{opacity:.3;translate:0 0}40%{opacity:1;translate:0 -3px}}
-.motion .ai-panel:not([hidden]){animation:ai-open .25s cubic-bezier(.22,.7,.2,1);transform-origin:bottom right}
 .ai-typing{display:inline-flex;align-items:center;gap:5px;padding:14px 16px}
 .ai-typing span{width:6px;height:6px;border-radius:50%;background:#6d86a0;animation:ai-dot 1s ease-in-out infinite}
 .ai-typing span:nth-child(2){animation-delay:.15s}
 .ai-typing span:nth-child(3){animation-delay:.3s}
 @media(prefers-reduced-motion:reduce){.ai-typing span{animation:none;opacity:.6}}
+
+/* V15 — Bouton du chatbot discret : une pastille sur ordinateur, une simple icône ronde sur téléphone,
+   pour ne jamais masquer le titre ni le texte. L'accueil garde son propre bouton « Poser une question au chatbot IA ». */
+.ai-launcher,.ai-launcher.is-compact{left:auto;right:20px;bottom:20px;transform:none;width:auto;min-height:50px;padding:7px 18px 7px 7px;gap:10px;border-radius:999px}
+.ai-launcher:hover,.ai-launcher.is-compact:hover{transform:none}
+.ai-launcher .ai-launch-icon,.ai-launcher.is-compact .ai-launch-icon{width:36px;height:36px;flex:0 0 36px;border-radius:50%}
+.ai-launcher .ai-launch-svg,.ai-launcher.is-compact .ai-launch-svg{width:21px;height:21px}
+.ai-launcher .ai-launch-copy strong,.ai-launcher.is-compact .ai-launch-copy strong{font-size:15px}
+.ai-launcher .ai-launch-copy small{display:none}
+@media(max-width:760px){
+  .ai-launcher,.ai-launcher.is-compact{right:14px;bottom:14px;width:56px;height:56px;min-height:0;padding:0;justify-content:center}
+  .ai-launcher .ai-launch-copy{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .ai-launcher .ai-launch-icon,.ai-launcher.is-compact .ai-launch-icon{width:auto;height:auto;flex:none;background:none;color:#fff}
+  .ai-launcher .ai-launch-svg,.ai-launcher.is-compact .ai-launch-svg{width:27px;height:27px}
+  .ai-launcher{transition:translate 240ms cubic-bezier(.23,1,.32,1),opacity 200ms ease,box-shadow .18s ease}
+  .ai-launcher.is-tucked{translate:0 84px;opacity:0;pointer-events:none}
+  .ai-launcher.is-tucked:focus-visible{translate:0;opacity:1}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){.ai-launcher{transition:opacity 150ms linear}.ai-launcher.is-tucked{translate:0}}
+@media(min-width:481px){.ai-panel{bottom:84px;right:20px}}

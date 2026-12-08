@@ -75,16 +75,18 @@ Les éléments qui ne doivent pas glisser (navigation, colonne latérale, bouton
 @keyframes vt-fade-out{to{opacity:0}}
 @keyframes vt-fade-in{from{opacity:0}}
 .vt-active .topnav{view-transition-name:vt-nav}
-.vt-active .sidebar{view-transition-name:vt-sidebar}
+@media(min-width:931px){.vt-active .sidebar{view-transition-name:vt-sidebar}} /* seulement quand elle est une colonne fixe */
 .vt-active .floating-button{view-transition-name:vt-floating}
-::view-transition-old(root){animation:vt-out-left .2s var(--ease-in-out) both}
-::view-transition-new(root){animation:vt-in-right .34s var(--ease-out) .05s both}
+::view-transition-old(root){animation:vt-out-left .16s var(--ease-in-out) both}
+::view-transition-new(root){animation:vt-in-right .28s var(--ease-out) .03s both}
 html[data-nav-dir="back"]::view-transition-old(root){animation-name:vt-out-right}
 html[data-nav-dir="back"]::view-transition-new(root){animation-name:vt-in-left}
 html[data-nav-dir="lateral"]::view-transition-old(root){animation-name:vt-fade-out}
 html[data-nav-dir="lateral"]::view-transition-new(root){animation-name:vt-fade-in}
-::view-transition-group(vt-title){animation-duration:.42s;animation-timing-function:var(--ease-out)}
+::view-transition-group(vt-title){animation-duration:.32s;animation-timing-function:var(--ease-out)}
 ```
+
+Garde des durées courtes : environ 0,16 s pour la sortie et 0,28 s pour l'entrée. Au-delà de 0,35 s, une navigation répétée paraît lente ; la direction et le morphing restent lisibles à ces durées.
 
 ## 5. Le morphing de la carte
 
@@ -98,15 +100,16 @@ button.addEventListener('click',()=>runViewTransition(()=>showDetail(p),{dir:'fo
 
 - **`popstate` et `hashchange` arrivent tous les deux** pour un même lien d'ancre : deux transitions démarrent, la seconde annule la première et rien ne s'anime. Ignore une mise à jour si le hash n'a pas changé depuis la dernière (`lastSyncedHash`), et mets cette valeur à jour aussi après chaque `pushState` ou `replaceState`.
 - **Deux éléments portant le même nom** font échouer la transition (la mise à jour s'applique quand même, sans animation) : retire toujours le nom de l'élément de départ dans la mise à jour, et nettoie tous les noms à la fin.
+- **Une colonne latérale qui défile avec la page sur téléphone** ne doit pas être nommée sur ce format : elle resterait figée par-dessus la nouvelle vue. Place son nom dans la même media query que la mise en page à colonne fixe.
 - **Ne nomme pas de grandes zones de contenu** : leur capture commence en haut de l'élément, pas à l'endroit où le visiteur regardait. Fais glisser la racine (`root`), qui correspond à l'écran visible.
 - **La gestion du focus ne change pas** : continue de placer le focus sur le titre de la nouvelle vue, dans la fonction de mise à jour.
 - Ne rejoue pas l'entrée en cascade des cartes au retour d'une fiche (voir `animated-gallery`) : le retour doit être plus calme que l'aller.
 
 ## Vérifications
 
-- Captures à ~150 ms après chaque clic : la page glisse dans le bon sens, la colonne latérale ne bouge pas, le titre passe de la carte à la fiche.
+- Captures à ~120 ms après chaque clic : la page glisse dans le bon sens, la colonne latérale ne bouge pas (sur grand écran), le titre passe de la carte à la fiche.
 - Après la transition : aucun `view-transition-name` résiduel, focus sur le bon titre, bonne adresse (hash).
 - Un lien d'ancre ne déclenche qu'une seule transition ; le bouton « précédent » du navigateur part dans le sens « retour ».
 - Avec `reducedMotion: 'reduce'` et dans un navigateur sans l'API : changement instantané, aucune erreur.
 
-Exemple en production : `index.html` du portfolio, fonctions `runViewTransition`, `navDepth`, `setView` et bloc « V14 — Mouvement » (section 5).
+Exemple en production : `index.html` du portfolio, fonctions `runViewTransition`, `navDepth`, `setView` et bloc « V14 — Mouvement » (section 5). Depuis la V15, le fil d'Ariane (`renderBreadcrumb`) est reconstruit dans la même mise à jour que la vue : il fait partie de l'état « après » photographié par le navigateur, et il remplace les boutons de retour empilés.

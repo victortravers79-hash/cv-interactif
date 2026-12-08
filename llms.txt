@@ -1,0 +1,34 @@
+# Victor Travers — Analyse de performance et marketing des offres en assurance
+
+> Portfolio interactif de Victor Travers, diplômé en droit des assurances (Master) et en marketing et relation client en assurance (titre RNCP Bac+5). Il recherche, à partir du 1er janvier 2027, un poste en analyse de performance, marketing des offres, études ou pilotage transverse dans l’assurance.
+
+Parcours : gestion des sinistres (Groupama, MAPA), souscription des collectivités et associations (Groupama), deux ans au marketing des offres IARD de la MAIF en alternance, puis assurance de personnes chez MAIF VIE. Chaque réalisation distingue ce qui a été produit, ce qui a été repris par les équipes et ce qui reste au stade de la recommandation.
+
+## Pages principales
+
+- [Accueil du portfolio](https://victortravers79-hash.github.io/cv-interactif/)
+- [Les 14 réalisations par thématique](https://victortravers79-hash.github.io/cv-interactif/#realisations)
+- [Parcours de formation](https://victortravers79-hash.github.io/cv-interactif/#formation)
+- [CV au format PDF](https://victortravers79-hash.github.io/cv-interactif/cv-victor-travers.pdf)
+
+## Réalisations
+
+- [Benchmarks pour éclairer l’évolution des offres](https://victortravers79-hash.github.io/cv-interactif/#projet-studies) — Études de marché · MAIF (2024–2026)
+- [Analyse de portefeuille, sinistralité et usages clients](https://victortravers79-hash.github.io/cv-interactif/#projet-portfolio) — Analyse marketing · MAIF (2024–2026)
+- [Auto-Mission : diagnostiquer la performance et concevoir des indicateurs de pilotage](https://victortravers79-hash.github.io/cv-interactif/#projet-auto) — Mission conseil · MAIF (2026)
+- [Concevoir et diffuser une newsletter de veille à plus de 200 collaborateurs](https://victortravers79-hash.github.io/cv-interactif/#projet-newsletter) — Communication interne · MAIF (2024–2026)
+- [Développer un réseau LinkedIn de 300 à 4 800 relations](https://victortravers79-hash.github.io/cv-interactif/#projet-social) — Projet personnel · Marketing de contenu
+- [Automatiser la veille stratégique en assurance avec Make et l’IA](https://victortravers79-hash.github.io/cv-interactif/#projet-automation) — Projet personnel · Veille et automatisation
+- [Analyser les risques et gérer les contrats des collectivités et associations](https://victortravers79-hash.github.io/cv-interactif/#projet-underwriting) — Souscription · Groupama (2022–2023)
+- [Gérer un portefeuille de sinistres corporels et accompagner les assurés](https://victortravers79-hash.github.io/cv-interactif/#projet-claims_mapa) — Sinistres corporels · MAPA (2023–2024)
+- [Traiter les déclarations de sinistres automobiles et conseiller les assurés](https://victortravers79-hash.github.io/cv-interactif/#projet-claims_groupama) — Gestion des sinistres Auto · Groupama (2022)
+- [Instruire des dossiers en assurance de personnes et gérer les clauses bénéficiaires](https://victortravers79-hash.github.io/cv-interactif/#projet-claims_life) — Assurance de personnes · MAIF VIE (2026)
+- [Concevoir une solution d’éducation financière — 2e au Challenge S.M.A.R.T.](https://victortravers79-hash.github.io/cv-interactif/#projet-smart) — Challenge étudiant · France Assureurs (2025)
+- [Étudier l’assurabilité des collectivités dans les marchés publics](https://victortravers79-hash.github.io/cv-interactif/#projet-memoire) — Master droit des assurances · 2023
+- [Appliquer les règles contractuelles en souscription et assurance de personnes](https://victortravers79-hash.github.io/cv-interactif/#projet-regulation) — Pratique opérationnelle · MAIF VIE et Groupama
+- [Coordonner 11 bénévoles et contribuer à six actions associatives](https://victortravers79-hash.github.io/cv-interactif/#projet-rotaract) — Engagement associatif · Rotaract Niort (2021–2023)
+
+## Contact
+
+- LinkedIn : https://www.linkedin.com/in/victor-travers
+- E-mail : victortravers79@gmail.com

@@ -1,0 +1,390 @@
+#!/usr/bin/env python3
+"""Génère les pages statiques des réalisations et les fichiers de référencement.
+
+Source unique : le tableau `proofs` et les thématiques `catalogueGroups` d'index.html.
+À relancer après toute modification d'une réalisation :
+
+    python3 tools/build_seo.py
+
+Fichiers produits ou mis à jour :
+- realisations/index.html et realisations/<slug>/index.html (une page par réalisation)
+- sitemap.xml, llms.txt, llms-full.txt
+- dans index.html : la liste des liens vers les pages (pied de page), les liens
+  « page dédiée » du portfolio interactif et les données structurées de l'accueil.
+"""
+import datetime
+import html
+import json
+import pathlib
+import re
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+BASE = "https://victortravers79-hash.github.io/cv-interactif/"
+TODAY = datetime.date.today().isoformat()
+OG_IMAGE = BASE + "assets/og-portfolio-linkedin-2026.jpg?v=20261112-2"
+MAIL = "victortravers79@gmail.com"
+LINKEDIN = "https://www.linkedin.com/in/victor-travers"
+
+# Adresse lisible de chaque réalisation (ne pas modifier une fois publiée : ce sont des URL indexées).
+SLUGS = {
+    "studies": "benchmarks-etudes-de-marche-assurance",
+    "portfolio": "analyse-de-portefeuille-sinistralite",
+    "auto": "mission-conseil-auto-mission-maif",
+    "newsletter": "newsletter-de-veille-assurance",
+    "social": "reseau-linkedin-assurance",
+    "automation": "veille-strategique-ia-make",
+    "underwriting": "souscription-collectivites-associations",
+    "claims_mapa": "sinistres-corporels-mapa",
+    "claims_groupama": "sinistres-auto-groupama",
+    "claims_life": "assurance-de-personnes-clauses-beneficiaires",
+    "smart": "challenge-smart-education-financiere",
+    "memoire": "memoire-assurabilite-collectivites",
+    "regulation": "pratique-contractuelle-reglementaire",
+    "rotaract": "engagement-associatif-rotaract",
+}
+
+# Titre court affiché dans l'onglet et les résultats de recherche (moins de 50 caractères avant « | Victor Travers »).
+SEO_TITLES = {
+    "studies": "Benchmarks et études de marché en assurance",
+    "portfolio": "Analyse de portefeuille et sinistralité",
+    "auto": "Auto-Mission : diagnostic et KPI de pilotage",
+    "newsletter": "Newsletter de veille assurance à la MAIF",
+    "social": "Réseau LinkedIn de l’assurance : 300 à 4 800",
+    "automation": "Veille stratégique automatisée avec l’IA",
+    "underwriting": "Souscription des collectivités et associations",
+    "claims_mapa": "Gestion de sinistres corporels chez MAPA",
+    "claims_groupama": "Gestion des sinistres auto chez Groupama",
+    "claims_life": "Assurance de personnes et clauses bénéficiaires",
+    "smart": "Challenge S.M.A.R.T. 2025 : 2e place",
+    "memoire": "Mémoire : assurabilité des collectivités",
+    "regulation": "Pratique contractuelle et réglementaire",
+    "rotaract": "Engagement associatif au Rotaract Niort",
+}
+
+PERSON = {
+    "@type": "Person",
+    "@id": BASE + "#person",
+    "name": "Victor Travers",
+    "givenName": "Victor",
+    "familyName": "Travers",
+    "jobTitle": "Analyse de performance et marketing des offres en assurance",
+    "description": "Diplômé en droit des assurances (Master) et en marketing et relation client en assurance (titre RNCP Bac+5), avec deux ans au marketing des offres IARD de la MAIF. Disponible à partir de janvier 2027.",
+    "url": BASE,
+    "image": BASE + "assets/portrait-accueil.webp",
+    "sameAs": [LINKEDIN],
+    "homeLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Niort", "postalCode": "79000", "addressCountry": "FR"}},
+    "knowsLanguage": "fr",
+    "knowsAbout": [
+        "Analyse de portefeuille", "Analyse de la sinistralité", "Marketing des offres d'assurance",
+        "Études de marché et benchmarks", "Pilotage de la performance et indicateurs (KPI)",
+        "Droit des assurances", "Souscription IARD", "Gestion des sinistres",
+        "Assurance de personnes", "Veille stratégique", "Marketing de contenu", "Automatisation avec l'IA",
+    ],
+    "alumniOf": [
+        {"@type": "CollegeOrUniversity", "name": "Université de Poitiers (Pôle universitaire de Niort)"},
+        {"@type": "CollegeOrUniversity", "name": "IUT de Niort"},
+        {"@type": "EducationalOrganization", "name": "IFPASS"},
+        {"@type": "EducationalOrganization", "name": "ICD Business School"},
+    ],
+    "hasCredential": [
+        {"@type": "EducationalOccupationalCredential", "name": "Titre RNCP Bac+5 Management du marketing et de la relation client en assurance", "credentialCategory": "Titre RNCP niveau 7"},
+        {"@type": "EducationalOccupationalCredential", "name": "Master de droit des assurances", "credentialCategory": "Master"},
+        {"@type": "EducationalOccupationalCredential", "name": "Licence de droit des assurances", "credentialCategory": "Licence"},
+        {"@type": "EducationalOccupationalCredential", "name": "DUT Gestion des entreprises et des administrations", "credentialCategory": "DUT"},
+    ],
+}
+
+esc = lambda s: html.escape(str(s), quote=True)
+
+
+def load_source():
+    text = (ROOT / "index.html").read_text(encoding="utf-8")
+    proofs = json.loads(re.search(r"const proofs=(\[.*?\]);\n", text, re.S).group(1))
+    groups = []
+    block = re.search(r"const catalogueGroups=\[(.*?)\n  \];", text, re.S).group(1)
+    for m in re.finditer(r"\{slug:'(\w+)',name:'([^']*)',icon:'\w+',description:'([^']*)',ids:\[([^\]]*)\]\}", block):
+        groups.append({"slug": m.group(1), "name": m.group(2), "description": m.group(3),
+                       "ids": re.findall(r"'(\w+)'", m.group(4))})
+    missing = {p["id"] for p in proofs} - (set(SLUGS) & set(SEO_TITLES))
+    if missing:
+        raise SystemExit(f"Ajoutez une adresse (SLUGS) et un titre (SEO_TITLES) pour : {', '.join(sorted(missing))}")
+    return text, proofs, groups
+
+
+def page_url(pid):
+    return f"{BASE}realisations/{SLUGS[pid]}/"
+
+
+def short_description(text, limit=158):
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rsplit(" ", 1)[0].rstrip(" ,;:")
+    return cut + "…"
+
+
+def head(title, description, canonical, depth, og_type="article", jsonld=None):
+    up = "../" * depth
+    ld = f'\n  <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
+    return f"""<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#13304d">
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(description)}">
+  <meta name="author" content="Victor Travers">
+  <link rel="canonical" href="{canonical}">
+  <meta property="og:type" content="{og_type}">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Portfolio de Victor Travers">
+  <meta property="og:url" content="{canonical}">
+  <meta property="og:title" content="{esc(title)}">
+  <meta property="og:description" content="{esc(description)}">
+  <meta property="og:image" content="{OG_IMAGE}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Portfolio de Victor Travers, analyse de performance et marketing en assurance">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
+  <link rel="preload" href="{up}assets/fonts/ibm-plex-serif-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{up}assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{up}realisations/style.css">{ld}
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="top">
+    <a class="brand" href="{up}"><span class="mark" aria-hidden="true">VT</span><span>Victor Travers <span class="brand-sub">/ Portfolio</span></span></a>
+    <nav aria-label="Navigation principale"><a href="{up}realisations/">Réalisations</a><a href="{up}#formation">Formation</a><a href="{up}cv-victor-travers.pdf">CV PDF</a><a class="cta" href="mailto:{MAIL}?subject=%C3%89change%20professionnel%20-%20Victor%20Travers">Me contacter</a></nav>
+  </header>
+"""
+
+
+FOOT = """  <footer class="foot">
+    <p><strong>Victor Travers</strong>, analyse de performance et marketing des offres en assurance. Niort, disponible à partir de janvier 2027.</p>
+    <p><a href="mailto:{mail}">{mail}</a> · <a href="{linkedin}" rel="noopener">LinkedIn</a> · <a href="{up}cv-victor-travers.pdf">CV PDF</a></p>
+  </footer>
+</body>
+</html>
+"""
+
+
+def items_block(title, items):
+    out = [f'<section class="col"><h3>{esc(title)}</h3>']
+    for it in items:
+        out.append(f'<div class="item"><strong>{esc(it["title"])}</strong><p>{esc(it["detail"])}</p></div>')
+    out.append("</section>")
+    return "".join(out)
+
+
+def proof_page(p, proofs, groups):
+    pid = p["id"]
+    url = page_url(pid)
+    title = f'{SEO_TITLES[pid]} | Victor Travers'
+    desc = short_description(p["preview"])
+    theme = next((g for g in groups if pid in g["ids"]), None)
+    jsonld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CreativeWork", "@id": url + "#realisation", "name": p["title"], "headline": p["title"],
+         "description": p["preview"], "url": url, "inLanguage": "fr-FR", "genre": p["category"],
+         "about": [p["category"]] + ([theme["name"]] if theme else []),
+         "author": {"@id": BASE + "#person"}, "isPartOf": {"@id": BASE + "#website"},
+         "dateModified": TODAY},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Portfolio", "item": BASE},
+            {"@type": "ListItem", "position": 2, "name": "Réalisations", "item": BASE + "realisations/"},
+            {"@type": "ListItem", "position": 3, "name": p["shortTitle"], "item": url}]},
+        {"@type": "Person", "@id": BASE + "#person", "name": "Victor Travers", "url": BASE, "sameAs": [LINKEDIN]},
+    ]}
+    b = [head(title, desc, url, 2, jsonld=jsonld)]
+    b.append('  <main id="contenu" class="page">\n')
+    b.append(f'    <nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="../../">Portfolio</a></li><li><a href="../">Réalisations</a></li><li aria-current="page">{esc(p["shortTitle"])}</li></ol></nav>\n')
+    b.append(f'    <p class="tag">{esc(p["tag"])}</p>\n    <h1>{esc(p["title"])}</h1>\n    <p class="lede">{esc(p["preview"])}</p>\n')
+    if p.get("kpis"):
+        b.append('    <dl class="metrics">' + "".join(f'<div><dt>{esc(k["label"])}</dt><dd>{esc(k["value"])}</dd></div>' for k in p["kpis"]) + "</dl>\n")
+    b.append(f'    <section><h2>Contexte</h2><p>{esc(p["context"])}</p></section>\n')
+    b.append('    <section><h2>Ma méthode de travail</h2><ol class="steps">' + "".join(f"<li>{esc(m)}</li>" for m in p["method"]) + "</ol></section>\n")
+    b.append(f'    <section><h2>Ce que j’ai produit</h2><p>{esc(p["deliverable"])}</p></section>\n')
+    b.append(f'    <section><h2>Résultat et portée réelle</h2><p>{esc(p["result"])}</p><p class="note">{esc(p["nuance"])}</p></section>\n')
+    if p.get("diagnostic"):
+        d = p["diagnostic"]
+        b.append('    <section class="case"><h2>Ce que mon diagnostic a mis en évidence</h2>'
+                 f'<p class="question"><strong>La question étudiée.</strong> {esc(d["question"])}</p><div class="cols">'
+                 + items_block("Mes constats", d["findings"]) + items_block("Mes recommandations", d["proposals"])
+                 + '</div><p class="note">Les données chiffrées de la mission restent internes à la MAIF ; seuls les constats et la démarche sont présentés ici.</p></section>\n')
+    if p.get("kpiFramework"):
+        fw = p["kpiFramework"]
+        b.append(f'    <section class="case"><h2>Le dispositif de pilotage conçu</h2><p>{esc(fw["intro"])}</p><div class="axes">')
+        for ax in fw["axes"]:
+            b.append(f'<section class="axis"><h3>{esc(ax["name"])}</h3><p class="axis-q">{esc(ax["question"])}</p><ul>'
+                     + "".join(f"<li>{esc(k[0])} <span>{esc(k[1])}</span></li>" for k in ax["kpis"]) + "</ul></section>")
+        b.append(f'</div><p class="note">{esc(fw.get("note", ""))}</p></section>\n')
+    if p.get("researchQuestion"):
+        b.append('    <section class="case"><h2>Problématique, constats et pistes d’amélioration</h2>'
+                 f'<p class="question"><strong>La question étudiée.</strong> {esc(p["researchQuestion"])}</p><div class="cols">'
+                 + items_block("Ce que j’ai constaté", p["researchFindings"]) + items_block("Les pistes que j’ai explorées", p["researchProposals"])
+                 + f'</div><p class="note">{esc(p["researchCriticalNote"])}</p>'
+                 '<p class="note">Source : mémoire de Master 2, rédigé en 2023. Synthèse réalisée pour ce portfolio ; le document intégral n’est pas publié.</p></section>\n')
+    if pid == "smart":
+        b.append('    <figure class="photos"><img src="../../assets/challenge-smart-action.webp" alt="Victor Travers en pleine réflexion pendant le Challenge S.M.A.R.T. de France Assureurs" loading="lazy">'
+                 '<img src="../../assets/challenge-smart-portrait.webp" alt="Victor Travers portant un sweat France Assureurs au Challenge S.M.A.R.T." loading="lazy"></figure>\n')
+    b.append('    <section><h2>Ce que cette expérience montre de ma façon de travailler</h2><ul class="traits">'
+             + "".join(f'<li><strong>{esc(x["label"])}.</strong> {esc(x["evidence"])}</li>' for x in p["behaviorHighlights"]) + "</ul></section>\n")
+    b.append(f'    <section class="eval"><h2>Ce que vous pouvez évaluer</h2><p>{esc(p["contribution"])}</p></section>\n')
+    b.append(f'    <div class="actions"><a class="btn primary" href="mailto:{MAIL}?subject=%C3%89change%20professionnel%20-%20Victor%20Travers">En discuter par e-mail</a>'
+             f'<a class="btn" href="../../#projet-{pid}">Voir dans le portfolio interactif</a><a class="btn" href="../../cv-victor-travers.pdf">Consulter mon CV PDF</a></div>\n')
+    related = [x for x in proofs if theme and x["id"] in theme["ids"] and x["id"] != pid]
+    if len(related) < 3:
+        related += [x for x in proofs if x["id"] != pid and x not in related][: 3 - len(related)]
+    b.append('    <section class="more"><h2>Autres réalisations' + (f' : {esc(theme["name"].lower())}' if theme else "") + '</h2><ul>'
+             + "".join(f'<li><a href="../{SLUGS[x["id"]]}/">{esc(x["title"])}</a><span>{esc(x["contextLabel"])}</span></li>' for x in related[:4])
+             + '</ul><p><a href="../">Voir les 14 réalisations</a></p></section>\n')
+    b.append("  </main>\n")
+    b.append(FOOT.format(mail=MAIL, linkedin=LINKEDIN, up="../../"))
+    return "".join(b)
+
+
+def hub_page(proofs, groups):
+    url = BASE + "realisations/"
+    by_id = {p["id"]: p for p in proofs}
+    title = "Réalisations en marketing et assurance | Victor Travers"
+    desc = "Études de marché, analyse de portefeuille, mission-conseil, souscription, sinistres et droit des assurances : les 14 réalisations documentées de Victor Travers."
+    jsonld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "@id": url, "url": url, "name": "Réalisations de Victor Travers", "description": desc,
+         "inLanguage": "fr-FR", "isPartOf": {"@id": BASE + "#website"}, "about": {"@id": BASE + "#person"},
+         "mainEntity": {"@type": "ItemList", "numberOfItems": len(proofs), "itemListElement": [
+             {"@type": "ListItem", "position": i + 1, "url": page_url(p["id"]), "name": p["title"]} for i, p in enumerate(proofs)]}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Portfolio", "item": BASE},
+            {"@type": "ListItem", "position": 2, "name": "Réalisations", "item": url}]},
+    ]}
+    b = [head(title, desc, url, 1, og_type="website", jsonld=jsonld)]
+    b.append('  <main id="contenu" class="page">\n')
+    b.append('    <nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="../">Portfolio</a></li><li aria-current="page">Réalisations</li></ol></nav>\n')
+    b.append('    <h1>Mes 14 réalisations en assurance</h1>\n')
+    b.append('    <p class="lede">Chaque fiche distingue ce que j’ai produit, ce que les équipes ont repris et ce qui reste au stade de la recommandation. Les données internes des entreprises ne sont pas publiées.</p>\n')
+    for g in groups:
+        b.append(f'    <section class="theme"><h2>{esc(g["name"])}</h2><p>{esc(g["description"])}</p><ul class="cards">')
+        for pid in g["ids"]:
+            p = by_id[pid]
+            b.append(f'<li><a href="{SLUGS[pid]}/"><span class="card-tag">{esc(p["contextLabel"])}</span><strong>{esc(p["title"])}</strong><span class="card-text">{esc(p["preview"])}</span></a></li>')
+        b.append("</ul></section>\n")
+    b.append('    <div class="actions"><a class="btn primary" href="mailto:' + MAIL + '?subject=%C3%89change%20professionnel%20-%20Victor%20Travers">Me proposer un échange</a><a class="btn" href="../#realisations">Explorer le portfolio interactif</a></div>\n')
+    b.append("  </main>\n")
+    b.append(FOOT.format(mail=MAIL, linkedin=LINKEDIN, up="../"))
+    return "".join(b)
+
+
+def sitemap(proofs):
+    urls = [(BASE, "1.0"), (BASE + "realisations/", "0.8")] + [(page_url(p["id"]), "0.7") for p in proofs] + [(BASE + "cv-victor-travers.pdf", "0.5")]
+    body = "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <priority>{pr}</priority>\n  </url>\n" for u, pr in urls)
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
+
+
+INTRO = """# Victor Travers — Analyse de performance et marketing des offres en assurance
+
+> Portfolio de Victor Travers, diplômé en droit des assurances (Master) et en marketing et relation client en assurance (titre RNCP Bac+5). Il recherche, à partir du 1er janvier 2027, un poste en analyse de performance, marketing des offres, études ou pilotage transverse dans l’assurance. Il est basé à Niort.
+
+Parcours : CDD en gestion des sinistres auto chez Groupama (été 2022), alternance en souscription des collectivités et associations chez Groupama (2022–2023), CDD en sinistres corporels chez MAPA (2023–2024), deux ans d’alternance au marketing des offres IARD de la MAIF (2024–2026), puis CDD en assurance de personnes chez MAIF VIE (septembre–décembre 2026). Chaque réalisation distingue ce qui a été produit, ce qui a été repris par les équipes et ce qui reste au stade de la recommandation.
+"""
+
+
+def llms(proofs, groups):
+    by_id = {p["id"]: p for p in proofs}
+    out = [INTRO, "\n## Pages principales\n\n",
+           f"- [Accueil du portfolio]({BASE})\n",
+           f"- [Les 14 réalisations]({BASE}realisations/)\n",
+           f"- [Texte intégral des réalisations, pour les assistants IA]({BASE}llms-full.txt)\n",
+           f"- [CV au format PDF]({BASE}cv-victor-travers.pdf)\n"]
+    for g in groups:
+        out.append(f"\n## {g['name']}\n\n")
+        for pid in g["ids"]:
+            p = by_id[pid]
+            out.append(f"- [{p['title']}]({page_url(pid)}) — {p['tag']}\n")
+    out.append(f"\n## Contact\n\n- LinkedIn : {LINKEDIN}\n- E-mail : {MAIL}\n")
+    return "".join(out)
+
+
+def llms_full(proofs, groups):
+    by_id = {p["id"]: p for p in proofs}
+    out = [INTRO, f"\nSource : {BASE} — texte mis à jour le {TODAY}.\n"]
+    for g in groups:
+        out.append(f"\n## {g['name']}\n")
+        for pid in g["ids"]:
+            p = by_id[pid]
+            out.append(f"\n### {p['title']}\n\n{p['tag']} — {page_url(pid)}\n\n{p['preview']}\n\n")
+            out.append(f"- Contexte : {p['context']}\n")
+            if p.get("kpis"):
+                out.append("- Repères : " + " ; ".join(f"{k['value']} {k['label']}" for k in p["kpis"]) + "\n")
+            out.append("- Méthode : " + " ".join(p["method"]) + "\n")
+            out.append(f"- Ce qui a été produit : {p['deliverable']}\n- Résultat et portée réelle : {p['result']}\n- Limites : {p['nuance']}\n")
+            if p.get("diagnostic"):
+                d = p["diagnostic"]
+                out.append(f"- Question du diagnostic : {d['question']}\n")
+                out.append("- Constats : " + " ".join(f"{x['title']} : {x['detail']}" for x in d["findings"]) + "\n")
+                out.append("- Recommandations : " + " ".join(f"{x['title']} : {x['detail']}" for x in d["proposals"]) + "\n")
+            if p.get("kpiFramework"):
+                fw = p["kpiFramework"]
+                out.append(f"- Dispositif de pilotage : {fw['intro']} " + " ".join(f"{a['name']} ({a['question']}) : " + ", ".join(k[0] for k in a["kpis"]) + "." for a in fw["axes"]) + "\n")
+            if p.get("researchQuestion"):
+                out.append(f"- Question de recherche : {p['researchQuestion']}\n")
+                out.append("- Constats : " + " ".join(f"{x['title']} : {x['detail']}" for x in p["researchFindings"]) + "\n")
+                out.append("- Pistes : " + " ".join(f"{x['title']} : {x['detail']}" for x in p["researchProposals"]) + f" {p['researchCriticalNote']}\n")
+            out.append("- Façon de travailler : " + " ".join(f"{x['label']} : {x['evidence']}" for x in p["behaviorHighlights"]) + "\n")
+            out.append(f"- Ce qu’un recruteur peut évaluer : {p['contribution']}\n")
+    out.append(f"\n## Contact\n\n- LinkedIn : {LINKEDIN}\n- E-mail : {MAIL}\n")
+    return "".join(out)
+
+
+def home_jsonld(proofs):
+    return {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebSite", "@id": BASE + "#website", "url": BASE, "name": "Portfolio de Victor Travers",
+         "inLanguage": "fr-FR", "publisher": {"@id": BASE + "#person"}},
+        {"@type": "ProfilePage", "@id": BASE + "#profile", "url": BASE,
+         "name": "Victor Travers — Analyse de performance et marketing en assurance",
+         "inLanguage": "fr-FR", "isPartOf": {"@id": BASE + "#website"}, "mainEntity": {"@id": BASE + "#person"},
+         "dateModified": TODAY,
+         "hasPart": {"@type": "ItemList", "name": "Réalisations", "itemListElement": [
+             {"@type": "ListItem", "position": i + 1, "url": page_url(p["id"]), "name": p["title"]} for i, p in enumerate(proofs)]}},
+        PERSON,
+    ]}
+
+
+def replace_between(text, start, end, content):
+    pattern = re.compile(re.escape(start) + r".*?" + re.escape(end), re.S)
+    if not pattern.search(text):
+        raise SystemExit(f"Repère introuvable dans index.html : {start}")
+    return pattern.sub(lambda _: start + content + end, text, count=1)
+
+
+def update_home(text, proofs, groups):
+    by_id = {p["id"]: p for p in proofs}
+    lines = []
+    for g in groups:
+        lines.append(f'<li><span>{esc(g["name"])}</span><ul>' + "".join(
+            f'<li><a href="realisations/{SLUGS[pid]}/">{esc(by_id[pid]["title"])}</a></li>' for pid in g["ids"]) + "</ul></li>")
+    text = replace_between(text, "<!-- pages-statiques:début -->", "<!-- pages-statiques:fin -->", "\n          <ul>" + "".join(lines) + "</ul>\n          ")
+    text = replace_between(text, "/* pages-statiques:début */", "/* pages-statiques:fin */", "const proofPages=" + json.dumps(SLUGS) + ";")
+    text = replace_between(text, '<script type="application/ld+json" id="ld-home">', "</script>", "\n  " + json.dumps(home_jsonld(proofs), ensure_ascii=False) + "\n  ")
+    return text
+
+
+def main():
+    text, proofs, groups = load_source()
+    out = ROOT / "realisations"
+    out.mkdir(exist_ok=True)
+    (out / "index.html").write_text(hub_page(proofs, groups), encoding="utf-8")
+    for p in proofs:
+        d = out / SLUGS[p["id"]]
+        d.mkdir(exist_ok=True)
+        (d / "index.html").write_text(proof_page(p, proofs, groups), encoding="utf-8")
+    (ROOT / "sitemap.xml").write_text(sitemap(proofs), encoding="utf-8")
+    (ROOT / "llms.txt").write_text(llms(proofs, groups), encoding="utf-8")
+    (ROOT / "llms-full.txt").write_text(llms_full(proofs, groups), encoding="utf-8")
+    (ROOT / "index.html").write_text(update_home(text, proofs, groups), encoding="utf-8")
+    print(f"{len(proofs)} pages de réalisations, sitemap, llms.txt et llms-full.txt générés.")
+
+
+if __name__ == "__main__":
+    main()

@@ -31,6 +31,13 @@ Les quatre cartes de thématiques affichent désormais des **illustrations SVG n
 
 - **Aperçu LinkedIn :** métadonnées Open Graph et image PNG 1200 × 630 hébergée dans `assets/og-victor-travers.png`. Un rafraîchissement LinkedIn Post Inspector peut être nécessaire lors du premier partage.
 
+## Référencement (SEO) et moteurs IA (GEO)
+
+- Chaque réalisation a sa propre page statique dans `realisations/<adresse>/`, avec titre court, description, adresse canonique, balises de partage (Open Graph) et données structurées (`CreativeWork`, fil d’Ariane). Une page d’ensemble, `realisations/`, les regroupe par thématique.
+- L’accueil déclare un `ProfilePage` relié à la fiche `Person` (formations, diplômes, domaines de compétence, LinkedIn) et à la liste des réalisations ; un index des 14 pages, lisible sans JavaScript, figure en bas de l’accueil, et chaque fiche interactive propose un lien « Page dédiée à partager ».
+- `sitemap.xml` liste les 17 adresses ; `llms.txt` résume le profil pour les assistants IA et `llms-full.txt` contient le texte intégral des réalisations.
+- **Après toute modification d’une réalisation dans `index.html`, relancer** `python3 tools/build_seo.py` : le script régénère les pages, le sitemap, les fichiers `llms*.txt` et les blocs de l’accueil situés entre les repères `pages-statiques`. Ne pas changer une adresse déjà publiée.
+
 ## V13 — chatbot plus visible et frise en couleurs
 
 - Bouton du chatbot en sarcelle avec un liseré blanc, lisible sur la colonne de profil sombre comme sur le fond clair ; il reste en grand format sur ordinateur et ne se réduit plus au défilement (seulement sur mobile).

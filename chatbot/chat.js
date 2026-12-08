@@ -35,14 +35,19 @@
   function setMode(next){mode=next;$('aiMode').textContent=next==='online'?'Assistant IA actif · Réponses à partir de mon parcours documenté':'Aperçu de démonstration · Réponses guidées, sans IA générative';$('aiPrivacy').textContent=next==='online'?'Vos questions sont transmises à Cloudflare pour générer une réponse. Aucun historique n’est conservé sur ce site.':'Aucune question transmise à l’IA.';}
   async function send(text){const question=String(text||'').trim();if(busy||question.length<3)return;
     msg(question,'me');$('aiQuestion').value='';busy=true;$('aiSend').disabled=true;const oldHistory=history.slice(-4);
+    // Trois points pendant la rédaction de la réponse ; masqués aux lecteurs d'écran, qui reçoivent aria-busy.
+    const typing=document.createElement('div');typing.className='ai-bubble ai-typing';typing.setAttribute('aria-hidden','true');
+    for(let i=0;i<3;i++)typing.append(document.createElement('span'));
+    const stopTyping=()=>{typing.remove();thread.removeAttribute('aria-busy');};
+    if(mode==='online'){thread.append(typing);thread.setAttribute('aria-busy','true');thread.scrollTop=thread.scrollHeight;}
     try{
       if(mode==='online'){
         const response=await fetch(API_BASE+'/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({question,history:oldHistory}),cache:'no-store'});
-        const result=await response.json();if(!response.ok)throw new Error((result.error||'Service indisponible.')+(result.code?' [Diagnostic : '+result.code+']':''));
+        const result=await response.json();stopTyping();if(!response.ok)throw new Error((result.error||'Service indisponible.')+(result.code?' [Diagnostic : '+result.code+']':''));
         msg(result.reply,'bot',Array.isArray(result.sources)?result.sources:[]);history.push({role:'user',content:question},{role:'assistant',content:result.reply});
       }else{const reply=demoReply(question);msg(reply,'bot');history.push({role:'user',content:question},{role:'assistant',content:reply});}
-    }catch(err){msg(err?.message||'Une erreur est survenue, veuillez réessayer.','error');}
-    finally{busy=false;$('aiSend').disabled=false;$('aiQuestion').focus({preventScroll:true});}
+    }catch(err){stopTyping();msg(err?.message||'Une erreur est survenue, veuillez réessayer.','error');}
+    finally{stopTyping();busy=false;$('aiSend').disabled=false;$('aiQuestion').focus({preventScroll:true});}
   }
   const narrowScreen=window.matchMedia('(max-width:930px)');
   const updateCompact=()=>launcher.classList.toggle('is-compact',panel.hidden&&narrowScreen.matches);

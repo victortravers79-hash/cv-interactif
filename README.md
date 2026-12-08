@@ -1,4 +1,4 @@
-# CV interactif — Victor Travers · V12
+# CV interactif — Victor Travers · V13
 
 **Site public :** https://victortravers79-hash.github.io/cv-interactif/
 
@@ -30,6 +30,14 @@ Les quatre cartes de thématiques affichent désormais des **illustrations SVG n
 - Accès direct à l'étude de cas du mémoire de Master depuis la formation (fragment `#memoire`), avec retour vers la thématique droit. Le titre RNCP est distingué des diplômes universitaires.
 
 - **Aperçu LinkedIn :** métadonnées Open Graph et image PNG 1200 × 630 hébergée dans `assets/og-victor-travers.png`. Un rafraîchissement LinkedIn Post Inspector peut être nécessaire lors du premier partage.
+
+## V13 — chatbot plus visible et frise en couleurs
+
+- Bouton du chatbot en sarcelle avec un liseré blanc, lisible sur la colonne de profil sombre comme sur le fond clair ; il reste en grand format sur ordinateur et ne se réduit plus au défilement (seulement sur mobile).
+- Signal discret au chargement (trois pulsations), désactivé si l'utilisateur limite les animations.
+- Nouveau bouton « Poser une question au chatbot IA » dans le haut de page, à côté de la prise de contact ; à la fermeture, le focus revient au bouton qui a ouvert le chatbot.
+- Frise : une couleur par catégorie (formation en bleu, expériences professionnelles en sarcelle, projets personnels en ocre) appliquée à l'étiquette de la ligne, au bandeau de fond, aux cartes, aux dates et aux liens. Tous les textes respectent le contraste WCAG AA.
+- Champ de saisie du chatbot : police du site et étiquette réservée aux lecteurs d'écran (la classe `sr-only` n'était pas définie).
 
 ## V12 — identité visuelle
 

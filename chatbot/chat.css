@@ -95,10 +95,18 @@
   .ai-input{font-family:inherit}
   .ai-input:focus-visible{outline:2px solid #0b7a85;outline-offset:1px}
 
-/* V14 — Mouvement du chatbot : la fenêtre s'ouvre en grandissant, trois points pendant la réponse. */
-@keyframes ai-open{from{opacity:0;scale:.96;translate:0 12px}to{opacity:1;scale:1;translate:0 0}}
+/* V14 — Mouvement du chatbot : la fenêtre s'ouvre depuis le bouton et se referme plus vite qu'elle ne s'ouvre ;
+   trois points pendant la rédaction de la réponse. */
+.ai-panel{transform-origin:bottom right;transition:opacity 200ms cubic-bezier(.23,1,.32,1),translate 200ms cubic-bezier(.23,1,.32,1),scale 200ms cubic-bezier(.23,1,.32,1),display 200ms allow-discrete}
+.ai-panel[hidden]{opacity:0;translate:0 8px;scale:.98;transition-duration:150ms}
+@starting-style{.ai-panel{opacity:0;translate:0 8px;scale:.98}}
+@media(max-width:480px){.ai-panel{transform-origin:bottom center}.ai-panel[hidden]{translate:0 32px;scale:1}@starting-style{.ai-panel{translate:0 32px;scale:1}}}
+@media(prefers-reduced-motion:reduce){.ai-panel,.ai-panel[hidden]{transition:none}}
+/* Le signal d'appel ne joue qu'à la première page vue de la visite. */
+.ai-launcher.is-seen::after{animation:none}
+/* 16 px minimum : en dessous, Safari sur iPhone zoome sur la page quand on touche le champ. */
+@media(max-width:930px){.ai-input{font-size:16px}}
 @keyframes ai-dot{0%,80%,100%{opacity:.3;translate:0 0}40%{opacity:1;translate:0 -3px}}
-.motion .ai-panel:not([hidden]){animation:ai-open .25s cubic-bezier(.22,.7,.2,1);transform-origin:bottom right}
 .ai-typing{display:inline-flex;align-items:center;gap:5px;padding:14px 16px}
 .ai-typing span{width:6px;height:6px;border-radius:50%;background:#6d86a0;animation:ai-dot 1s ease-in-out infinite}
 .ai-typing span:nth-child(2){animation-delay:.15s}

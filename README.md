@@ -48,7 +48,14 @@ Cinq effets, chacun décrit par un skill réutilisable dans `.claude/skills/` (i
 - **micro-interactions** : une seule réaction par élément (flèche qui avance, bouton qui s'enfonce, case qui rebondit, compteur qui réagit), survol d'une carte de la frise qui fait ressortir les étapes menées en parallèle, trois points pendant que le chatbot rédige.
 - **portfolio-showcase** : transitions entre les vues (la page glisse dans le sens de la navigation, le titre de la carte cliquée devient celui de la fiche), avec l'API View Transitions ; changement instantané dans les navigateurs qui ne la prennent pas en charge.
 
-Garde-fous : rien ne bouge si le visiteur a demandé moins d'animations dans son système ; sans JavaScript, tout le contenu reste visible ; seuls `transform`, `opacity`, `clip-path` et les couleurs sont animés. Le code est dans le bloc CSS « V14 — Mouvement » et les fonctions `runViewTransition`, `playGallery`, `revealHeadline` et `stepHighlight` de `index.html`.
+Ajustements :
+
+- Transitions de vue raccourcies (0,16 s en sortie, 0,28 s en entrée) pour qu'une navigation répétée reste vive.
+- Frise : sur les écrans où elle dépasse (jusqu'à ~1 300 px de large), deux flèches et un dégradé à droite signalent la suite ; sur grand écran, elle tient sans défilement. Sur téléphone, le nom de chaque colonne (Formation, Expériences…) reste visible en haut pendant le défilement.
+- Chatbot : la fenêtre s'ouvre depuis son bouton et se ferme plus vite qu'elle ne s'ouvre ; le bouton n'attire l'attention qu'une fois par visite ; le champ de saisie passe à 16 px sur téléphone pour éviter le zoom automatique d'iOS.
+- Ancien code de navigation par périodes de la frise supprimé (il ne servait plus).
+
+Garde-fous : rien ne bouge si le visiteur a demandé moins d'animations dans son système ; sans JavaScript, tout le contenu reste visible ; seuls `transform`, `opacity`, `clip-path` et les couleurs sont animés. Le code est dans le bloc CSS « V14 — Mouvement » et les fonctions `runViewTransition`, `playGallery`, `revealHeadline`, `stepHighlight` et `timelineOverflow` de `index.html`.
 
 ## V13 — chatbot plus visible et frise en couleurs
 

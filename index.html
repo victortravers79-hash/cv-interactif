@@ -600,7 +600,7 @@
     .timeline h2{font-size:clamp(25px,2.6vw,34px);line-height:1.2;margin:0 0 10px;color:var(--ink)}
     .timeline-intro{font-size:14px;line-height:1.6;color:var(--slate);max-width:66ch;margin:0}
     .timeline-scroll{overflow-x:auto;margin:22px 0 0;padding:0 0 26px;scrollbar-width:thin;scrollbar-color:#9fb1bf transparent}
-    .timeline-grid{--tl-cols:repeat(5,minmax(0,1fr)) minmax(0,1.3fr) minmax(0,1fr);--tl-gap:8px;position:relative;min-width:900px}
+    .timeline-grid{--tl-cols:repeat(5,minmax(0,1fr)) minmax(0,1.3fr) minmax(0,1fr);--tl-gap:8px;position:relative;min-width:860px}
     .tl-cols{position:absolute;inset:0;display:grid;grid-template-columns:var(--tl-cols);column-gap:var(--tl-gap);pointer-events:none}
     .tl-cols span{position:relative}
     .tl-cols span+span::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--tl-gap) / -2);width:1px;background:var(--rule)}
@@ -703,7 +703,7 @@
     @media(max-width:760px){.site-index>ul{grid-template-columns:1fr}}
     /* V14 — Mouvement. Cinq effets, tous désactivés si le visiteur réduit les animations (classe .motion absente).
        Durées : --dur-fast pour un survol, --dur-mid pour une ouverture, --dur-slow pour un changement de vue. */
-    :root{--ease-out:cubic-bezier(.22,.7,.2,1);--ease-in-out:cubic-bezier(.65,0,.35,1);--dur-fast:.15s;--dur-mid:.25s;--dur-slow:.4s}
+    :root{--ease-out:cubic-bezier(.22,.7,.2,1);--ease-in-out:cubic-bezier(.65,0,.35,1);--dur-press:.1s;--dur-fast:.15s;--dur-mid:.25s;--dur-view:.28s;--dur-slow:.4s}
     @keyframes vt-unveil{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
     @keyframes vt-settle{from{transform:scale(1.08)}to{transform:none}}
     @keyframes vt-rise{from{transform:translateY(105%)}to{transform:none}}
@@ -751,8 +751,9 @@
     .motion .gallery-enter .theme-image{animation:vt-wipe .7s var(--ease-in-out) both;animation-delay:calc(min(var(--i,0),8) * 70ms + 160ms)}
 
     /* 4. micro-interactions : une seule réaction par élément, avec les mêmes durées partout. */
-    .btn,.hero-contact-mail,.hero-contact-chat,.nav-cta,.profile-contacts a{transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out)}
-    .btn:active:not(:disabled),.hero-contact-mail:active,.hero-contact-chat:active,.nav-cta:active{transform:scale(.97)}
+    .btn,.hero-contact-mail,.hero-contact-chat,.nav-cta,.view-home,.profile-contacts a{transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),scale var(--dur-press) var(--ease-out)}
+    .btn:active:not(:disabled),.hero-contact-mail:active,.hero-contact-chat:active,.nav-cta:active,.view-home:active{scale:.97}
+    @media(prefers-reduced-motion:reduce){.btn:active:not(:disabled),.hero-contact-mail:active,.hero-contact-chat:active,.nav-cta:active,.view-home:active{scale:none}}
     .theme-card,.catalogue-button,.project-card,.journey-card,.proof-figures a{transition:border-color var(--dur-mid) var(--ease-out)}
     .journey-card strong,.proof-figures a span,.navlinks a,.tl-proofs a,.site-index a,.skill-check{transition:color var(--dur-fast) var(--ease-out),text-decoration-color var(--dur-fast) var(--ease-out)}
     .catalogue-action-arrow,.card-arrow{display:inline-block;transition:transform var(--dur-mid) var(--ease-out)}
@@ -777,17 +778,30 @@
     @keyframes vt-in-left{from{opacity:0;transform:translateX(-28px)}}
     @keyframes vt-out-fade{to{opacity:0}}
     .vt-active .topnav{view-transition-name:vt-nav}
-    .vt-active .profile{view-transition-name:vt-profile}
+    @media(min-width:931px){.vt-active .profile{view-transition-name:vt-profile}} /* sur téléphone, le profil fait partie de la page */
     .vt-active #aiLauncher{view-transition-name:vt-launcher}
     .vt-active #aiPanel:not([hidden]){view-transition-name:vt-chat}
-    ::view-transition-old(root){animation:vt-out-left .2s var(--ease-in-out) both}
-    ::view-transition-new(root){animation:vt-in-right .34s var(--ease-out) .05s both}
+    ::view-transition-old(root){animation:vt-out-left .16s var(--ease-in-out) both}
+    ::view-transition-new(root){animation:vt-in-right var(--dur-view) var(--ease-out) .03s both}
     html[data-nav-dir="back"]::view-transition-old(root){animation-name:vt-out-right}
     html[data-nav-dir="back"]::view-transition-new(root){animation-name:vt-in-left}
     html[data-nav-dir="lateral"]::view-transition-old(root){animation-name:vt-out-fade}
     html[data-nav-dir="lateral"]::view-transition-new(root){animation-name:vt-fade}
-    ::view-transition-group(vt-title){animation-duration:.42s;animation-timing-function:var(--ease-out)}
+    ::view-transition-group(vt-title){animation-duration:.32s;animation-timing-function:var(--ease-out)}
     ::view-transition-group(vt-nav),::view-transition-group(vt-profile),::view-transition-group(vt-launcher),::view-transition-group(vt-chat){animation-duration:var(--dur-slow)}
+
+    /* 6. Frise trop large pour l'écran : la suite à droite est signalée (dégradé, flèches, indication). */
+    .timeline-shell{position:relative}
+    .timeline-shell::after{content:"";position:absolute;top:0;right:0;bottom:26px;width:64px;pointer-events:none;background:linear-gradient(to right,rgba(244,246,247,0),var(--paper));opacity:0;transition:opacity var(--dur-mid) ease}
+    .timeline.can-scroll-right .timeline-shell::after{opacity:1}
+    .timeline-nav{display:none;align-items:center;gap:8px;margin:18px 0 -8px}
+    .timeline.is-overflowing .timeline-nav{display:flex}
+    .timeline-nav button{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:6px;background:#fff;color:var(--ink);font:inherit;font-size:17px;cursor:pointer;transition:border-color var(--dur-fast) ease,color var(--dur-fast) ease,opacity var(--dur-fast) ease}
+    .timeline-nav button:hover:not(:disabled){border-color:var(--teal);color:var(--teal)}
+    .timeline-nav button:disabled{opacity:.35;cursor:default}
+    .timeline-nav p{margin:0 0 0 6px;font-size:12.5px;color:var(--slate)}
+    /* Téléphone : l'étiquette de la catégorie reste visible pendant le défilement de la liste. */
+    @media(max-width:760px){.tl-lane h3{top:0;z-index:3;box-shadow:0 0 0 6px var(--paper)}}
 
     @media print{.reveal-ready [data-reveal],.reveal-ready [data-reveal]>*,.reveal-ready .tl-item,.reveal-ready .tl-axis span{opacity:1!important;transform:none!important}}
   </style>
@@ -824,7 +838,8 @@
         <section class="timeline" id="parcours-professionnel" aria-labelledby="careerHeading" data-reveal="steps">
           <h2 id="careerHeading">Dix ans entre droit, sinistres et marketing</h2>
           <p class="timeline-intro">Mes formations, expériences et projets, étape par étape : chaque alternance est placée sous la formation suivie en parallèle. Les liens ouvrent la fiche détaillée de chaque réalisation.</p>
-          <div class="timeline-scroll" role="region" tabindex="0" aria-label="Frise de mon parcours, de 2016 à 2026">
+          <div class="timeline-nav"><button type="button" class="timeline-prev" aria-label="Voir les périodes précédentes de la frise">←</button><button type="button" class="timeline-next" aria-label="Voir les périodes suivantes de la frise">→</button><p>La suite de la frise est à droite : faites-la défiler.</p></div>
+          <div class="timeline-shell"><div class="timeline-scroll" role="region" tabindex="0" aria-label="Frise de mon parcours, de 2016 à 2026">
             <div class="timeline-grid">
               <div class="tl-cols" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
               <div class="tl-axis" aria-hidden="true"><span>2016–2018</span><span>2018–2021</span><span>2021–2022</span><span>2022–2023</span><span>2023–2024</span><span>2024–2026</span><span class="is-last"><small>Disponible en janvier 2027</small>2026</span></div>
@@ -857,7 +872,7 @@
                 </ol>
               </section>
             </div>
-          </div>
+          </div></div>
           <p class="timeline-foot">Une colonne par étape du parcours ; les dates exactes figurent sur chaque carte. Réalisation transversale à toutes ces expériences : <a href="#projet-regulation">pratique contractuelle et réglementaire</a>. <a href="#formation" data-view-target="formation">Détail de mes formations</a>.</p>
         </section>
 
@@ -1123,39 +1138,6 @@
     if(img.complete&&img.naturalWidth===0)fallback();
   });
 
-  // Frise horizontale : navigation par périodes, glissement tactile et clavier natifs.
-  const careerViewport=$('careerViewport');
-  const careerBack=$('careerBack');
-  const careerForward=$('careerForward');
-  const careerPosition=$('careerPosition');
-  if(careerViewport&&careerBack&&careerForward&&careerPosition){
-    const careerPeriods=Array.from(careerViewport.querySelectorAll('.career-period'));
-    const careerCurrentIndex=()=>{
-      let nearest=0;
-      let distance=Infinity;
-      careerPeriods.forEach((period,index)=>{
-        const delta=Math.abs(period.offsetLeft-careerViewport.scrollLeft);
-        if(delta<distance){distance=delta;nearest=index;}
-      });
-      return nearest;
-    };
-    const careerUpdate=()=>{
-      const index=careerCurrentIndex();
-      careerPosition.textContent=(index+1)+' / '+careerPeriods.length;
-      careerBack.disabled=careerViewport.scrollLeft<=2;
-      careerForward.disabled=careerViewport.scrollLeft+careerViewport.clientWidth>=careerViewport.scrollWidth-2;
-    };
-    const careerMove=step=>{
-      const current=careerCurrentIndex();
-      const index=Math.max(0,Math.min(careerPeriods.length-1,current+step));
-      careerViewport.scrollTo({left:careerPeriods[index].offsetLeft,behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-    };
-    careerBack.addEventListener('click',()=>careerMove(-1));
-    careerForward.addEventListener('click',()=>careerMove(1));
-    careerViewport.addEventListener('scroll',careerUpdate,{passive:true});
-    window.addEventListener('resize',careerUpdate);
-    careerUpdate();
-  }
   document.querySelectorAll('[data-view-target]').forEach(link=>{
     link.addEventListener('click',event=>{
       event.preventDefault();
@@ -1234,7 +1216,6 @@
       const banner=el('img','theme-image');
       banner.src='assets/themes/'+group.slug+'.svg';
       banner.alt='';
-      banner.loading='lazy';
       banner.decoding='async';
       banner.setAttribute('aria-hidden','true');
       button.append(banner);
@@ -1439,6 +1420,21 @@
     grid.addEventListener('focusin',event=>show(event.target.closest('.tl-item')));
     grid.addEventListener('focusout',event=>{if(!grid.contains(event.relatedTarget))show(null);});
   })(document.querySelector('.timeline-grid'));
+  // V14 — Frise trop large : flèches et dégradé tant qu'il reste du contenu à droite.
+  (function timelineOverflow(section){
+    const box=section?.querySelector('.timeline-scroll');if(!box)return;
+    const prev=section.querySelector('.timeline-prev'),next=section.querySelector('.timeline-next');
+    const update=()=>{
+      const max=box.scrollWidth-box.clientWidth,over=max>2;
+      section.classList.toggle('is-overflowing',over);section.classList.toggle('can-scroll-right',over&&box.scrollLeft<max-2);
+      prev.disabled=box.scrollLeft<=2;next.disabled=box.scrollLeft>=max-2;
+    };
+    const step=dir=>box.scrollBy({left:dir*Math.round(box.clientWidth*.6),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    prev.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1));
+    box.addEventListener('scroll',update,{passive:true});
+    if('ResizeObserver' in window)new ResizeObserver(update).observe(box);else window.addEventListener('resize',update);
+    update();
+  })(document.querySelector('.timeline'));
   window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',event=>docEl.classList.toggle('motion',!event.matches));
 })();
 </script>

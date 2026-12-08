@@ -67,6 +67,8 @@
   }));
   narrowScreen.addEventListener?.('change',updateCompact);
   updateCompact();
+  // Signal d'appel une seule fois par visite (stockage de session du navigateur : ni cookie, ni suivi).
+  try{if(sessionStorage.getItem('aiCallSeen'))launcher.classList.add('is-seen');else sessionStorage.setItem('aiCallSeen','1');}catch(e){}
   $('aiReset').addEventListener('click',reset);
   $('aiForm').addEventListener('submit',e=>{e.preventDefault();send($('aiQuestion').value);});
   $('aiQuestion').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send($('aiQuestion').value);}});

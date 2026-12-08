@@ -1,4 +1,4 @@
-# CV interactif — Victor Travers · V10.9
+# CV interactif — Victor Travers · V11
 
 **Site public :** https://victortravers79-hash.github.io/cv-interactif/
 
@@ -30,6 +30,13 @@ Les quatre cartes de thématiques affichent désormais des **illustrations SVG n
 - Accès direct à l'étude de cas du mémoire de Master depuis la formation (fragment `#memoire`), avec retour vers la thématique droit. Le titre RNCP est distingué des diplômes universitaires.
 
 - **Aperçu LinkedIn :** métadonnées Open Graph et image PNG 1200 × 630 hébergée dans `assets/og-victor-travers.png`. Un rafraîchissement LinkedIn Post Inspector peut être nécessaire lors du premier partage.
+
+## V11
+
+- Bandeau « Quelques résultats mesurés » sur l'accueil : quatre chiffres déjà documentés dans les fiches (newsletter, LinkedIn, Auto-Mission, Challenge S.M.A.R.T.), chacun relié à sa fiche.
+- Bouton du chatbot placé en bas à droite sur ordinateur (il ne recouvre plus les liens du haut de page) et compact dès l'arrivée sur mobile et tablette.
+- Sur mobile, le résumé du profil est masqué (le même message figure dans l'accroche) pour que le titre principal apparaisse plus tôt.
+- Données structurées schema.org `Person` (JSON-LD) pour les moteurs de recherche ; logo MAIF chargé en SVG plutôt qu'en PNG de 3 840 px.
 
 ## Architecture
 

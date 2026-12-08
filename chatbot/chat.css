@@ -44,3 +44,20 @@
   .ai-sources a:focus-visible{outline:2px solid #139dad;outline-offset:2px}
   @media(max-width:480px){.ai-launcher.is-compact{width:174px;min-height:48px;bottom:9px}.ai-launcher.is-compact .ai-launch-icon{width:32px;height:32px;flex-basis:32px}}
   @media(prefers-reduced-motion:reduce){.ai-launcher{transition:none}.ai-launcher:hover{transform:translateX(-50%)}}
+
+  /* V11 : le bouton ne recouvre plus les appels à l'action du haut de page. */
+  @media(min-width:931px){
+    .ai-launcher{left:auto;right:22px;transform:none;width:320px}
+    .ai-launcher:hover{transform:translateY(-3px)}
+    .ai-panel{left:auto;right:22px;transform:none}
+  }
+  @media(min-width:931px) and (max-width:1200px){
+    .ai-launcher{right:10px;width:290px}
+    .ai-panel{right:10px}
+  }
+  @media(max-width:930px){
+    .ai-launcher,.ai-launcher.is-compact{left:auto;right:12px;transform:none}
+    .ai-launcher:hover{transform:none}
+  }
+  @media(min-width:481px) and (max-width:930px){.ai-panel{left:auto;right:12px;transform:none}}
+  @media(prefers-reduced-motion:reduce){.ai-launcher:hover{transform:none}}

@@ -194,6 +194,8 @@
     .profile-story strong{color:#fff}
     .profile-more summary{cursor:pointer;font-size:11px;color:#9ce7e9;font-weight:760;margin-top:8px;padding:8px 0}
     .profile-more summary:hover{color:#fff}
+    @media(min-width:931px){.profile{padding-bottom:120px}}
+    @media(max-width:930px){.profile .profile-story{display:none}.workspace{padding-bottom:110px!important}}
     .profile-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
     .profile-fact b{display:block;font-size:20px;letter-spacing:-.045em}.profile-fact span{display:block;font-size:10px;color:#b7cfde;line-height:1.45;margin-top:4px}
     .profile-contacts{display:grid;gap:8px;margin-top:19px}.profile-contacts a{display:flex;align-items:center;justify-content:center;border:1px solid #46627e;color:#e9f7ff;border-radius:10px;padding:11px 10px;text-decoration:none;font-size:11px;font-weight:790}
@@ -494,6 +496,13 @@
     .proof-shortcuts a{color:#146b83;font-size:11px;font-weight:790;text-decoration:underline;text-decoration-color:#bddae4;text-underline-offset:4px}
     .proof-shortcuts a:hover{color:#064e64;text-decoration-color:currentColor}
     @media(max-width:760px){.journey-grid{grid-template-columns:1fr}.journey-portfolio .journey-copy strong{font-size:21px}.proof-shortcuts{margin-top:10px;padding:10px 0}.journey-portfolio{border-width:2px}}
+    .proof-figures{list-style:none;margin:8px 0 4px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .proof-figures a{display:flex;flex-direction:column;gap:5px;height:100%;padding:14px 15px;border:1px solid #dce6f1;border-radius:14px;background:#fff;color:#2a4a66;text-decoration:none;box-shadow:var(--shadow);transition:border-color .15s ease,transform .15s ease}
+    .proof-figures a:hover{border-color:#168aa0;transform:translateY(-2px)}
+    .proof-figures a:focus-visible{outline:3px solid #11d0e3;outline-offset:3px}
+    .proof-figures b{font-size:clamp(20px,2vw,25px);line-height:1.1;color:#13365a;letter-spacing:-.02em}
+    .proof-figures span{font-size:11.5px;line-height:1.45}
+    @media(max-width:1100px){.proof-figures{grid-template-columns:repeat(2,minmax(0,1fr))}}
     .featured-study{margin:22px 0 0;padding:clamp(18px,3vw,30px);border:1px solid #bbd9e2;border-left:4px solid #168aa0;border-radius:18px;background:#f0f9fb;color:#153653}
     .featured-study h2{margin:8px 0;font-size:clamp(21px,2.3vw,29px);line-height:1.2}
     .featured-study p:not(.eyebrow){max-width:72ch;margin:0 0 16px;line-height:1.6}
@@ -502,6 +511,15 @@
     .hero-entry .home-education-head{margin-bottom:0}
   </style>
   <link rel="stylesheet" href="chatbot/chat.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Victor Travers",
+   "jobTitle":"Analyse de performance et marketing des offres en assurance",
+   "url":"https://victortravers79-hash.github.io/cv-interactif/",
+   "image":"https://victortravers79-hash.github.io/cv-interactif/assets/portrait-accueil.webp",
+   "sameAs":["https://www.linkedin.com/in/victor-travers"],
+   "knowsAbout":["Analyse de portefeuille","Marketing des offres d'assurance","Pilotage de la performance","Droit des assurances","Souscription","Gestion des sinistres"],
+   "alumniOf":[{"@type":"CollegeOrUniversity","name":"Université de Poitiers"},{"@type":"EducationalOrganization","name":"IFPASS"}]}
+  </script>
 </head>
 <body>
 <a href="#main" class="skip-to-content">Aller au contenu principal</a>
@@ -519,13 +537,19 @@
         <article class="featured-study" aria-labelledby="featuredStudyHeading">
           <p class="eyebrow">Mission-conseil · MAIF ACE · 2026</p>
           <h2 id="featuredStudyHeading">Comment piloter la performance d’une offre d’assurance ?</h2>
-          <p>Sur le contrat Auto-Mission, j’ai rapproché rentabilité, sinistralité, portefeuille et retours des métiers. J’ai formulé des recommandations et conçu des KPI repris par le chargé de marketing mobilité pour préparer le dispositif de pilotage, sans avoir pu en observer la mise en production.</p>
+          <p>Sur le contrat Auto-Mission, j’ai rapproché rentabilité, sinistralité, portefeuille et retours des métiers. J’ai formulé des recommandations et conçu des KPI, repris par le chargé de marketing mobilité pour construire le futur dispositif de pilotage du contrat.</p>
           <a class="btn btn-primary" href="#projet-auto">Découvrir ma mission Auto-Mission <span aria-hidden="true">→</span></a>
         </article>
         <nav class="proof-shortcuts" aria-label="Deux autres réalisations">
           <a href="#projet-automation">Découvrir mon outil de veille stratégique en assurance <span aria-hidden="true">↗</span></a>
           <a href="#projet-underwriting">Voir comment j’analyse les risques des collectivités et associations chez Groupama <span aria-hidden="true">↗</span></a>
         </nav>
+        <ul class="proof-figures" aria-label="Quelques résultats mesurés">
+          <li><a href="#projet-newsletter"><b>60&nbsp;%</b><span>d’ouverture pour ma newsletter de veille, diffusée à 200+ collaborateurs MAIF</span></a></li>
+          <li><a href="#projet-social"><b>300 → 4&nbsp;800</b><span>relations LinkedIn en 18 mois, grâce à une ligne éditoriale sur l’assurance</span></a></li>
+          <li><a href="#projet-auto"><b>≈&nbsp;10</b><span>interlocuteurs métiers croisés pour le diagnostic Auto-Mission</span></a></li>
+          <li><a href="#projet-smart"><b>2<sup>e</sup>&nbsp;/&nbsp;6</b><span>équipes au Challenge S.M.A.R.T., devant un jury de 10 membres</span></a></li>
+        </ul>
         <div class="hero-contact" aria-label="Disponibilité et contact">
           <span class="hero-contact-availability"><span aria-hidden="true">●</span> Disponible à partir du 1er janvier 2027</span>
           <a href="mailto:victortravers79@gmail.com?subject=%C3%89change%20professionnel%20-%20Assurance" class="hero-contact-mail">Me proposer un échange <span aria-hidden="true">→</span></a>
@@ -576,7 +600,7 @@
               <li class="career-period career-period-mapa" aria-label="2023–2024 : MAPA, CDD"><div class="career-period-head"><span class="career-period-years">2023–2024</span><h3>MAPA · CDD</h3><p class="career-period-context">Expérience professionnelle · Gestion des sinistres corporels</p></div><div class="career-proof-grid">
                 <a class="career-proof career-proof-pro" href="#projet-claims_mapa" aria-label="Expérience professionnelle : Gestion des sinistres corporels — voir la fiche détaillée"><span class="career-proof-top"><svg class="career-proof-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Expérience professionnelle</span><strong>Gestion des sinistres corporels</strong><span class="career-proof-desc">Suivi des dossiers et accompagnement des assurés.</span><span class="career-proof-action">Découvrir la fiche ↗</span></a>
               </div></li>
-              <li class="career-period career-period-rncp" aria-label="2024–2026 : Titre RNCP Bac+5 · Marketing et relation client en assurance"><div class="career-period-head career-period-head--logos"><span class="career-period-years">2024–2026</span><div class="career-period-logos" aria-label="Établissements et entreprise d’alternance"><span class="career-logo-asset"><img class="career-period-logo career-logo-ifpass" src="https://www.planetecsca.fr/app/uploads/2024/06/ifpass.png" alt="Logo IFPASS" title="IFPASS" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span class="career-logo-fallback" aria-hidden="true">IFPASS</span></span><span class="career-logo-asset"><img class="career-period-logo career-logo-igensia" src="https://www.igensia-education.fr/sites/igensia/files/igs/2026-06/Logo_ISB.png" alt="Logo IGENSIA School of Business (ex ICD)" title="IGENSIA School of Business (ex ICD)" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span class="career-logo-fallback" aria-hidden="true">IGENSIA</span></span><span class="career-logo-asset"><img class="career-period-logo career-logo-maif" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Logo_Maif_2019.svg/3840px-Logo_Maif_2019.svg.png" alt="Logo MAIF" title="MAIF" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span class="career-logo-fallback" aria-hidden="true">MAIF</span></span></div><h3>Titre RNCP Bac+5 · Marketing et relation client en assurance</h3><p class="career-period-context">IFPASS &amp; ICD Business School · Alternance MAIF</p></div><p class="career-degree-desc">Formation centrée sur le marketing des offres, la relation client et l’analyse de marché en assurance, mise en pratique au cours de mon alternance à la MAIF.</p><div class="career-proof-grid">
+              <li class="career-period career-period-rncp" aria-label="2024–2026 : Titre RNCP Bac+5 · Marketing et relation client en assurance"><div class="career-period-head career-period-head--logos"><span class="career-period-years">2024–2026</span><div class="career-period-logos" aria-label="Établissements et entreprise d’alternance"><span class="career-logo-asset"><img class="career-period-logo career-logo-ifpass" src="https://www.planetecsca.fr/app/uploads/2024/06/ifpass.png" alt="Logo IFPASS" title="IFPASS" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span class="career-logo-fallback" aria-hidden="true">IFPASS</span></span><span class="career-logo-asset"><img class="career-period-logo career-logo-igensia" src="https://www.igensia-education.fr/sites/igensia/files/igs/2026-06/Logo_ISB.png" alt="Logo IGENSIA School of Business (ex ICD)" title="IGENSIA School of Business (ex ICD)" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span class="career-logo-fallback" aria-hidden="true">IGENSIA</span></span><span class="career-logo-asset"><img class="career-period-logo career-logo-maif" src="https://upload.wikimedia.org/wikipedia/commons/9/97/Logo_Maif_2019.svg" alt="Logo MAIF" title="MAIF" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span class="career-logo-fallback" aria-hidden="true">MAIF</span></span></div><h3>Titre RNCP Bac+5 · Marketing et relation client en assurance</h3><p class="career-period-context">IFPASS &amp; ICD Business School · Alternance MAIF</p></div><p class="career-degree-desc">Formation centrée sur le marketing des offres, la relation client et l’analyse de marché en assurance, mise en pratique au cours de mon alternance à la MAIF.</p><div class="career-proof-grid">
                 <a class="career-proof career-proof-alternance" href="#projet-studies" aria-label="Mission en alternance : MAIF · Études de marché — voir la fiche détaillée"><span class="career-proof-top"><svg class="career-proof-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M8.5 13l2.5 2.5 4.5-5"/></svg>Mission en alternance</span><strong>MAIF · Études de marché</strong><span class="career-proof-desc">Benchmarks et analyse du positionnement des offres.</span><span class="career-proof-action">Découvrir la fiche ↗</span></a>
                 <a class="career-proof career-proof-academic" href="#projet-auto" aria-label="Réalisation académique : Mission conseil Auto-Mission — voir la fiche détaillée"><span class="career-proof-top"><svg class="career-proof-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3.5 3 8.5 3 12 0v-5M22 9v6"/></svg>Réalisation académique</span><strong>Mission conseil Auto-Mission</strong><span class="career-proof-desc">Analyse de performance et KPI repris pour le pilotage du contrat.</span><span class="career-proof-action">Découvrir la fiche ↗</span></a>
                 <a class="career-proof career-proof-alternance" href="#projet-portfolio" aria-label="Mission en alternance : MAIF · Analyse de portefeuille — voir la fiche détaillée"><span class="career-proof-top"><svg class="career-proof-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M8.5 13l2.5 2.5 4.5-5"/></svg>Mission en alternance</span><strong>MAIF · Analyse de portefeuille</strong><span class="career-proof-desc">Sinistralité, indicateurs et usages clients.</span><span class="career-proof-action">Découvrir la fiche ↗</span></a>
@@ -702,7 +726,7 @@
     <div class="profile-divider"></div>
     <div class="profile-facts"><div class="profile-fact"><b>2 ans</b><span>marketing des offres MAIF</span></div><div class="profile-fact"><a class="profile-formation-link" href="#formation" data-view-target="formation"><b>Double Bac+5</b><span>marketing et droit des assurances</span><span class="profile-formation-cta">Voir mon cursus →</span></a></div><div class="profile-fact"><b>3 regards</b><span>marketing, souscription, sinistres</span></div></div>
     <div class="profile-contacts"><a href="cv-victor-travers.pdf" target="_blank" rel="noopener">Consulter mon CV PDF ↗</a><a href="mailto:victortravers79@gmail.com">✉ victortravers79@gmail.com</a><a href="tel:+33669230303">☎ 06 69 23 03 03</a></div>
-    <p class="profile-small">Les expériences présentées sont documentées. Je ne revendique ni résultats économiques non mesurés ni délégation de décision non confirmée.</p>
+    <p class="profile-small">Chaque réalisation distingue ce que j’ai produit, ce que les équipes ont repris et ce qui reste au stade de la recommandation.</p>
   </aside>
 </div>
 <button class="ai-launcher" id="aiLauncher" type="button" aria-haspopup="dialog" aria-controls="aiPanel" aria-expanded="false" aria-label="Ouvrir le chatbot IA pour poser des questions sur mon parcours">

@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>(function(d){if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion','intro')})(document.documentElement)</script>
   <meta name="theme-color" content="#0d1d35">
   <meta name="description" content="Portfolio de Victor Travers : analyse de performance et marketing des offres en assurance (MAIF, Groupama, MAPA). Disponible en janvier 2027.">
   <meta name="author" content="Victor Travers">
@@ -700,6 +701,95 @@
     .site-index>ul>li>span{display:block;margin:0 0 8px;font-size:13px;font-weight:600;color:var(--ink)}
     .site-index ul ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:13.5px;line-height:1.45}
     @media(max-width:760px){.site-index>ul{grid-template-columns:1fr}}
+    /* V14 — Mouvement. Cinq effets, tous désactivés si le visiteur réduit les animations (classe .motion absente).
+       Durées : --dur-fast pour un survol, --dur-mid pour une ouverture, --dur-slow pour un changement de vue. */
+    :root{--ease-out:cubic-bezier(.22,.7,.2,1);--ease-in-out:cubic-bezier(.65,0,.35,1);--dur-fast:.15s;--dur-mid:.25s;--dur-slow:.4s}
+    @keyframes vt-unveil{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+    @keyframes vt-settle{from{transform:scale(1.08)}to{transform:none}}
+    @keyframes vt-rise{from{transform:translateY(105%)}to{transform:none}}
+    @keyframes vt-fade-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+    @keyframes vt-fade{from{opacity:0}to{opacity:1}}
+    @keyframes vt-pop{0%{transform:scale(.85)}60%{transform:scale(1.12)}100%{transform:none}}
+
+    /* 1. headline-reveal : la photo se dévoile, puis le texte de l'accueil arrive par étapes (une seule fois). */
+    .intro .profile-photo{animation:vt-unveil .9s var(--ease-in-out) both}
+    .intro .profile-photo img{animation:vt-settle 1.4s var(--ease-out) both}
+    .intro .profile-photo figcaption{animation:vt-fade .4s var(--ease-out) .8s both}
+    .intro .hero-entry h1{animation:vt-fade-up .6s var(--ease-out) .15s both}
+    .intro .hero-entry h1.is-split{animation:none}
+    .hl-line{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+    .hl-line>span{display:block;animation:vt-rise .7s var(--ease-out) both;animation-delay:calc(var(--i,0) * 90ms + 150ms)}
+    .intro .hero-entry .hero-desc{animation:vt-fade-up .55s var(--ease-out) .5s both}
+    .intro .hero-entry .proof-figures li{animation:vt-fade-up .5s var(--ease-out) both;animation-delay:calc(var(--i,0) * 70ms + .62s)}
+    .proof-figures li:nth-child(2){--i:1}.proof-figures li:nth-child(3){--i:2}.proof-figures li:nth-child(4){--i:3}
+    .intro .hero-entry .hero-contact{animation:vt-fade-up .5s var(--ease-out) .9s both}
+
+    /* 2. scroll-reveal : l'accueil raconté en trois temps (parcours, étude de cas, exploration). */
+    .reveal-ready [data-reveal]{transition:opacity .6s var(--ease-out),transform .6s var(--ease-out)}
+    .reveal-ready [data-reveal]:not(.is-revealed){opacity:0;transform:translateY(18px)}
+    .reveal-ready .journey-grid[data-reveal]>*{transition:opacity .5s var(--ease-out),transform .5s var(--ease-out)}
+    .reveal-ready .journey-grid[data-reveal]>*:nth-child(2){transition-delay:.1s}
+    .reveal-ready .journey-grid[data-reveal]:not(.is-revealed)>*{opacity:0;transform:translateY(12px)}
+    @media(min-width:761px){
+      /* La frise : l'axe se trace, les colonnes descendent, puis les cartes arrivent étape par étape. */
+      .reveal-ready .timeline[data-reveal]:not(.is-revealed){transform:none}
+      .reveal-ready .timeline .tl-axis{border-bottom-color:transparent}
+      .reveal-ready .timeline .tl-axis::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--ink);transform-origin:left center;transition:transform .9s var(--ease-in-out) .15s}
+      .reveal-ready .timeline:not(.is-revealed) .tl-axis::after{transform:scaleX(0)}
+      .reveal-ready .timeline .tl-axis span{transition:opacity .4s var(--ease-out);transition-delay:calc(var(--k,0) * 90ms + .2s)}
+      .reveal-ready .timeline:not(.is-revealed) .tl-axis span{opacity:0}
+      .reveal-ready .timeline .tl-cols span+span::before{transform-origin:top center;transition:transform .7s var(--ease-out);transition-delay:calc(var(--k,0) * 90ms + .3s)}
+      .reveal-ready .timeline:not(.is-revealed) .tl-cols span+span::before{transform:scaleY(0)}
+      .reveal-ready .timeline .tl-item{transition:opacity .45s var(--ease-out),transform .45s var(--ease-out);transition-delay:calc(var(--s) * 90ms + .3s)}
+      .reveal-ready .timeline:not(.is-revealed) .tl-item{opacity:0;transform:translateY(10px)}
+      .reveal-ready .timeline.reveal-done .tl-item{transition:opacity var(--dur-mid) var(--ease-out);transition-delay:0s}
+    }
+
+    /* 3. animated-gallery : les cartes d'une grille entrent en scène l'une après l'autre. */
+    @keyframes vt-wipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+    .motion .gallery-enter>*{animation:vt-fade-up .5s var(--ease-out) both;animation-delay:calc(min(var(--i,0),8) * 70ms + 60ms)}
+    .motion .gallery-enter .theme-image{animation:vt-wipe .7s var(--ease-in-out) both;animation-delay:calc(min(var(--i,0),8) * 70ms + 160ms)}
+
+    /* 4. micro-interactions : une seule réaction par élément, avec les mêmes durées partout. */
+    .btn,.hero-contact-mail,.hero-contact-chat,.nav-cta,.profile-contacts a{transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out)}
+    .btn:active:not(:disabled),.hero-contact-mail:active,.hero-contact-chat:active,.nav-cta:active{transform:scale(.97)}
+    .theme-card,.catalogue-button,.project-card,.journey-card,.proof-figures a{transition:border-color var(--dur-mid) var(--ease-out)}
+    .journey-card strong,.proof-figures a span,.navlinks a,.tl-proofs a,.site-index a,.skill-check{transition:color var(--dur-fast) var(--ease-out),text-decoration-color var(--dur-fast) var(--ease-out)}
+    .catalogue-action-arrow,.card-arrow{display:inline-block;transition:transform var(--dur-mid) var(--ease-out)}
+    @media(hover:hover){
+      .theme-card:hover .catalogue-action-arrow,.catalogue-button:hover .catalogue-action-arrow{transform:translateX(5px)}
+      .project-card:hover .card-arrow{transform:translate(3px,-3px)}
+    }
+    .theme-card:focus-visible .catalogue-action-arrow,.catalogue-button:focus-visible .catalogue-action-arrow{transform:translateX(5px)}
+    .project-card:focus-visible .card-arrow{transform:translate(3px,-3px)}
+    .motion .skill-check input:checked{animation:vt-pop .26s var(--ease-out)}
+    .motion .selection-count.bump{animation:vt-pop .3s var(--ease-out)}
+    @media(hover:hover) and (min-width:761px){
+      /* Survol d'une carte de la frise : les étapes menées en parallèle restent nettes, les autres s'estompent. */
+      .timeline-grid .tl-item{transition:opacity var(--dur-mid) var(--ease-out)}
+      .timeline-grid.has-step .tl-item:not(.is-step){opacity:.42}
+    }
+
+    /* 5. portfolio-showcase : transitions entre les vues (navigateurs compatibles, sinon changement instantané). */
+    @keyframes vt-out-left{to{opacity:0;transform:translateX(-28px)}}
+    @keyframes vt-in-right{from{opacity:0;transform:translateX(28px)}}
+    @keyframes vt-out-right{to{opacity:0;transform:translateX(28px)}}
+    @keyframes vt-in-left{from{opacity:0;transform:translateX(-28px)}}
+    @keyframes vt-out-fade{to{opacity:0}}
+    .vt-active .topnav{view-transition-name:vt-nav}
+    .vt-active .profile{view-transition-name:vt-profile}
+    .vt-active #aiLauncher{view-transition-name:vt-launcher}
+    .vt-active #aiPanel:not([hidden]){view-transition-name:vt-chat}
+    ::view-transition-old(root){animation:vt-out-left .2s var(--ease-in-out) both}
+    ::view-transition-new(root){animation:vt-in-right .34s var(--ease-out) .05s both}
+    html[data-nav-dir="back"]::view-transition-old(root){animation-name:vt-out-right}
+    html[data-nav-dir="back"]::view-transition-new(root){animation-name:vt-in-left}
+    html[data-nav-dir="lateral"]::view-transition-old(root){animation-name:vt-out-fade}
+    html[data-nav-dir="lateral"]::view-transition-new(root){animation-name:vt-fade}
+    ::view-transition-group(vt-title){animation-duration:.42s;animation-timing-function:var(--ease-out)}
+    ::view-transition-group(vt-nav),::view-transition-group(vt-profile),::view-transition-group(vt-launcher),::view-transition-group(vt-chat){animation-duration:var(--dur-slow)}
+
+    @media print{.reveal-ready [data-reveal],.reveal-ready [data-reveal]>*,.reveal-ready .tl-item,.reveal-ready .tl-axis span{opacity:1!important;transform:none!important}}
   </style>
   <link rel="stylesheet" href="chatbot/chat.css">
   <script type="application/ld+json" id="ld-home">
@@ -731,7 +821,7 @@
           <a href="cv-victor-travers.pdf" target="_blank" rel="noopener" class="hero-contact-phone">Télécharger mon CV</a>
         </div>
 
-        <section class="timeline" id="parcours-professionnel" aria-labelledby="careerHeading">
+        <section class="timeline" id="parcours-professionnel" aria-labelledby="careerHeading" data-reveal="steps">
           <h2 id="careerHeading">Dix ans entre droit, sinistres et marketing</h2>
           <p class="timeline-intro">Mes formations, expériences et projets, étape par étape : chaque alternance est placée sous la formation suivie en parallèle. Les liens ouvrent la fiche détaillée de chaque réalisation.</p>
           <div class="timeline-scroll" role="region" tabindex="0" aria-label="Frise de mon parcours, de 2016 à 2026">
@@ -771,14 +861,14 @@
           <p class="timeline-foot">Une colonne par étape du parcours ; les dates exactes figurent sur chaque carte. Réalisation transversale à toutes ces expériences : <a href="#projet-regulation">pratique contractuelle et réglementaire</a>. <a href="#formation" data-view-target="formation">Détail de mes formations</a>.</p>
         </section>
 
-        <article class="featured-study" aria-labelledby="featuredStudyHeading">
+        <article class="featured-study" aria-labelledby="featuredStudyHeading" data-reveal>
           <p class="featured-kicker">Mission-conseil pour la MAIF, 2026</p>
           <h2 id="featuredStudyHeading">Comment piloter la performance d’une offre d’assurance ?</h2>
           <p>Sur le contrat Auto-Mission, j’ai rapproché rentabilité, sinistralité, portefeuille et retours des métiers. J’ai formulé des recommandations et conçu des KPI, repris par le chargé de marketing mobilité pour construire le futur dispositif de pilotage du contrat.</p>
           <a class="btn btn-primary" href="#projet-auto">Lire l’étude de cas Auto-Mission</a>
         </article>
 
-        <nav class="journey-grid" aria-label="Explorer le portfolio">
+        <nav class="journey-grid" aria-label="Explorer le portfolio" data-reveal>
           <a class="journey-card" href="#realisations" data-view-target="catalogue">
             <span class="journey-copy"><strong>Parcourir les 14 réalisations</strong>
               <span>Classées en quatre thématiques : marketing et études, souscription et sinistres, droit des assurances, innovation et engagement.</span></span>
@@ -924,7 +1014,39 @@
   let activeResults=null,activeButton=null;
   const contributionHints={marketResearch:'structurer des études de marché et des benchmarks ciblés',dataAnalysis:'documenter les arbitrages à partir des données de portefeuille et des indicateurs disponibles',offerStrategy:'préparer des diagnostics et des recommandations d’évolution d’offres',customerJourney:'confronter les parcours clients aux retours des équipes de gestion et de souscription',contractLaw:'analyser les contrats et les garanties dans le cadre du poste',regulatory:'contribuer à une veille juridique et à l’analyse de ses impacts opérationnels',publicProc:'étudier les cahiers des charges et les enjeux assurantiels des appels d’offres',riskUnderwriting:'apporter une expérience concrète de l’analyse des risques et du suivi des contrats IARD',claimsLife:'relier la gestion des sinistres à la qualité de l’accompagnement des assurés',lifeContract:'contribuer aux analyses contractuelles et aux opérations en assurance de personnes',watch:'organiser et partager une veille sectorielle exploitable',cross:'mettre en dialogue les besoins et les contraintes de plusieurs métiers',editorial:'produire des contenus utiles aux professionnels et suivre leur diffusion',automation:'concevoir et faire évoluer un processus de veille outillé'};
   function el(tag,klass,content){const n=document.createElement(tag);if(klass)n.className=klass;if(content!==undefined&&content!==null)n.textContent=content;return n;}
-  function goTo(node){node.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
+  function goTo(node){node.scrollIntoView({block:'start',behavior:instantScroll?'instant':window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
+  // V14 — Transitions entre les vues : la page glisse dans le sens de la navigation, le titre cliqué devient celui de la fiche.
+  const docEl=document.documentElement;
+  let instantScroll=false,lastDepth=null,lastSyncedHash=null;
+  const motionOn=()=>docEl.classList.contains('motion');
+  function runViewTransition(update,{dir='forward',from=null,to=null}={}){
+    if(!document.startViewTransition||!motionOn()){update();return;}
+    docEl.dataset.navDir=dir;docEl.classList.add('vt-active');
+    if(from)from.style.viewTransitionName='vt-title';
+    const transition=document.startViewTransition(()=>{
+      if(from)from.style.removeProperty('view-transition-name');
+      instantScroll=true;
+      try{update();}finally{instantScroll=false;}
+      const target=typeof to==='function'?to():to;
+      if(target)target.style.viewTransitionName='vt-title';
+    });
+    transition.ready.catch(()=>{});
+    transition.finished.catch(()=>{}).finally(()=>{
+      docEl.classList.remove('vt-active');delete docEl.dataset.navDir;
+      document.querySelectorAll('[style*="view-transition-name"]').forEach(n=>n.style.removeProperty('view-transition-name'));
+    });
+  }
+  function navDepth(view){
+    if(view==='home')return 0;
+    if(view==='catalogue'){const hash=window.location.hash;return proofFromHash(hash)?3:groupForHash(hash)?2:1;}
+    return 1;
+  }
+  // V14 — Grilles : les cartes entrent en scène l'une après l'autre.
+  function playGallery(container){
+    if(!container||!motionOn())return;
+    Array.from(container.children).forEach((child,i)=>child.style.setProperty('--i',i));
+    container.classList.remove('gallery-enter');void container.offsetWidth;container.classList.add('gallery-enter');
+  }
   let currentView='home';
   const viewHashes={home:'#accueil',catalogue:'#realisations',criteria:'#selectionArea',formation:'#formation'};
   const proofFromHash=hash=>{
@@ -949,7 +1071,7 @@
     catalogueRoot.hidden=false;
     catalogueDetailRoot.hidden=true;
     catalogueDetailRoot.textContent='';
-    if(group)renderThemeCatalogue(group);
+    if(group)renderThemeCatalogue(group);else playGallery(themeGrid);
     const requestedProof=proofFromHash(window.location.hash);
     if(requestedProof){
       activeButton=Array.from(catalogueRoot.querySelectorAll('.catalogue-button')).find(btn=>btn.getAttribute('aria-label')==='Découvrir cette réalisation : '+requestedProof.title)||null;
@@ -958,6 +1080,12 @@
   }
   function setView(view,focus=false){
     if(!Object.prototype.hasOwnProperty.call(viewHashes,view))return;
+    const depth=navDepth(view),previous=lastDepth;
+    lastDepth=depth;lastSyncedHash=window.location.hash;
+    if(focus&&previous!==null)runViewTransition(()=>applyView(view,focus),{dir:depth>previous?'forward':depth<previous?'back':'lateral'});
+    else applyView(view,focus);
+  }
+  function applyView(view,focus){
     currentView=view;
     homeArea.hidden=view!=='home';
     skillArea.hidden=view!=='criteria';
@@ -1035,6 +1163,8 @@
     });
   });
   function syncViewFromUrl(){
+    // popstate et hashchange arrivent tous deux pour un même lien : une seule mise à jour.
+    if(window.location.hash===lastSyncedHash)return;
     const view=viewForHash(window.location.hash);
     if(view)setView(view,true);
   }
@@ -1049,7 +1179,7 @@
     const sec=el('section','skill-category');const header=el('div','skill-category-header');header.append(el('span','category-number',g.marker),el('h3','',g.title));sec.append(header);
     const grid=el('div','skill-grid');g.items.forEach(s=>{const label=el('label','skill-check');const box=el('input');box.type='checkbox';box.name='competence';box.value=s.id;box.setAttribute('aria-label',s.label);label.append(box,el('span','',s.label));box.addEventListener('change',()=>{box.checked?selected.add(s.id):selected.delete(s.id);label.classList.toggle('selected',box.checked);updateCount();if(activeResults){activeResults=null;resultsArea.hidden=true;root.textContent='';}});grid.append(label);});sec.append(grid);host.append(sec);
   });}
-  function updateCount(){selectionCount.textContent=selected.size+' compétence'+(selected.size!==1?'s':'')+' sélectionnée'+(selected.size!==1?'s':'');selectionCount.classList.toggle('active',selected.size>0);generate.disabled=selected.size===0;}
+  function updateCount(){selectionCount.textContent=selected.size+' compétence'+(selected.size!==1?'s':'')+' sélectionnée'+(selected.size!==1?'s':'');selectionCount.classList.toggle('active',selected.size>0);generate.disabled=selected.size===0;selectionCount.classList.remove('bump');void selectionCount.offsetWidth;selectionCount.classList.add('bump');}
   function matchesFor(p){return Array.from(selected).filter(id=>(p.skillWeights?.[id]||0)>=3);}
   function rank(){const chosen=[],covered=new Set();while(chosen.length<3){let top=null,highest=-Infinity;proofs.forEach((p,index)=>{if(chosen.includes(p))return;const matches=matchesFor(p);if(!matches.length)return;const newlyCovered=matches.filter(id=>!covered.has(id));const score=matches.reduce((s,id)=>s+(p.skillWeights[id]||0),0)+newlyCovered.length*7+(p.id==='rotaract'?-.15:0);if(score>highest){top=p;highest=score;}});if(!top)break;chosen.push(top);matchesFor(top).forEach(id=>covered.add(id));}
     // If there are fewer than 3 direct matches, label the remainder explicitly as complementary evidence.
@@ -1141,11 +1271,12 @@
       arrow.setAttribute('aria-hidden','true');
       action.append(el('span','','Découvrir cette réalisation'),arrow);
       button.append(action);
-      button.addEventListener('click',()=>{activeButton=button;showDetail(p,null,'catalogue');});
+      button.addEventListener('click',()=>{activeButton=button;lastDepth=3;runViewTransition(()=>showDetail(p,null,'catalogue'),{dir:'forward',from:button.querySelector('.catalogue-title'),to:()=>catalogueDetailRoot.querySelector('.detail-panel h2')});});
       article.append(button);
       list.append(article);
     });
     section.append(list);catalogueRoot.append(section);
+    playGallery(list);
   }
   function resultsHeader(){const wrap=el('div','results-head');const first=el('div');first.append(el('p','eyebrow','Vos critères · Mes expériences'));const h=el('h2','','Trois expériences à découvrir');h.id='resultsHeading';first.append(h,el('p','','Voici trois exemples choisis parmi mes 14 réalisations. Cliquez sur une carte pour consulter ma démarche, les résultats et les compétences mobilisées.'));wrap.append(first);
     const edit=el('button','btn btn-ghost','← Modifier mes critères');edit.type='button';edit.addEventListener('click',()=>{goTo($('selectionArea'));$('skills-title').setAttribute('tabindex','-1');$('skills-title').focus({preventScroll:true});});wrap.append(edit);return wrap;
@@ -1154,11 +1285,11 @@
   function miniProject(p,index){const article=el('article','project-item');const button=el('button','project-card '+cardTone(p));button.type='button';button.setAttribute('aria-label','Ouvrir la fiche complète : '+p.title);
     const inner=el('span','card-inner');const top=el('span','card-top');top.append(el('span','card-tag',p.contextLabel||p.category),el('span','card-num','0'+(index+1)));inner.append(top,el('span','card-title',p.shortTitle),el('span','card-preview',p.preview));
     const bottom=el('span','card-bottom');bottom.append(el('span','','Découvrir cette expérience'),el('span','card-arrow','↗'));inner.append(bottom);button.append(inner);
-    button.addEventListener('click',()=>{activeButton=button;showDetail(p,index)});article.append(button);return article;
+    button.addEventListener('click',()=>{activeButton=button;runViewTransition(()=>showDetail(p,index),{dir:'forward',from:button.querySelector('.card-title'),to:()=>root.querySelector('.detail-panel h2')});});article.append(button);return article;
   }
-  function showCards(){if(!activeResults)return;root.textContent='';const head=resultsHeader();root.append(head);
+  function showCards(animate=true){if(!activeResults)return;root.textContent='';const head=resultsHeader();root.append(head);
     const chips=el('div','criteria-line');Array.from(selected).forEach(id=>chips.append(el('span','criteria-chip',skillNames[id])));root.append(chips);
-    const grid=el('div','project-grid');activeResults.chosen.forEach((p,i)=>grid.append(miniProject(p,i)));root.append(grid);
+    const grid=el('div','project-grid');activeResults.chosen.forEach((p,i)=>grid.append(miniProject(p,i)));root.append(grid);if(animate)playGallery(grid);
     const direct=activeResults.chosen.filter(p=>matchesFor(p).length).length;
     if(direct<3)root.append(el('p','coverage','Pour cette sélection, '+direct+' expérience'+(direct>1?'s illustrent':' illustre')+' directement vos critères. '+(3-direct)+' exemple'+(3-direct>1?'s sont':' est')+' complémentaire'+(3-direct>1?'s':'')+' : il éclaire mon parcours sans prétendre démontrer toutes les compétences demandées.'));
     const missing=Array.from(selected).filter(id=>!activeResults.covered.has(id));
@@ -1181,17 +1312,18 @@
     if(fromCatalogue){catalogueRoot.hidden=true;catalogueDetailRoot.hidden=false;}
     host.textContent='';
     const wrap=el('article','detail-panel');wrap.id=fromCatalogue?'catalogueDetailPanel':'detailPanel';
-    const returnToOrigin=()=>{
+    const returnToOrigin=()=>runViewTransition(()=>{
       if(fromCatalogue){
         if(proofFromHash(window.location.hash))window.history.replaceState({cvTheme:groupForHash(window.location.hash)?.slug||'droit'},'','#theme-'+(groupForHash(window.location.hash)?.slug||'droit'));
+        lastSyncedHash=window.location.hash;lastDepth=2;
         catalogueDetailRoot.textContent='';catalogueDetailRoot.hidden=true;catalogueRoot.hidden=false;
         goTo(catalogueExplore);activeButton?.focus({preventScroll:true});
       }else{
-        showCards();
+        showCards(false);
         const button=Array.from(root.querySelectorAll('.project-card')).find(x=>x.getAttribute('aria-label')==='Ouvrir la fiche complète : '+p.title);
         (button||root.querySelector('.project-card'))?.focus({preventScroll:true});
       }
-    };
+    },{dir:'back',from:wrap.querySelector('h2'),to:()=>fromCatalogue?activeButton?.querySelector('.catalogue-title'):Array.from(root.querySelectorAll('.project-card')).find(x=>x.getAttribute('aria-label')==='Ouvrir la fiche complète : '+p.title)?.querySelector('.card-title')});
     const navigation=el('div','detail-nav');
     const back=el('button','back-to-cards',fromCatalogue?'← Retour à cette thématique':'← Retour aux 3 expériences');
     back.type='button';back.addEventListener('click',returnToOrigin);
@@ -1242,7 +1374,7 @@
     const end=el('div','detail-end');const prev=el('button','btn btn-secondary',fromCatalogue?'← Revenir à cette thématique':'← Revenir aux 3 expériences');prev.type='button';prev.addEventListener('click',returnToOrigin);end.append(prev);const pdf=el('a','btn btn-ghost','Consulter mon CV PDF ↗');pdf.href='cv-victor-travers.pdf';pdf.target='_blank';pdf.rel='noopener';const contact=el('a','btn btn-primary','En discuter par e-mail ↗');contact.href='mailto:victortravers79@gmail.com?subject=%C3%89change%20sur%20votre%20recrutement';end.append(pdf,contact);if(proofPages[p.id]){const page=el('a','btn btn-ghost','Page dédiée à partager');page.href='realisations/'+proofPages[p.id]+'/';end.append(page);}wrap.append(end);host.append(wrap);
     goTo(fromCatalogue?catalogueDetailRoot:resultsArea);const title=wrap.querySelector('h2');title.tabIndex=-1;title.focus({preventScroll:true});
   }
-  $('skillForm').addEventListener('submit',e=>{e.preventDefault();if(!selected.size)return;activeResults=rank();resultsArea.hidden=false;showCards();});
+  $('skillForm').addEventListener('submit',e=>{e.preventDefault();if(!selected.size)return;runViewTransition(()=>{activeResults=rank();resultsArea.hidden=false;showCards();});});
   buildSkillForm();buildCatalogue();updateCount();
   const initialView=viewForHash(window.location.hash)||'home';
   setView(initialView,false);
@@ -1250,6 +1382,64 @@
     const initialNode=initialView==='criteria'?skillArea:initialView==='formation'?educationArea:initialView==='catalogue'&&proofFromHash(window.location.hash)?catalogueDetailRoot:catalogueArea;
     initialNode.scrollIntoView({block:'start',behavior:'auto'});
   }
+  // V14 — Accueil : le titre se révèle ligne par ligne (une seule fois), puis reprend sa forme d'origine.
+  (function revealHeadline(h){
+    if(!h||!docEl.classList.contains('intro'))return;
+    setTimeout(()=>docEl.classList.remove('intro'),2400);
+    let fontReady=false;try{fontReady=!!document.fonts&&document.fonts.check(getComputedStyle(h).font);}catch{}
+    if(!fontReady)return;
+    const original=h.innerHTML;
+    const parts=h.textContent.split(/(\s+)/).filter(Boolean);
+    h.textContent='';
+    const words=parts.map(part=>{const w=document.createElement('span');w.textContent=part;h.append(w);return w;});
+    const lines=[];let top=null;
+    words.forEach(w=>{
+      const blank=/^\s+$/.test(w.textContent);
+      if(!blank&&(top===null||Math.abs(w.offsetTop-top)>4)){lines.push('');top=w.offsetTop;}
+      if(lines.length)lines[lines.length-1]+=w.textContent;
+    });
+    h.textContent='';
+    lines.forEach((text,i)=>{const line=el('span','hl-line');const inner=el('span','',text.trim());inner.style.setProperty('--i',i);line.append(inner);h.append(line);});
+    h.classList.add('is-split');
+    const restore=()=>{if(!h.classList.contains('is-split'))return;h.innerHTML=original;h.classList.remove('is-split');};
+    h.querySelector('.hl-line:last-child>span')?.addEventListener('animationend',restore,{once:true});
+    setTimeout(restore,2200);
+    window.addEventListener('resize',restore,{once:true});
+  })($('welcomeTitle'));
+
+  // V14 — L'accueil en trois temps : chaque bloc apparaît une fois, quand il entre dans l'écran.
+  if(motionOn()&&'IntersectionObserver' in window){
+    document.querySelectorAll('.tl-axis,.tl-cols').forEach(row=>Array.from(row.children).forEach((child,i)=>child.style.setProperty('--k',i)));
+    const io=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(!entry.isIntersecting)return;
+      const node=entry.target;io.unobserve(node);
+      // Un bloc déjà visible au chargement attend la fin de l'arrivée du titre, pour ne pas lui faire concurrence.
+      const wait=docEl.classList.contains('intro')?Math.max(0,1100-performance.now()):0;
+      setTimeout(()=>{
+        node.classList.add('is-revealed');
+        if(node.dataset.reveal==='steps')setTimeout(()=>node.classList.add('reveal-done'),1600);
+      },wait);
+    }),{rootMargin:'0px 0px -10% 0px',threshold:0});
+    document.querySelectorAll('[data-reveal]').forEach(node=>io.observe(node));
+    docEl.classList.add('reveal-ready');
+  }
+
+  // V14 — Frise : survoler une carte fait ressortir les étapes menées en parallèle.
+  (function stepHighlight(grid){
+    if(!grid)return;
+    const items=Array.from(grid.querySelectorAll('.tl-item'));
+    const range=item=>[parseFloat(item.style.getPropertyValue('--s')),parseFloat(item.style.getPropertyValue('--e'))];
+    const show=item=>{
+      grid.classList.toggle('has-step',!!item);
+      const [s,e]=item?range(item):[0,0];
+      items.forEach(other=>{const [os,oe]=range(other);other.classList.toggle('is-step',!!item&&os<e&&s<oe);});
+    };
+    grid.addEventListener('pointerover',event=>{if(event.pointerType==='mouse')show(event.target.closest('.tl-item'));});
+    grid.addEventListener('pointerleave',()=>show(null));
+    grid.addEventListener('focusin',event=>show(event.target.closest('.tl-item')));
+    grid.addEventListener('focusout',event=>{if(!grid.contains(event.relatedTarget))show(null);});
+  })(document.querySelector('.timeline-grid'));
+  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',event=>docEl.classList.toggle('motion',!event.matches));
 })();
 </script>
   <script src="chatbot/config.js"></script>

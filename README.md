@@ -38,6 +38,18 @@ Les quatre cartes de thématiques affichent désormais des **illustrations SVG n
 - `sitemap.xml` liste les 17 adresses ; `llms.txt` résume le profil pour les assistants IA et `llms-full.txt` contient le texte intégral des réalisations.
 - **Après toute modification d’une réalisation dans `index.html`, relancer** `python3 tools/build_seo.py` : le script régénère les pages, le sitemap, les fichiers `llms*.txt` et les blocs de l’accueil situés entre les repères `pages-statiques`. Ne pas changer une adresse déjà publiée.
 
+## V14 — mouvement et transitions
+
+Cinq effets, chacun décrit par un skill réutilisable dans `.claude/skills/` (il suffit de taper `/nom-du-skill` dans Claude Code sur ce dépôt) :
+
+- **headline-reveal** : la photo se dévoile, puis le titre de l'accueil monte ligne par ligne, suivi du texte, des chiffres et des boutons (une fois par visite, moins de 1,2 s).
+- **scroll-reveal** : l'accueil en trois temps au défilement : la frise (l'axe se trace, les cartes arrivent étape par étape), l'étude de cas Auto-Mission, puis les deux portes d'entrée du portfolio.
+- **animated-gallery** : les cartes des thématiques, des réalisations et des trois résultats entrent l'une après l'autre.
+- **micro-interactions** : une seule réaction par élément (flèche qui avance, bouton qui s'enfonce, case qui rebondit, compteur qui réagit), survol d'une carte de la frise qui fait ressortir les étapes menées en parallèle, trois points pendant que le chatbot rédige.
+- **portfolio-showcase** : transitions entre les vues (la page glisse dans le sens de la navigation, le titre de la carte cliquée devient celui de la fiche), avec l'API View Transitions ; changement instantané dans les navigateurs qui ne la prennent pas en charge.
+
+Garde-fous : rien ne bouge si le visiteur a demandé moins d'animations dans son système ; sans JavaScript, tout le contenu reste visible ; seuls `transform`, `opacity`, `clip-path` et les couleurs sont animés. Le code est dans le bloc CSS « V14 — Mouvement » et les fonctions `runViewTransition`, `playGallery`, `revealHeadline` et `stepHighlight` de `index.html`.
+
 ## V13 — chatbot plus visible et frise en couleurs
 
 - Bouton du chatbot en sarcelle avec un liseré blanc, lisible sur la colonne de profil sombre comme sur le fond clair ; il reste en grand format sur ordinateur et ne se réduit plus au défilement (seulement sur mobile).

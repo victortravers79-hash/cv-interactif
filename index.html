@@ -1049,6 +1049,25 @@
       .contact-actions .btn{flex:1 1 40%}
     }
 
+    /* V15.1 — Liens de la frise : de vraies portes d'entrée vers les fiches.
+       Un pavé blanc qui se détache de la carte teintée, une pastille flèche aux couleurs de la bande,
+       une seule réaction au survol (le pavé prend la couleur de la bande, la flèche avance). */
+    .tl-proofs{gap:6px;padding-top:9px}
+    .tl-proofs::before{content:"À découvrir";display:block;margin-bottom:1px;font-size:11px;font-weight:600;line-height:1.3;color:var(--lane-text)}
+    .tl-proofs a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px;padding:5px 6px 5px 9px;border:1px solid color-mix(in srgb,var(--lane) 40%,transparent);border-radius:4px;background:#fff;box-shadow:0 1px 2px color-mix(in srgb,var(--lane) 22%,transparent);color:var(--ink);font-weight:600;line-height:1.3;text-decoration:none;transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+    .tl-proofs a::after{content:"→";content:"→" / "";flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--lane);color:#fff;font-size:12px;font-weight:600;line-height:1;transition:translate var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+    .tl-proofs a:hover{background:var(--lane);border-color:var(--lane);color:#fff}
+    .tl-proofs a:hover::after{background:#fff;color:var(--lane);translate:3px 0}
+    .tl-proofs a:focus-visible{outline:2px solid var(--lane);outline-offset:2px}
+    .tl-proofs a:active{scale:.98}
+    @media(max-width:760px){
+      .tl-proofs{gap:8px;padding-top:11px}
+      .tl-proofs::before{content:"Réalisations à découvrir";font-size:12.5px}
+      .tl-proofs a{min-height:46px;padding:8px 8px 8px 12px;font-size:15px}
+      .tl-proofs a::after{width:26px;height:26px;font-size:15px}
+    }
+    @media(prefers-reduced-motion:reduce){.tl-proofs a:hover::after{translate:none}.tl-proofs a:active{scale:none}}
+
     @media print{.reveal-ready [data-reveal],.reveal-ready [data-reveal]>*,.reveal-ready .tl-item,.reveal-ready .tl-when,.reveal-ready .tl-axis-line{opacity:1!important;transform:none!important}}
   </style>
   <link rel="stylesheet" href="chatbot/chat.css">

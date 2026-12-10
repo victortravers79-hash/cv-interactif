@@ -268,7 +268,7 @@ def hub_page(proofs, groups):
     b.append('    <h1>Mes 14 réalisations en assurance</h1>\n')
     b.append('    <p class="lede">Chaque fiche distingue ce que j’ai produit, ce que les équipes ont repris et ce qui reste au stade de la recommandation. Les données internes des entreprises ne sont pas publiées.</p>\n')
     for g in groups:
-        b.append(f'    <section class="theme"><h2>{esc(g["name"])}</h2><p>{esc(g["description"])}</p><ul class="cards">')
+        b.append(f'    <section class="theme" id="{esc(g["slug"])}"><img class="theme-art" src="../assets/themes/{esc(g["slug"])}.svg" alt="" width="800" height="260" loading="lazy" decoding="async"><h2>{esc(g["name"])}</h2><p>{esc(g["description"])}</p><ul class="cards">')
         for pid in g["ids"]:
             p = by_id[pid]
             b.append(f'<li><a href="{SLUGS[pid]}/"><span class="card-tag">{esc(p["contextLabel"])}</span><strong>{esc(p["title"])}</strong><span class="card-text">{esc(p["preview"])}</span></a></li>')

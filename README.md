@@ -21,7 +21,7 @@ Version **V10.9**, destinée à permettre aux recruteurs de découvrir les expé
 - Réponses rédigées à la première personne, dans un ton factuel, avec indication explicite dans l'interface qu'elles sont générées par une IA.
 - Photos, CV PDF et coordonnées de contact.
 
-Les quatre cartes de thématiques listent les réalisations qu’elles contiennent (V15 : les illustrations en bandeau ont été retirées ; les fichiers restent dans `assets/themes/`).
+Les quatre cartes de thématiques listent les réalisations qu’elles contiennent, sous une illustration en bandeau (retirée en V15, rétablie en V16.1 aux couleurs du site ; fichiers dans `assets/themes/`).
 
 - Les quatre formations sont **visibles directement sur la page d’accueil**, avec leurs intitulés, établissements et dates. Le résumé est sur deux colonnes sur ordinateur et une colonne sur mobile, sans créer un troisième choix principal.
 - Chaque formation présente désormais **des matières issues des programmes publics** et **leur apport contextualisé au parcours professionnel dans l'assurance**. L’accueil reste synthétique ; la vue Formation explique le cursus et donne un lien vers la page officielle IFPASS/Université de Poitiers/IUT. Les maquettes ont pu évoluer depuis les années de formation ; aucune compétence de management ou de décision non attestée n’est revendiquée.
@@ -52,6 +52,13 @@ Objectif : un seul système de design pour toutes les pages, des animations plus
 - **Nettoyage.** `test-chatbot.html` supprimé ; ancien dégradé violet du bouton du chatbot retiré de `chatbot/chat.css`.
 
 Contrôles : axe-core sans erreur (accueil, page des réalisations et une fiche, ordinateur et téléphone), aucun débordement horizontal à 320 px, aucune erreur JavaScript.
+
+### V16.1 — illustrations et photo de contact
+
+Commit séparé, pour pouvoir revenir au choix de la V15 (thématiques sans illustrations, contact sans seconde photo) en annulant ce seul commit.
+
+- Les quatre illustrations de `assets/themes/` reviennent en bandeau sur les cartes des thématiques (accueil, vue Réalisations) et en tête de chaque thématique de `realisations/`. Celles du droit (violet) et de l'innovation (rose et jaune) sont recolorées aux couleurs du site.
+- La photo `assets/portrait-contact.webp` illustre le bloc « Un besoin à discuter ? » : colonne de droite sur ordinateur, au-dessus du texte sur téléphone. Chargement différé.
 
 ## V15 — refonte de la mise en page
 

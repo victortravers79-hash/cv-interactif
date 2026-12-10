@@ -76,3 +76,5 @@ p{margin:0 0 12px}
 @media(max-width:640px){.cols,.axes,.photos{grid-template-columns:1fr}.case{padding:18px}}
 /* V16 — Sur téléphone, liens du fil d'Ariane, du pied de page et des listes : zone de clic de 44 px de haut. */
 @media(max-width:760px){.crumbs a,.foot a,.more li a,.more p a{display:inline-block;padding-block:12px;margin-block:-12px}}
+/* V16 — Illustration de chaque thématique. */
+.theme-art{display:block;width:100%;height:auto;aspect-ratio:800/260;margin:0 0 18px;border-radius:var(--radius);background:var(--tint)}

@@ -1052,8 +1052,14 @@
 
     @media print{.reveal-ready [data-reveal],.reveal-ready [data-reveal]>*,.reveal-ready .tl-item,.reveal-ready .tl-when,.reveal-ready .tl-axis-line{opacity:1!important;transform:none!important}}
 
-    /* V16 — Zones de clic d'au moins 44 px de haut sur téléphone, sans décaler la mise en page. */
+    /* V16 — Illustrations des quatre thématiques et photo du bloc de contact. */
+    .theme-card .theme-art{display:block;width:100%;height:auto;aspect-ratio:800/260;margin:0 0 18px;border-radius:var(--radius);background:var(--tint)}
+    .contact{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:24px 48px;align-items:start}
+    .contact .contact-photo{display:block;width:100%;height:auto;max-height:none;aspect-ratio:4/5;object-fit:cover;object-position:66% 30%;border-radius:var(--radius)}
     @media(max-width:760px){
+      .contact{grid-template-columns:1fr}
+      .contact .contact-photo{order:-1;width:100%;max-width:420px;aspect-ratio:4/3;object-position:62% 26%}
+      /* Zones de clic d'au moins 44 px de haut sur téléphone, sans décaler la mise en page */
       .footer-links a,.site-index a,.breadcrumb a,.contact-direct a{display:inline-block;padding-block:13px;margin-block:-13px}
       .about-more summary,.site-index summary{min-height:44px;padding-block:10px;box-sizing:border-box}
     }
@@ -1211,10 +1217,13 @@
         <p class="education-footnote">Intitulés, établissements et années repris de mon CV PDF. Les matières sont résumées à partir des programmes publics des établissements, qui ont pu évoluer depuis mes années d’études. Les apports décrivent la manière dont ces connaissances éclairent mon parcours ; ils ne constituent pas des responsabilités professionnelles supplémentaires. Le titre RNCP est distinct du diplôme national de master.</p>
       </section>
       <section class="contact" id="contact" aria-labelledby="contactHeading">
+        <div class="contact-text">
         <h2 id="contactHeading">Un besoin à discuter&nbsp;?</h2>
         <p>Si une expérience fait écho à votre poste, je serais heureux d’en parler et de vous expliquer comment je pourrais contribuer à votre équipe.</p>
         <div class="contact-actions"><a class="btn btn-primary" href="mailto:victortravers79@gmail.com?subject=%C3%89change%20professionnel%20-%20Victor%20Travers">M’écrire</a><a class="btn btn-secondary" href="tel:+33669230303">M’appeler</a><a class="btn-link" href="https://www.linkedin.com/in/victor-travers" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
         <p class="contact-direct"><a href="mailto:victortravers79@gmail.com">victortravers79@gmail.com</a><a href="tel:+33669230303">06 69 23 03 03</a></p>
+        </div>
+        <img class="contact-photo" src="assets/portrait-contact.webp" alt="Victor Travers, souriant, en veste marron et polo rose" width="650" height="975" loading="lazy" decoding="async">
       </section>
     </div>
   </main>
@@ -1461,6 +1470,9 @@
       const button=el('button','theme-card catalogue-theme-'+group.slug);
       button.type='button';
       button.setAttribute('aria-label','Voir la thématique : '+group.name);
+      // V16 — Illustration de la thématique (décorative : le titre et la liste portent l'information).
+      const art=el('img','theme-art');art.src='assets/themes/'+group.slug+'.svg';art.alt='';art.width=800;art.height=260;art.loading='lazy';art.decoding='async';
+      button.append(art);
       button.append(el('strong','theme-title',group.name));
       button.append(el('span','theme-description',group.description));
       const titles=el('span','theme-list');

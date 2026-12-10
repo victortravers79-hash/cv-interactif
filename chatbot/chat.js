@@ -69,11 +69,22 @@
   updateCompact();
   // Sur téléphone, le bouton rond s'efface quand on descend dans la lecture et revient dès qu'on remonte :
   // il ne couvre jamais durablement une ligne de texte.
-  const phone=window.matchMedia('(max-width:760px)');let lastY=window.scrollY,tuckTick=false;
+  // V16 — Il reste aussi effacé tant que l'en-tête de l'accueil est à l'écran : il y masquait le 4e chiffre,
+  // et l'accueil a déjà son propre bouton « Poser une question au chatbot IA ».
+  const phone=window.matchMedia('(max-width:760px)');let lastY=window.scrollY,tuckTick=false,heroInView=false;
+  const setTuck=hide=>launcher.classList.toggle('is-tucked',phone.matches&&panel.hidden&&document.activeElement!==launcher&&hide);
   const tuck=()=>{tuckTick=false;const y=window.scrollY,dy=y-lastY;if(Math.abs(dy)<8)return;lastY=y;
-    const hide=phone.matches&&panel.hidden&&dy>0&&y>240&&document.activeElement!==launcher;
-    launcher.classList.toggle('is-tucked',hide);};
+    setTuck(heroInView||(dy>0&&y>240));};
   window.addEventListener('scroll',()=>{if(!tuckTick){tuckTick=true;requestAnimationFrame(tuck);}},{passive:true});
+  const heroParts=document.querySelectorAll('.hero-entry .hero-top,.hero-entry .proof-figures,.hero-entry .hero-contact');
+  if(heroParts.length&&'IntersectionObserver' in window){
+    const seen=new Set();
+    const io=new IntersectionObserver(entries=>{
+      entries.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));
+      heroInView=seen.size>0;if(heroInView)setTuck(true);
+    });
+    heroParts.forEach(part=>io.observe(part));
+  }
   phone.addEventListener?.('change',()=>launcher.classList.remove('is-tucked'));
   // Signal d'appel une seule fois par visite (stockage de session du navigateur : ni cookie, ni suivi).
   try{if(sessionStorage.getItem('aiCallSeen'))launcher.classList.add('is-seen');else sessionStorage.setItem('aiCallSeen','1');}catch(e){}

@@ -68,25 +68,25 @@ function setView(view,focus){
 Les éléments qui ne doivent pas glisser (navigation, colonne latérale, boutons flottants, fenêtre de chat ouverte) reçoivent leur propre nom **seulement pendant la transition** : ils restent immobiles pendant que la page glisse.
 
 ```css
-@keyframes vt-out-left{to{opacity:0;transform:translateX(-28px)}}
-@keyframes vt-in-right{from{opacity:0;transform:translateX(28px)}}
-@keyframes vt-out-right{to{opacity:0;transform:translateX(28px)}}
-@keyframes vt-in-left{from{opacity:0;transform:translateX(-28px)}}
+@keyframes vt-out-left{to{opacity:0;transform:translateX(-8px)}}
+@keyframes vt-in-right{from{opacity:0;transform:translateX(8px)}}
+@keyframes vt-out-right{to{opacity:0;transform:translateX(8px)}}
+@keyframes vt-in-left{from{opacity:0;transform:translateX(-8px)}}
 @keyframes vt-fade-out{to{opacity:0}}
 @keyframes vt-fade-in{from{opacity:0}}
 .vt-active .topnav{view-transition-name:vt-nav}
 @media(min-width:931px){.vt-active .sidebar{view-transition-name:vt-sidebar}} /* seulement quand elle est une colonne fixe */
 .vt-active .floating-button{view-transition-name:vt-floating}
-::view-transition-old(root){animation:vt-out-left .16s var(--ease-in-out) both}
-::view-transition-new(root){animation:vt-in-right .28s var(--ease-out) .03s both}
+::view-transition-old(root){animation:vt-out-left .25s var(--ease-out) both}
+::view-transition-new(root){animation:vt-in-right .25s var(--ease-out) both}
 html[data-nav-dir="back"]::view-transition-old(root){animation-name:vt-out-right}
 html[data-nav-dir="back"]::view-transition-new(root){animation-name:vt-in-left}
 html[data-nav-dir="lateral"]::view-transition-old(root){animation-name:vt-fade-out}
 html[data-nav-dir="lateral"]::view-transition-new(root){animation-name:vt-fade-in}
-::view-transition-group(vt-title){animation-duration:.32s;animation-timing-function:var(--ease-out)}
+::view-transition-group(vt-title){animation-duration:.25s;animation-timing-function:var(--ease-out)}
 ```
 
-Garde des durées courtes : environ 0,16 s pour la sortie et 0,28 s pour l'entrée. Au-delà de 0,35 s, une navigation répétée paraît lente ; la direction et le morphing restent lisibles à ces durées.
+Garde des durées courtes et identiques dans les deux sens : 0,25 s pour la sortie comme pour l'entrée, avec un glissement de 8 px (V16, échelle transitions.dev). Un changement de page côte à côte se lit comme un seul geste réversible : on ne sépare pas sortie et entrée. Au-delà de 0,35 s, une navigation répétée paraît lente.
 
 ## 5. Le morphing de la carte
 

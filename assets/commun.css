@@ -1,0 +1,83 @@
+/* V16 — Système de design commun à l'accueil (index.html) et aux pages des réalisations (realisations/).
+   Une seule source pour les polices, les couleurs, les tailles de texte, les arrondis, le mouvement et l'en-tête.
+   Pour changer une couleur ou une taille partout : modifier la variable ici, pas les pages. */
+
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:700 900;font-display:swap;src:url(fonts/ibm-plex-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Serif";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-serif-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Serif";font-style:normal;font-weight:600 900;font-display:swap;src:url(fonts/ibm-plex-serif-latin-600-normal.woff2) format("woff2")}
+
+:root{
+  /* Polices */
+  --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --serif:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+
+  /* Couleurs : texte, accents, fonds, filets */
+  --ink:#13304d;          /* titres et texte principal */
+  --slate:#4d6073;        /* texte secondaire */
+  --teal:#0d6e78;         /* liens, accents */
+  --teal-dark:#0a5c64;    /* liens au survol, dates */
+  --amber:#9a6412;        /* chiffres clés */
+  --amber-dark:#7a4b0d;   /* texte sur fond ambré */
+  --paper:#f4f6f7;        /* fond de page */
+  --white:#fff;           /* cartes */
+  --tint:#e3eff0;         /* encadrés sarcelle */
+  --rule:#d5dde3;         /* filets */
+  --rule-strong:#aebdca;  /* bordures de boutons secondaires */
+
+  /* Frise : une couleur par bande (Formation, Expériences, Projets) */
+  --lane-formation:#2b5797;--lane-formation-dark:#1f4a85;--lane-formation-soft:#e3ebf6;
+  --lane-pro:#0d6e78;--lane-pro-dark:#0a5c64;--lane-pro-soft:#d7edee;
+  --lane-perso:#a0621a;--lane-perso-dark:#7a4b0d;--lane-perso-soft:#f8ebd5;
+
+  /* Tailles de texte : huit paliers, 12 px minimum */
+  --fs-12:12px;--fs-13:13px;--fs-14:14px;--fs-15:15px;--fs-16:16px;--fs-17:17px;--fs-19:19px;--fs-23:23px;
+  /* Titres fluides : de la taille téléphone à la taille ordinateur */
+  --fs-h4:clamp(17px,1.4vw,19px);
+  --fs-h3:clamp(19px,1.8vw,23px);
+  --fs-h2:clamp(24px,2.6vw,34px);
+  --fs-h2-lg:clamp(28px,3.2vw,40px);
+  --fs-h1:clamp(34px,4.1vw,54px);
+  --fs-figure:clamp(26px,2.3vw,34px);
+
+  /* Arrondis */
+  --radius-s:4px;--radius:6px;--radius-pill:999px;
+
+  /* Mouvement (échelle transitions.dev) */
+  --ease-out:cubic-bezier(.22,.7,.2,1);--ease-in-out:cubic-bezier(.65,0,.35,1);
+  --dur-press:.1s;--dur-fast:.15s;--dur-mid:.25s;--dur-slow:.4s;
+
+  font-family:var(--sans);background:var(--paper);color:var(--ink);
+}
+
+/* En-tête commun : même logo, même libellé, mêmes liens, même largeur sur toutes les pages. */
+.topnav{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;margin:0 0 56px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-size:var(--fs-14);font-weight:600;text-decoration:none}
+.brand-mark{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:var(--radius);background:var(--ink);color:var(--white);font:600 var(--fs-15)/1 var(--serif)}
+.brand-sub{color:var(--slate);font-weight:500}
+.navlinks{display:flex;align-items:center;flex-wrap:wrap;gap:4px 20px;font-size:var(--fs-14);font-weight:500}
+.navlinks a{color:var(--slate);text-decoration:none;transition:color var(--dur-fast) var(--ease-out)}
+.navlinks a:hover{color:var(--teal)}
+.navlinks .nav-cta{display:inline-flex;align-items:center;min-height:38px;padding:8px 15px;border:1px solid var(--ink);border-radius:var(--radius);background:var(--ink);color:var(--white);font-weight:600;transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),scale var(--dur-press) var(--ease-out)}
+.navlinks .nav-cta:hover{background:var(--teal);border-color:var(--teal);color:var(--white)}
+.navlinks .nav-cta:active{scale:.97}
+@media(max-width:930px){.topnav{margin-bottom:28px}}
+@media(max-width:480px){
+  .topnav{flex-wrap:wrap;gap:6px 10px;margin-bottom:22px}
+  .brand-sub,.navlinks .nav-cv{display:none}
+  .navlinks{gap:0 18px}
+  /* Zones de clic d'au moins 44 px de haut sur téléphone */
+  .brand,.navlinks a{display:inline-flex;align-items:center;min-height:44px}
+  .navlinks .nav-cta{min-height:44px;padding:0 14px;font-size:var(--fs-13)}
+}
+@media(prefers-reduced-motion:reduce){.navlinks .nav-cta:active{scale:none}}
+
+/* Pages des réalisations : l'en-tête est aligné sur celui de l'accueil (contenu de 1080 px). */
+.top{box-sizing:content-box;max-width:1080px;margin:0 auto;padding:44px clamp(22px,4.7vw,80px) 28px}
+.top .topnav{margin:0}
+@media(max-width:1200px){.top{padding:32px 32px 24px}}
+@media(max-width:930px){.top{padding:26px 23px 20px}}
+@media(max-width:480px){.top{padding:20px 14px 12px}}

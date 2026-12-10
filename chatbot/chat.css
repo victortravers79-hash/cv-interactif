@@ -1,43 +1,42 @@
 /* Interface facultative du chatbot : aucun effet sur les cartes. */
   /* Appel à l'action clairement identifié : chatbot IA, contrasté et accessible. */
-  .ai-launcher{position:fixed;left:50%;right:auto;bottom:24px;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:13px;min-height:80px;width:min(334px,calc(100vw - 32px));padding:13px 15px;text-align:left;font:inherit;color:#fff;background:linear-gradient(115deg,#103e78 0%,#2b55b4 58%,#5940b7 100%);border:1px solid rgba(126,223,241,.72);border-radius:20px;box-shadow:0 16px 45px rgba(13,37,114,.36),0 0 0 4px rgba(41,179,201,.12);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
-  .ai-launcher:hover{transform:translate(-50%,-3px);box-shadow:0 21px 50px rgba(13,37,114,.42),0 0 0 5px rgba(41,179,201,.16)}
+  .ai-launcher{position:fixed;left:50%;right:auto;bottom:24px;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:13px;min-height:80px;width:min(334px,calc(100vw - 32px));padding:13px 15px;text-align:left;font:inherit;color:#fff;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
   .ai-launcher:focus-visible{outline:3px solid #11d0e3;outline-offset:4px}
-  .ai-launch-icon{display:grid;place-items:center;flex:0 0 47px;width:47px;height:47px;border-radius:15px;background:linear-gradient(135deg,#0fb4bd,#1285ac);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 18px rgba(1,20,61,.17);color:#fff}
+  .ai-launch-icon{display:grid;place-items:center;flex:0 0 47px;width:47px;height:47px;border-radius:var(--radius);background:linear-gradient(135deg,#0fb4bd,#1285ac);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 18px rgba(1,20,61,.17);color:#fff}
   .ai-launch-svg{width:27px;height:27px}
   .ai-launch-copy{display:flex;flex:1;flex-direction:column;min-width:0;gap:4px}
-  .ai-launch-copy strong{font-size:17px;letter-spacing:-.02em;line-height:1.15;font-weight:850}
-  .ai-launch-copy small{display:block;color:#edf5ff;font-size:11.5px;font-weight:580;line-height:1.4}
-  .ai-launch-arrow{align-self:flex-start;color:#c6f8f8;font-size:20px;font-weight:700;line-height:1}
-  .ai-panel{position:fixed;left:50%;right:auto;transform:translateX(-50%);bottom:122px;z-index:100;width:min(410px,calc(100vw - 24px));height:min(625px,calc(100dvh - 150px));background:#fff;border:1px solid #d7e3f1;border-radius:22px;box-shadow:0 18px 65px rgba(12,33,70,.24);display:flex;flex-direction:column;overflow:hidden}
+  .ai-launch-copy strong{font-size:var(--fs-17);letter-spacing:-.02em;line-height:1.15;font-weight:850}
+  .ai-launch-copy small{display:block;color:#edf5ff;font-size:var(--fs-12);font-weight:580;line-height:1.4}
+  .ai-launch-arrow{align-self:flex-start;color:#c6f8f8;font-size:var(--fs-19);font-weight:700;line-height:1}
+  .ai-panel{position:fixed;left:50%;right:auto;transform:translateX(-50%);bottom:122px;z-index:100;width:min(410px,calc(100vw - 24px));height:min(625px,calc(100dvh - 150px));background:#fff;border:1px solid #d7e3f1;border-radius:var(--radius);box-shadow:0 18px 65px rgba(12,33,70,.24);display:flex;flex-direction:column;overflow:hidden}
   .ai-head{padding:17px 17px 14px;background:#102744;color:#fff;display:flex;gap:12px;align-items:center;justify-content:space-between}
-  .ai-head strong{font-size:15px;line-height:1.4}.ai-head small{display:block;color:#d0e5f5;font-size:11px;line-height:1.45;margin-top:3px}
-  .ai-close{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:9px;width:33px;height:33px;font-size:20px;flex:0 0 33px}
-  .ai-modes{padding:10px 17px;border-bottom:1px solid #e8eff5;background:#f0f6fd;color:#375572;font-size:11px;line-height:1.45}
+  .ai-head strong{font-size:var(--fs-15);line-height:1.4}.ai-head small{display:block;color:#d0e5f5;font-size:var(--fs-12);line-height:1.45;margin-top:3px}
+  .ai-close{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:var(--radius);width:33px;height:33px;font-size:var(--fs-19);flex:0 0 33px}
+  .ai-modes{padding:10px 17px;border-bottom:1px solid #e8eff5;background:#f0f6fd;color:#375572;font-size:var(--fs-12);line-height:1.45}
   .ai-thread{padding:18px;flex:1;overflow:auto;display:flex;flex-direction:column;gap:13px;overscroll-behavior:contain}
-  .ai-bubble{font-size:12.5px;line-height:1.6;max-width:95%;white-space:pre-wrap;padding:12px 14px;border-radius:14px 14px 14px 3px;background:#f0f5fb;color:#23405c;align-self:flex-start;overflow-wrap:anywhere}
-  .ai-bubble.me{background:#dff5f2;color:#145554;align-self:flex-end;border-radius:14px 14px 3px 14px}
+  .ai-bubble{font-size:var(--fs-12);line-height:1.6;max-width:95%;white-space:pre-wrap;padding:12px 14px;border-radius:var(--radius) var(--radius) var(--radius) var(--radius-s);background:#f0f5fb;color:#23405c;align-self:flex-start;overflow-wrap:anywhere}
+  .ai-bubble.me{background:#dff5f2;color:#145554;align-self:flex-end;border-radius:var(--radius) var(--radius) var(--radius-s) var(--radius)}
   .ai-bubble.error{background:#fff2ec;color:#93472b}
-  .ai-sources{display:block;margin-top:9px;font-size:10.5px;color:#5c7891}
+  .ai-sources{display:block;margin-top:9px;font-size:var(--fs-12);color:#5c7891}
   .ai-suggestions{padding:4px 16px 12px;display:flex;gap:7px;flex-wrap:wrap}
-  .ai-suggestions button{border:1px solid #d4e2f0;background:#f7fafc;color:#295270;font-size:11px;padding:8px 9px;border-radius:11px;text-align:left;line-height:1.35}
+  .ai-suggestions button{border:1px solid #d4e2f0;background:#f7fafc;color:#295270;font-size:var(--fs-12);padding:8px 9px;border-radius:var(--radius);text-align:left;line-height:1.35}
   .ai-suggestions button:hover{background:#e5f7f5;border-color:#85bfb8}
   .ai-form{border-top:1px solid #e4edf5;padding:12px;display:flex;gap:9px;align-items:end}
-  .ai-input{resize:none;flex:1;min-width:0;height:60px;max-height:100px;border:1px solid #cbdbe9;border-radius:11px;padding:11px;font-size:12.5px;line-height:1.4;color:#203a59}
-  .ai-send{height:41px;align-self:center;border:0;border-radius:11px;padding:0 15px;background:#1e6382;color:#fff;font-weight:790;font-size:12px}
+  .ai-input{resize:none;flex:1;min-width:0;height:60px;max-height:100px;border:1px solid #cbdbe9;border-radius:var(--radius);padding:11px;font-size:var(--fs-12);line-height:1.4;color:#203a59}
+  .ai-send{height:41px;align-self:center;border:0;border-radius:var(--radius);padding:0 15px;background:#1e6382;color:#fff;font-weight:790;font-size:var(--fs-12)}
   .ai-send:disabled{opacity:.6;cursor:not-allowed}
-  .ai-foot{padding:0 13px 10px;color:#7c8da0;font-size:10px;line-height:1.5;background:#fff}
-  .ai-foot button{background:none;border:0;text-decoration:underline;color:#375e7a;padding:0 4px 0 0;font-size:10px}
-  @media(max-width:480px){.ai-launcher{left:50%;right:auto;bottom:12px;min-height:71px;width:min(315px,calc(100vw - 24px));padding:11px 12px;border-radius:18px;gap:11px}.ai-launch-icon{width:43px;height:43px;flex-basis:43px;border-radius:13px}.ai-launch-copy strong{font-size:16px}.ai-launch-copy small{font-size:11px}.ai-panel{left:0;right:0;transform:none;bottom:0;width:100vw;height:min(94dvh,740px);border-radius:21px 21px 0 0}.ai-bubble{max-width:98%}}
+  .ai-foot{padding:0 13px 10px;color:#7c8da0;font-size:var(--fs-12);line-height:1.5;background:#fff}
+  .ai-foot button{background:none;border:0;text-decoration:underline;color:#375e7a;padding:0 4px 0 0;font-size:var(--fs-12)}
+  @media(max-width:480px){.ai-launcher{left:50%;right:auto;bottom:12px;min-height:71px;width:min(315px,calc(100vw - 24px));padding:11px 12px;border-radius:var(--radius);gap:11px}.ai-launch-icon{width:43px;height:43px;flex-basis:43px;border-radius:var(--radius)}.ai-launch-copy strong{font-size:var(--fs-16)}.ai-launch-copy small{font-size:var(--fs-12)}.ai-panel{left:0;right:0;transform:none;bottom:0;width:100vw;height:min(94dvh,740px);border-radius:var(--radius) var(--radius) 0 0}.ai-bubble{max-width:98%}}
 
   /* V10.9 : le bouton reste centré, mais se compacte pendant la lecture. */
-  .ai-launcher.is-compact{width:185px;min-height:53px;padding:9px 12px;border-radius:16px;gap:9px;box-shadow:0 10px 28px rgba(13,37,114,.32)}
-  .ai-launcher.is-compact .ai-launch-icon{width:35px;height:35px;flex-basis:35px;border-radius:11px}
+  .ai-launcher.is-compact{width:185px;min-height:53px;padding:9px 12px;border-radius:var(--radius);gap:9px}
+  .ai-launcher.is-compact .ai-launch-icon{width:35px;height:35px;flex-basis:35px;border-radius:var(--radius)}
   .ai-launcher.is-compact .ai-launch-svg{width:22px;height:22px}
-  .ai-launcher.is-compact .ai-launch-copy strong{font-size:14px}
+  .ai-launcher.is-compact .ai-launch-copy strong{font-size:var(--fs-14)}
   .ai-launcher.is-compact .ai-launch-copy small,.ai-launcher.is-compact .ai-launch-arrow{display:none}
   .ai-launcher.is-open{opacity:0;pointer-events:none}
-  .ai-sources{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(43,90,121,.18);font-size:11px;white-space:normal}
+  .ai-sources{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(43,90,121,.18);font-size:var(--fs-12);white-space:normal}
   .ai-sources strong{font-weight:760;color:#305b75}
   .ai-sources a{color:#135b7e;text-decoration:underline;text-underline-offset:3px;line-height:1.45;overflow-wrap:anywhere}
   .ai-sources a:hover{color:#0d94a4}
@@ -63,21 +62,21 @@
   @media(prefers-reduced-motion:reduce){.ai-launcher:hover{transform:none}}
 
   /* V12 : bouton aux couleurs du site, sans dégradé violet. */
-  .ai-launcher{background:#13304d;border:1px solid rgba(255,255,255,.16);border-radius:10px;box-shadow:0 10px 30px rgba(19,48,77,.28)}
+  .ai-launcher{background:#13304d;border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);box-shadow:0 10px 30px rgba(19,48,77,.28)}
   .ai-launcher:hover{box-shadow:0 14px 34px rgba(19,48,77,.34)}
-  .ai-launch-icon{background:#0d6e78;border-radius:8px;box-shadow:none}
+  .ai-launch-icon{background:#0d6e78;border-radius:var(--radius);box-shadow:none}
   .ai-launch-copy strong{font-weight:600;letter-spacing:0}
   .ai-launch-arrow{color:#9fd6da}
   .ai-head{background:#13304d}
-  .ai-panel{border-radius:10px}
-  .ai-send{background:#0d6e78;border-radius:6px}
+  .ai-panel{border-radius:var(--radius)}
+  .ai-send{background:#0d6e78;border-radius:var(--radius)}
 
   /* V13 : bouton plus visible, aussi bien sur la colonne de profil sombre que sur le fond clair. */
-  .ai-launcher{background:#0b7a85;border:2px solid #fff;border-radius:12px;box-shadow:0 0 0 1px rgba(11,122,133,.5),0 12px 32px rgba(5,40,52,.4)}
+  .ai-launcher{background:#0b7a85;border:2px solid #fff;border-radius:var(--radius);box-shadow:0 0 0 1px rgba(11,122,133,.5),0 12px 32px rgba(5,40,52,.4)}
   .ai-launcher:hover{background:#086a74;box-shadow:0 0 0 1px rgba(11,122,133,.6),0 16px 38px rgba(5,40,52,.46)}
   .ai-launcher:focus-visible{outline:2px solid transparent;box-shadow:0 0 0 3px #13304d,0 0 0 6px #f2b84b}
   .ai-launch-icon{background:#fff;color:#0b7a85}
-  .ai-launch-copy strong{font-size:17px;font-weight:700}
+  .ai-launch-copy strong{font-size:var(--fs-17);font-weight:700}
   .ai-launch-copy small{color:#fff;font-weight:500}
   .ai-launch-arrow{color:#fff}
   .ai-launcher::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid #0b7a85;opacity:0;pointer-events:none;animation:ai-call 1.6s ease-out 1.2s 3}
@@ -85,10 +84,10 @@
   @media(prefers-reduced-motion:reduce){.ai-launcher::after{animation:none}}
 
   /* Bouton d'accès au chatbot placé dans le haut de page. */
-  .hero-contact-chat{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:11px 20px 11px 16px;border:1px solid #aebdca;border-radius:6px;background:#fff;color:#13304d;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
-  .hero-contact-chat svg{width:20px;height:20px;flex:0 0 20px;color:#0d6e78}
-  .hero-contact-chat:hover{background:#fff;border-color:#0d6e78;color:#0d6e78}
-  .hero-contact-chat:hover svg{color:#0d6e78}
+  .hero-contact-chat{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:11px 20px 11px 16px;border:1px solid #aebdca;border-radius:var(--radius);background:#fff;color:var(--ink);font:inherit;font-size:var(--fs-14);font-weight:600;cursor:pointer}
+  .hero-contact-chat svg{width:20px;height:20px;flex:0 0 20px;color:var(--teal)}
+  .hero-contact-chat:hover{background:#fff;border-color:#0d6e78;color:var(--teal)}
+  .hero-contact-chat:hover svg{color:var(--teal)}
   .hero-contact-chat:focus-visible{outline:3px solid #13304d;outline-offset:2px}
   @media(max-width:480px){.hero-contact-chat{flex:1 1 100%;justify-content:center}}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -97,7 +96,7 @@
 
 /* V14 — Mouvement du chatbot : la fenêtre s'ouvre depuis le bouton et se referme plus vite qu'elle ne s'ouvre ;
    trois points pendant la rédaction de la réponse. */
-.ai-panel{transform-origin:bottom right;transition:opacity 200ms cubic-bezier(.23,1,.32,1),translate 200ms cubic-bezier(.23,1,.32,1),scale 200ms cubic-bezier(.23,1,.32,1),display 200ms allow-discrete}
+.ai-panel{transform-origin:bottom right;transition:opacity 250ms var(--ease-out,cubic-bezier(.22,.7,.2,1)),translate 250ms var(--ease-out,cubic-bezier(.22,.7,.2,1)),scale 250ms var(--ease-out,cubic-bezier(.22,.7,.2,1)),display 250ms allow-discrete}
 .ai-panel[hidden]{opacity:0;translate:0 8px;scale:.98;transition-duration:150ms}
 @starting-style{.ai-panel{opacity:0;translate:0 8px;scale:.98}}
 @media(max-width:480px){.ai-panel{transform-origin:bottom center}.ai-panel[hidden]{translate:0 32px;scale:1}@starting-style{.ai-panel{translate:0 32px;scale:1}}}
@@ -105,7 +104,7 @@
 /* Le signal d'appel ne joue qu'à la première page vue de la visite. */
 .ai-launcher.is-seen::after{animation:none}
 /* 16 px minimum : en dessous, Safari sur iPhone zoome sur la page quand on touche le champ. */
-@media(max-width:930px){.ai-input{font-size:16px}}
+@media(max-width:930px){.ai-input{font-size:var(--fs-16)}}
 @keyframes ai-dot{0%,80%,100%{opacity:.3;translate:0 0}40%{opacity:1;translate:0 -3px}}
 .ai-typing{display:inline-flex;align-items:center;gap:5px;padding:14px 16px}
 .ai-typing span{width:6px;height:6px;border-radius:50%;background:#6d86a0;animation:ai-dot 1s ease-in-out infinite}
@@ -115,11 +114,11 @@
 
 /* V15 — Bouton du chatbot discret : une pastille sur ordinateur, une simple icône ronde sur téléphone,
    pour ne jamais masquer le titre ni le texte. L'accueil garde son propre bouton « Poser une question au chatbot IA ». */
-.ai-launcher,.ai-launcher.is-compact{left:auto;right:20px;bottom:20px;transform:none;width:auto;min-height:50px;padding:7px 18px 7px 7px;gap:10px;border-radius:999px}
+.ai-launcher,.ai-launcher.is-compact{left:auto;right:20px;bottom:20px;transform:none;width:auto;min-height:50px;padding:7px 18px 7px 7px;gap:10px;border-radius:var(--radius-pill)}
 .ai-launcher:hover,.ai-launcher.is-compact:hover{transform:none}
 .ai-launcher .ai-launch-icon,.ai-launcher.is-compact .ai-launch-icon{width:36px;height:36px;flex:0 0 36px;border-radius:50%}
 .ai-launcher .ai-launch-svg,.ai-launcher.is-compact .ai-launch-svg{width:21px;height:21px}
-.ai-launcher .ai-launch-copy strong,.ai-launcher.is-compact .ai-launch-copy strong{font-size:15px}
+.ai-launcher .ai-launch-copy strong,.ai-launcher.is-compact .ai-launch-copy strong{font-size:var(--fs-15)}
 .ai-launcher .ai-launch-copy small{display:none}
 @media(max-width:760px){
   .ai-launcher,.ai-launcher.is-compact{right:14px;bottom:14px;width:56px;height:56px;min-height:0;padding:0;justify-content:center}

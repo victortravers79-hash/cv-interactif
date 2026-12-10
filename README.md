@@ -58,7 +58,7 @@ Contrôles : axe-core sans erreur (accueil, page des réalisations et une fiche,
 Commit séparé, pour pouvoir revenir au choix de la V15 (thématiques sans illustrations, contact sans seconde photo) en annulant ce seul commit.
 
 - Les quatre illustrations de `assets/themes/` reviennent en bandeau sur les cartes des thématiques (accueil, vue Réalisations) et en tête de chaque thématique de `realisations/`. Celles du droit (violet) et de l'innovation (rose et jaune) sont recolorées aux couleurs du site.
-- La photo `assets/portrait-contact.webp` illustre le bloc « Un besoin à discuter ? » : colonne de droite sur ordinateur, au-dessus du texte sur téléphone. Chargement différé.
+- La photo `assets/portrait-contact.webp` illustre le bloc « Parlons de votre besoin » : colonne de droite sur ordinateur, au-dessus du texte sur téléphone. Chargement différé.
 
 ## V15 — refonte de la mise en page
 

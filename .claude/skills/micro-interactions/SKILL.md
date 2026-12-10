@@ -90,7 +90,7 @@ Un panneau masqué par `hidden` (donc `display:none`) peut s'animer dans les deu
 
 ```css
 .panel{transform-origin:bottom right; /* le coin du bouton qui l'ouvre */
-  transition:opacity 200ms var(--ease-out),translate 200ms var(--ease-out),scale 200ms var(--ease-out),display 200ms allow-discrete}
+  transition:opacity 250ms var(--ease-out),translate 250ms var(--ease-out),scale 250ms var(--ease-out),display 250ms allow-discrete}
 .panel[hidden]{opacity:0;translate:0 8px;scale:.98;transition-duration:150ms}
 @starting-style{.panel{opacity:0;translate:0 8px;scale:.98}}
 @media(prefers-reduced-motion:reduce){.panel,.panel[hidden]{transition:none}}

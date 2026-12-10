@@ -25,17 +25,19 @@ La classe doit être posée **dans le `<head>`, avant le premier affichage**, si
 :root{--ease-out:cubic-bezier(.22,.7,.2,1);--ease-in-out:cubic-bezier(.65,0,.35,1);--dur-fast:.15s;--dur-mid:.25s;--dur-slow:.4s}
 ```
 
-`.motion` = animations autorisées pour toute la visite. `.intro` = séquence d'arrivée en cours ; on la retire après ~2,4 s.
+`.motion` = animations autorisées pour toute la visite. `.intro` = séquence d'arrivée en cours ; on la retire après ~1,2 s.
 
 ## La séquence
 
 | Temps | Élément | Effet | Durée |
 |---|---|---|---|
-| 0 ms | image | rideau `clip-path` du haut vers le bas + léger zoom qui se pose | 0,9 s / 1,4 s |
-| 150 ms | titre | lignes qui montent derrière un masque, 90 ms d'écart | 0,7 s par ligne |
-| 500 ms | introduction | fondu + montée de 14 px | 0,55 s |
-| 620 ms | chiffres | même effet, 70 ms d'écart entre chaque | 0,5 s |
-| 900 ms | boutons | même effet | 0,5 s |
+| 0 ms | image | rideau `clip-path` du haut vers le bas + léger zoom qui se pose | 0,5 s / 0,5 s |
+| 100 ms | titre | lignes qui montent derrière un masque, 80 ms d'écart | 0,5 s par ligne |
+| 250 ms | introduction | fondu + montée de 12 px | 0,5 s |
+| 300 ms | chiffres | même effet, 40 ms d'écart entre chaque | 0,5 s |
+| 450 ms | boutons | même effet | 0,5 s |
+
+Tout est en place en moins d'une seconde (V16) : un recruteur lit l'accueil en quelques secondes, les boutons ne doivent pas se faire attendre.
 
 Garde un seul « grand » geste (le titre). Les autres éléments arrivent discrètement : c'est ce contraste qui donne l'impression de mise en scène plutôt que de démonstration.
 
@@ -43,19 +45,19 @@ Garde un seul « grand » geste (le titre). Les autres éléments arrivent discr
 @keyframes hr-unveil{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes hr-settle{from{transform:scale(1.08)}to{transform:none}}
 @keyframes hr-rise{from{transform:translateY(105%)}to{transform:none}}
-@keyframes hr-fade-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes hr-fade-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
-.intro .hero-media{animation:hr-unveil .9s var(--ease-in-out) both}
-.intro .hero-media img{animation:hr-settle 1.4s var(--ease-out) both}
+.intro .hero-media{animation:hr-unveil .5s var(--ease-in-out) both}
+.intro .hero-media img{animation:hr-settle .5s var(--ease-out) both}
 /* Repli : si le titre n'est pas découpé en lignes, il arrive d'un bloc. */
-.intro .hero h1{animation:hr-fade-up .6s var(--ease-out) .15s both}
+.intro .hero h1{animation:hr-fade-up .5s var(--ease-out) .1s both}
 .intro .hero h1.is-split{animation:none}
 .hl-line{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em} /* marge pour ne pas couper les jambages (g, p) */
-.hl-line>span{display:block;animation:hr-rise .7s var(--ease-out) both;animation-delay:calc(var(--i,0) * 90ms + 150ms)}
-.intro .hero .lede{animation:hr-fade-up .55s var(--ease-out) .5s both}
-.intro .hero .figures li{animation:hr-fade-up .5s var(--ease-out) both;animation-delay:calc(var(--i,0) * 70ms + .62s)}
+.hl-line>span{display:block;animation:hr-rise .5s var(--ease-out) both;animation-delay:calc(var(--i,0) * 80ms + 100ms)}
+.intro .hero .lede{animation:hr-fade-up .5s var(--ease-out) .25s both}
+.intro .hero .figures li{animation:hr-fade-up .5s var(--ease-out) both;animation-delay:calc(var(--i,0) * 40ms + .3s)}
 .figures li:nth-child(2){--i:1}.figures li:nth-child(3){--i:2}.figures li:nth-child(4){--i:3}
-.intro .hero .actions{animation:hr-fade-up .5s var(--ease-out) .9s both}
+.intro .hero .actions{animation:hr-fade-up .5s var(--ease-out) .45s both}
 ```
 
 Le découpage du titre en lignes se fait en JavaScript, à la fin du `<body>` : on mesure la position de chaque mot, on regroupe par ligne, puis **on remet le HTML d'origine** une fois l'animation finie (le titre redevient du texte normal, qui se recompose si la fenêtre change de taille).
@@ -64,7 +66,7 @@ Le découpage du titre en lignes se fait en JavaScript, à la fin du `<body>` : 
 (function revealHeadline(h){
   const root=document.documentElement;
   if(!h||!root.classList.contains('intro'))return;
-  setTimeout(()=>root.classList.remove('intro'),2400);
+  setTimeout(()=>root.classList.remove('intro'),1200);
   // Mesurer avec la police de secours donnerait de fausses lignes : sans la vraie police, on garde le repli en bloc.
   let fontReady=false;try{fontReady=!!document.fonts&&document.fonts.check(getComputedStyle(h).font);}catch{}
   if(!fontReady)return;
@@ -82,7 +84,7 @@ Le découpage du titre en lignes se fait en JavaScript, à la fin du `<body>` : 
   h.classList.add('is-split');
   const restore=()=>{if(!h.classList.contains('is-split'))return;h.innerHTML=original;h.classList.remove('is-split');};
   h.querySelector('.hl-line:last-child>span')?.addEventListener('animationend',restore,{once:true});
-  setTimeout(restore,2200);
+  setTimeout(restore,1100);
   window.addEventListener('resize',restore,{once:true});
 })(document.querySelector('.hero h1'));
 ```

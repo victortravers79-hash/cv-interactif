@@ -24,8 +24,8 @@ Marque-les dans le HTML :
 L'état caché n'existe que si le script a démarré (classe `.reveal-ready` posée par le script lui-même). Si JavaScript échoue ou est désactivé, tout reste visible, y compris pour les moteurs de recherche.
 
 ```css
-.reveal-ready [data-reveal]{transition:opacity .6s var(--ease-out),transform .6s var(--ease-out)}
-.reveal-ready [data-reveal]:not(.is-revealed){opacity:0;transform:translateY(18px)}
+.reveal-ready [data-reveal]{transition:opacity .5s var(--ease-out),transform .5s var(--ease-out)}
+.reveal-ready [data-reveal]:not(.is-revealed){opacity:0;transform:translateY(12px)}
 @media print{.reveal-ready [data-reveal]{opacity:1!important;transform:none!important}}
 ```
 
@@ -38,10 +38,10 @@ if(root.classList.contains('motion')&&'IntersectionObserver' in window){
     if(!entry.isIntersecting)return;
     const node=entry.target;io.unobserve(node); // une seule fois
     // Un bloc déjà visible au chargement attend la fin de l'arrivée du titre (classe .intro de headline-reveal).
-    const wait=root.classList.contains('intro')?Math.max(0,1100-performance.now()):0;
+    const wait=root.classList.contains('intro')?Math.max(0,800-performance.now()):0;
     setTimeout(()=>{
       node.classList.add('is-revealed');
-      if(node.dataset.reveal==='steps')setTimeout(()=>node.classList.add('reveal-done'),1600);
+      if(node.dataset.reveal==='steps')setTimeout(()=>node.classList.add('reveal-done'),1000);
     },wait);
   }),{rootMargin:'0px 0px -10% 0px',threshold:0});
   document.querySelectorAll('[data-reveal]').forEach(n=>io.observe(n));
@@ -58,9 +58,9 @@ Pour un bloc qui se construit (axe qui se trace, colonnes qui descendent, cartes
 ```css
 @media(min-width:761px){
   .reveal-ready .timeline .axis{border-bottom-color:transparent}
-  .reveal-ready .timeline .axis::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:currentColor;transform-origin:left center;transition:transform .9s var(--ease-in-out) .15s}
+  .reveal-ready .timeline .axis::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:currentColor;transform-origin:left center;transition:transform .5s var(--ease-in-out) .1s}
   .reveal-ready .timeline:not(.is-revealed) .axis::after{transform:scaleX(0)}
-  .reveal-ready .timeline .item{transition:opacity .45s var(--ease-out),transform .45s var(--ease-out);transition-delay:calc(var(--step) * 90ms + .3s)}
+  .reveal-ready .timeline .item{transition:opacity .45s var(--ease-out),transform .45s var(--ease-out);transition-delay:calc(var(--step) * 40ms + .2s)}
   .reveal-ready .timeline:not(.is-revealed) .item{opacity:0;transform:translateY(10px)}
   .reveal-ready .timeline.reveal-done .item{transition:opacity var(--dur-mid) var(--ease-out);transition-delay:0s}
 }
@@ -72,7 +72,7 @@ Sur téléphone, quand la frise devient une simple liste, garde seulement l'appa
 
 - Un élément en `display:none` (vue masquée) n'est pas observé comme visible : il se révélera quand sa vue s'affichera, c'est le comportement voulu.
 - Une animation CSS (`@keyframes`) redémarre quand un élément masqué réapparaît ; une transition déclenchée par une classe (`is-revealed`) ne se rejoue pas. Préfère la classe pour les apparitions au défilement.
-- Ne combine pas parallaxe, zoom et apparition : un seul mouvement, court (moins de 0,6 s), sur une courte distance (12–18 px).
+- Ne combine pas parallaxe, zoom et apparition : un seul mouvement, court (0,5 s au plus), sur une courte distance (12 px). Décalage entre éléments : 40 ms, et moins de 0,3 s au total pour toute une série.
 
 ## Vérifications
 

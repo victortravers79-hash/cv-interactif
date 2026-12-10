@@ -151,13 +151,16 @@ def head(title, description, canonical, depth, og_type="article", jsonld=None):
   <link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
   <link rel="preload" href="{up}assets/fonts/ibm-plex-serif-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{up}assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{up}assets/commun.css">
   <link rel="stylesheet" href="{up}realisations/style.css">{ld}
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
   <header class="top">
-    <a class="brand" href="{up}"><span class="mark" aria-hidden="true">VT</span><span>Victor Travers <span class="brand-sub">/ Portfolio</span></span></a>
-    <nav aria-label="Navigation principale"><a href="{up}realisations/">Réalisations</a><a href="{up}#formation">Formation</a><a href="{up}cv-victor-travers.pdf">CV PDF</a><a class="cta" href="mailto:{MAIL}?subject=%C3%89change%20professionnel%20-%20Victor%20Travers">Me contacter</a></nav>
+    <nav class="topnav" aria-label="Navigation principale">
+      <a class="brand" href="{up}"><span class="brand-mark" aria-hidden="true">VT</span><span>Victor Travers <span class="brand-sub">/ Portfolio</span></span></a>
+      <div class="navlinks"><a class="nav-projects" href="{up}realisations/">Réalisations</a><a class="nav-formation" href="{up}#formation">Formation</a><a class="nav-cv" href="{up}cv-victor-travers.pdf">CV PDF</a><a class="nav-cta" href="mailto:{MAIL}?subject=%C3%89change%20professionnel%20-%20Victor%20Travers">Me contacter</a></div>
+    </nav>
   </header>
 """
 
@@ -265,7 +268,7 @@ def hub_page(proofs, groups):
     b.append('    <h1>Mes 14 réalisations en assurance</h1>\n')
     b.append('    <p class="lede">Chaque fiche distingue ce que j’ai produit, ce que les équipes ont repris et ce qui reste au stade de la recommandation. Les données internes des entreprises ne sont pas publiées.</p>\n')
     for g in groups:
-        b.append(f'    <section class="theme"><h2>{esc(g["name"])}</h2><p>{esc(g["description"])}</p><ul class="cards">')
+        b.append(f'    <section class="theme" id="{esc(g["slug"])}"><img class="theme-art" src="../assets/themes/{esc(g["slug"])}.svg" alt="" width="800" height="260" loading="lazy" decoding="async"><h2>{esc(g["name"])}</h2><p>{esc(g["description"])}</p><ul class="cards">')
         for pid in g["ids"]:
             p = by_id[pid]
             b.append(f'<li><a href="{SLUGS[pid]}/"><span class="card-tag">{esc(p["contextLabel"])}</span><strong>{esc(p["title"])}</strong><span class="card-text">{esc(p["preview"])}</span></a></li>')

@@ -1,4 +1,4 @@
-# CV interactif — Victor Travers · V15
+# CV interactif — Victor Travers · V16
 
 **Site public :** https://victortravers79-hash.github.io/cv-interactif/
 
@@ -21,7 +21,7 @@ Version **V10.9**, destinée à permettre aux recruteurs de découvrir les expé
 - Réponses rédigées à la première personne, dans un ton factuel, avec indication explicite dans l'interface qu'elles sont générées par une IA.
 - Photos, CV PDF et coordonnées de contact.
 
-Les quatre cartes de thématiques listent les réalisations qu’elles contiennent (V15 : les illustrations en bandeau ont été retirées ; les fichiers restent dans `assets/themes/`).
+Les quatre cartes de thématiques listent les réalisations qu’elles contiennent, sous une illustration en bandeau (retirée en V15, rétablie en V16.1 aux couleurs du site ; fichiers dans `assets/themes/`).
 
 - Les quatre formations sont **visibles directement sur la page d’accueil**, avec leurs intitulés, établissements et dates. Le résumé est sur deux colonnes sur ordinateur et une colonne sur mobile, sans créer un troisième choix principal.
 - Chaque formation présente désormais **des matières issues des programmes publics** et **leur apport contextualisé au parcours professionnel dans l'assurance**. L’accueil reste synthétique ; la vue Formation explique le cursus et donne un lien vers la page officielle IFPASS/Université de Poitiers/IUT. Les maquettes ont pu évoluer depuis les années de formation ; aucune compétence de management ou de décision non attestée n’est revendiquée.
@@ -37,6 +37,28 @@ Les quatre cartes de thématiques listent les réalisations qu’elles contienne
 - L’accueil déclare un `ProfilePage` relié à la fiche `Person` (formations, diplômes, domaines de compétence, LinkedIn) et à la liste des réalisations ; un index des 14 pages, lisible sans JavaScript, figure dans le pied de page (bloc dépliable « Les 14 réalisations, une page chacune »), et chaque fiche interactive propose un lien « Page dédiée à partager ».
 - `sitemap.xml` liste les 17 adresses ; `llms.txt` résume le profil pour les assistants IA et `llms-full.txt` contient le texte intégral des réalisations.
 - **Après toute modification d’une réalisation dans `index.html`, relancer** `python3 tools/build_seo.py` : le script régénère les pages, le sitemap, les fichiers `llms*.txt` et les blocs de l’accueil situés entre les repères `pages-statiques`. Ne pas changer une adresse déjà publiée.
+
+## V16 — audit design (Impeccable et transitions.dev)
+
+Objectif : un seul système de design pour toutes les pages, des animations plus courtes et un téléphone plus confortable. Corrections issues d'un audit Impeccable (accessibilité, performance, styles, mobile, cohérence) et d'une revue des animations avec l'échelle de transitions.dev.
+
+- **Système de design commun.** Nouveau fichier `assets/commun.css`, chargé par l'accueil et par les 15 pages de `realisations/` : polices, couleurs, tailles de texte, arrondis, durées d'animation et en-tête. L'ancien thème (police Inter, palette cyan/violet/vert, ombres) et les règles d'en-tête empilées depuis la V10 sont supprimés de `index.html`.
+- **Couleurs.** Huit couleurs de texte au lieu de 22 (encre, ardoise, sarcelle, ambre et leurs variantes foncées). Les pastilles de fréquence des KPI suivent les couleurs de la frise (plus de violet).
+- **Typographie.** Huit tailles de texte (12, 13, 14, 15, 16, 17, 19 et 23 px) et cinq tailles de titres fluides ; plus rien sous 12 px (dates de la frise à 11,5 px, « Me contacter » à 10 px sur téléphone auparavant).
+- **Arrondis.** Trois valeurs : 4 px, 6 px et pilule.
+- **En-tête identique partout.** « Victor Travers / Portfolio » sur toutes les pages (au lieu de « CV interactif » sur l'accueil), même largeur (le logo ne se décale plus de 48 px), mêmes liens, même bouton. Le modèle des pages statiques est dans `tools/build_seo.py`.
+- **Animations.** Arrivée de l'accueil en moins d'une seconde (1,4 s auparavant) ; apparition au défilement en 0,5 s sur 12 px ; frise avec 40 ms d'écart entre colonnes (dernière carte à ~0,9 s au lieu de ~1,4 s) ; changement de vue symétrique de 0,25 s avec 8 px de glissement (0,16 s / 0,28 s et 28 px auparavant) ; panneau du chatbot ouvert en 0,25 s ; fondu de bordure rétabli sur « Me contacter » et les deux cartes du bas ; même courbe partout. Les skills `.claude/skills/` sont mis à jour.
+- **Téléphone.** La bulle du chatbot reste masquée tant que le haut de l'accueil est à l'écran (elle cachait le 4ᵉ chiffre ; l'accueil a son propre bouton chatbot). Liens du menu, du pied de page, du fil d'Ariane et des listes : zone de clic d'au moins 44 px de haut.
+- **Nettoyage.** `test-chatbot.html` supprimé ; ancien dégradé violet du bouton du chatbot retiré de `chatbot/chat.css`.
+
+Contrôles : axe-core sans erreur (accueil, page des réalisations et une fiche, ordinateur et téléphone), aucun débordement horizontal à 320 px, aucune erreur JavaScript.
+
+### V16.1 — illustrations et photo de contact
+
+Commit séparé, pour pouvoir revenir au choix de la V15 (thématiques sans illustrations, contact sans seconde photo) en annulant ce seul commit.
+
+- Les quatre illustrations de `assets/themes/` reviennent en bandeau sur les cartes des thématiques (accueil, vue Réalisations) et en tête de chaque thématique de `realisations/`. Celles du droit (violet) et de l'innovation (rose et jaune) sont recolorées aux couleurs du site.
+- La photo `assets/portrait-contact.webp` illustre le bloc « Parlons de votre besoin » : colonne de droite sur ordinateur, au-dessus du texte sur téléphone. Chargement différé.
 
 ## V15 — refonte de la mise en page
 
@@ -104,7 +126,6 @@ Garde-fous : rien ne bouge si le visiteur a demandé moins d'animations dans son
 - **Interface du chatbot :** fichiers `chatbot/chat.css`, `chatbot/chat.js` et `chatbot/config.js` sur GitHub Pages.
 - **Service IA :** Cloudflare Workers AI, code dans `chatbot/backend/`, hébergé séparément.
 - **Worker actuel :** https://victor-travers-cv-chatbot.izemjet29.workers.dev
-- **Page de test indépendante :** `test-chatbot.html` (accessible par URL directe ; ce n'est pas une page privée au sens d'une authentification).
 
 ## Précautions
 

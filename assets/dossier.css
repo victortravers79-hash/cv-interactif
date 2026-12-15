@@ -1,0 +1,153 @@
+/* V21 — « Dossier numérique » : pages des 14 réalisations et page de liste.
+   Chargé après realisations/style.css et assets/salle.css. Couleurs, polices et tailles : assets/commun.css.
+   Assurance : bouclier, en-tête de dossier, garanties cochées, circuit de traitement des étapes.
+   Numérique : réseau de données en fond, balayage lumineux, tableau de bord des chiffres, sommaire latéral.
+   Sans JavaScript, ou avec « réduire les animations », tout s'affiche à l'état final (assets/dossier.js). */
+
+/* ---------- Fond « données » (créé par dossier.js) ---------- */
+/* Le corps forme son propre empilement : les décors placés derrière le texte (z-index:-1) restent au-dessus de son fond. */
+body{isolation:isolate}
+.dossier-bg{position:absolute;inset:0 0 auto;height:820px;z-index:-1;pointer-events:none;overflow:hidden;
+  mask-image:linear-gradient(to bottom,var(--mask) 45%,transparent);-webkit-mask-image:linear-gradient(to bottom,var(--mask) 45%,transparent)}
+.dossier-bg svg{position:absolute;inset:0;width:100%;height:100%}
+.dossier-bg .bg-link{stroke:color-mix(in srgb,var(--ink) 9%,transparent);stroke-width:1}
+.dossier-bg .bg-node{fill:color-mix(in srgb,var(--ink) 22%,transparent)}
+.dossier-bg .bg-node.is-hot{fill:var(--amber)}
+.dossier-scan{position:absolute;left:0;right:0;top:0;height:120px;
+  background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--amber) 7%,transparent) 85%,color-mix(in srgb,var(--amber) 22%,transparent) 99%,transparent);
+  opacity:0}
+.motion .dossier-scan{animation:dossier-scan 9s linear infinite}
+@keyframes dossier-scan{0%{transform:translateY(-120px);opacity:0}8%{opacity:1}80%{opacity:1}100%{transform:translateY(760px);opacity:0}}
+
+/* ---------- Mise en page : colonne de lecture, sommaire à gauche, bouclier à droite ---------- */
+.page{position:relative;isolation:isolate}
+@media(min-width:1240px){
+  .page{max-width:1320px;display:grid;grid-template-columns:200px minmax(0,780px) 200px;column-gap:48px;justify-content:center}
+  .page>*{grid-column:2;min-width:0}
+}
+
+/* ---------- En-tête de dossier ---------- */
+.dossier-head{display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.dossier-ico{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:14px;
+  background:color-mix(in srgb,var(--amber) 14%,transparent);color:var(--amber);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--amber) 38%,transparent)}
+.dossier-ico .ico{width:28px;height:28px}
+.dossier-ref{font:500 var(--fs-14)/1 var(--mono);letter-spacing:.08em;color:var(--slate)}
+.dossier-line{flex:1;height:1px;min-width:24px;background:linear-gradient(90deg,var(--rule-strong),transparent);position:relative}
+.dossier-line::after{content:"";position:absolute;left:0;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--amber)}
+
+/* Référence du dossier : type, entreprise et année, en caractères « machine ». */
+.page>.tag{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:7px 14px 7px 12px;
+  font:500 var(--fs-14)/1.3 var(--mono);letter-spacing:.02em;color:var(--teal-dark);
+  border:1px solid var(--rule-strong);border-radius:var(--radius-pill);background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.page>.tag::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--live)}
+.motion .page>.tag::before{animation:vt-ping 2.4s var(--ease-out) infinite}
+.page>h1{font-family:var(--display);font-weight:700;font-size:clamp(36px,4.4vw,60px);line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
+.page>.lede{max-width:66ch}
+
+/* ---------- Bouclier de données ---------- */
+.dossier-shield{position:absolute;z-index:-1;top:70px;right:clamp(0px,3vw,32px);width:clamp(120px,22vw,220px);height:auto;opacity:.38;pointer-events:none}
+.dossier-shield .ds-track{stroke:color-mix(in srgb,var(--ink) 14%,transparent);stroke-width:2.5;stroke-linejoin:round}
+.dossier-shield .ds-outline{stroke:var(--amber);stroke-width:2.5;stroke-linejoin:round}
+.dossier-shield .ds-inner{stroke:color-mix(in srgb,var(--ink) 30%,transparent);stroke-width:1;stroke-dasharray:4 6}
+.dossier-shield .ds-net{stroke:color-mix(in srgb,var(--ink) 45%,transparent);stroke-width:1.2}
+.dossier-shield .ds-nodes circle{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
+.dossier-shield .ds-nodes .ds-core{fill:var(--amber);stroke:var(--amber)}
+@media(min-width:1240px){
+  .dossier-shield{position:sticky;top:120px;grid-column:3;grid-row:1 / span 6;align-self:start;width:200px;margin-top:96px;opacity:1}
+}
+@media(max-width:640px){.dossier-shield{top:56px;right:0;width:110px;opacity:.22}}
+
+/* ---------- Icônes ---------- */
+.ico{width:1.15em;height:1.15em;flex:none}
+.page h2{display:flex;align-items:center;gap:12px}
+.h-ico{flex:none;width:34px;height:34px;padding:7px;border-radius:10px;color:var(--amber);background:color-mix(in srgb,var(--amber) 12%,transparent)}
+.eval h2 .h-ico{width:30px;height:30px;padding:6px}
+.btn{gap:9px}
+
+/* ---------- Chiffres clés : tableau de bord ---------- */
+.page>.metrics{gap:14px}
+.page>.metrics div{position:relative;overflow:hidden;padding:18px 18px 54px;border:1px solid var(--rule);border-top:0;border-radius:var(--radius);
+  background:linear-gradient(to bottom,color-mix(in srgb,var(--surface) 92%,transparent),color-mix(in srgb,var(--surface) 60%,transparent))}
+.page>.metrics div::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--amber),color-mix(in srgb,var(--amber) 20%,transparent))}
+.page>.metrics dd{font-family:var(--display);font-weight:700;font-variant-numeric:tabular-nums}
+.metric-spark{position:absolute;left:0;right:0;bottom:0;width:100%;height:44px;pointer-events:none}
+.metric-spark .ms-area{fill:color-mix(in srgb,var(--amber) 12%,transparent)}
+.metric-spark .ms-line{fill:none;stroke:var(--amber);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.metric-spark .ms-dot{fill:var(--amber)}
+
+/* ---------- Méthode : circuit de traitement ---------- */
+.page .steps{list-style:none;padding:0;margin:8px 0 0;position:relative;counter-reset:etape}
+/* Trait entre deux étapes : gris, puis corail à mesure que la lecture avance (--seg, posé par dossier.js ; plein sans script). */
+.page .steps li:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;
+  background:linear-gradient(var(--amber),var(--amber)) 0 0 / 100% calc(var(--seg,1) * 100%) no-repeat,var(--rule-strong)}
+.page .steps li{counter-increment:etape;position:relative;min-height:44px;margin:0;padding:8px 0 24px 66px}
+.page .steps li::before{content:counter(etape,decimal-leading-zero);position:absolute;z-index:1;left:0;top:0;width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;font:500 var(--fs-14)/1 var(--mono);color:var(--amber);background:var(--surface);border:1.5px solid var(--amber);
+  transition:background-color var(--dur-fast,.2s) var(--ease-out),color var(--dur-fast,.2s) var(--ease-out)}
+.page .steps li.is-done::before{background:var(--amber);color:var(--on-ink)}
+.no-fill .steps li::before{background:var(--amber);color:var(--on-ink)}
+
+/* ---------- Qualités : garanties cochées ---------- */
+.page .traits{list-style:none;padding:0}
+.page .traits li{position:relative;margin:0 0 12px;padding-left:36px}
+.page .traits li::before{content:"";position:absolute;left:0;top:.15em;width:22px;height:22px;background:var(--amber);
+  -webkit-mask:url(puce-bouclier.svg) center/contain no-repeat;mask:url(puce-bouclier.svg) center/contain no-repeat}
+
+/* ---------- Encadrés ---------- */
+.page .case{position:relative;padding:28px;background:color-mix(in srgb,var(--surface) 88%,transparent);border-color:var(--rule);overflow:hidden}
+.page .case::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--amber) 16%,transparent),transparent 70%);pointer-events:none}
+.page .axis{background:color-mix(in srgb,var(--paper) 70%,transparent);border-top-color:var(--amber);border-radius:0 0 var(--radius) var(--radius)}
+.page .axis li span{font-family:var(--mono);font-size:var(--fs-13)}
+.page .eval{position:relative;border:1px solid color-mix(in srgb,var(--amber) 35%,transparent);background:color-mix(in srgb,var(--amber) 8%,var(--surface))}
+
+/* ---------- Boutons ---------- */
+.page .btn{min-height:48px;border-radius:var(--radius-pill);border:1px solid var(--rule-strong);background:transparent;color:var(--ink);padding-inline:20px;
+  transition:border-color var(--dur-fast,.2s) var(--ease-out),background-color var(--dur-fast,.2s) var(--ease-out),color var(--dur-fast,.2s) var(--ease-out)}
+.page .btn:hover{border-color:var(--teal);background:var(--surface);color:var(--ink)}
+.page .btn .ico{color:var(--amber)}
+.page .btn.primary{background:var(--amber);border-color:var(--amber);color:var(--on-ink)}
+.page .btn.primary .ico{color:currentColor}
+.page .btn.primary:hover{background:var(--amber-dark);border-color:var(--amber-dark);color:var(--on-ink)}
+
+/* ---------- Autres réalisations ---------- */
+.page .more li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;align-items:center}
+.more-ico{grid-row:1 / span 2;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;color:var(--amber);
+  background:color-mix(in srgb,var(--amber) 10%,transparent);box-shadow:inset 0 0 0 1px var(--rule-strong)}
+.more-ico .ico{width:20px;height:20px}
+.page .more li a,.page .more li span:not(.more-ico){grid-column:2}
+.page .more li:hover .more-ico{background:var(--amber);color:var(--on-ink)}
+
+/* ---------- Page de liste : cartes ---------- */
+.cards a{position:relative;overflow:hidden;border-top:1px solid var(--rule);
+  transition:border-color var(--dur-fast,.2s) var(--ease-out),box-shadow var(--dur-base,.3s) var(--ease-out),translate var(--dur-base,.3s) var(--ease-out)}
+.cards a::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--amber),transparent);
+  transform:scaleX(.25);transform-origin:0 50%;transition:transform var(--dur-base,.3s) var(--ease-out)}
+.card-ico{display:grid;place-items:center;width:44px;height:44px;margin:0 0 6px;border-radius:12px;color:var(--amber);
+  background:color-mix(in srgb,var(--amber) 13%,transparent);transition:background-color var(--dur-fast,.2s) var(--ease-out),color var(--dur-fast,.2s) var(--ease-out)}
+.card-ico .ico{width:22px;height:22px}
+.cards a:hover,.cards a:focus-visible{border-color:color-mix(in srgb,var(--amber) 55%,transparent);box-shadow:var(--glow)}
+.cards a:hover::before,.cards a:focus-visible::before{transform:scaleX(1)}
+.cards a:hover .card-ico,.cards a:focus-visible .card-ico{background:var(--amber);color:var(--on-ink)}
+@media(hover:hover) and (pointer:fine){.motion .cards a:hover{translate:0 -4px}}
+
+/* ---------- Sommaire latéral (créé par dossier.js, grands écrans) ---------- */
+.dossier-toc{display:none}
+@media(min-width:1240px){
+  .dossier-toc{display:block;grid-column:1;grid-row:1 / span 40;align-self:start;position:sticky;top:120px;margin-top:96px;font-size:var(--fs-14)}
+}
+.toc-title{margin:0 0 12px;font:500 var(--fs-13)/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.dossier-toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--rule-strong)}
+.dossier-toc a{display:grid;grid-template-columns:26px 1fr;gap:6px;margin-left:-1px;padding:7px 0 7px 12px;border-left:2px solid transparent;
+  color:var(--slate);text-decoration:none;line-height:1.35;transition:color var(--dur-fast,.2s) var(--ease-out),border-color var(--dur-fast,.2s) var(--ease-out)}
+.dossier-toc a span{font:500 var(--fs-13)/1.35 var(--mono);color:var(--muted)}
+.dossier-toc a:hover{color:var(--ink)}
+.dossier-toc a.is-active{color:var(--ink);border-left-color:var(--amber)}
+.dossier-toc a.is-active span{color:var(--amber)}
+
+/* ---------- Animations : état d'attente avant l'entrée (posé dans <head>, retiré par dossier.js) ---------- */
+.stage .page>.dossier-head,.stage .page>.tag,.stage .page>h1,.stage .page>.lede,.stage .page>.metrics,.stage .dossier-shield,.stage .cards li{opacity:0}
+
+@media(prefers-reduced-motion:reduce){.dossier-scan{display:none}}
+@media print{.dossier-bg,.dossier-toc,.dossier-shield,.vt-progress{display:none}[data-vt-anim]{opacity:1!important;transform:none!important}}

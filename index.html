@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <script>(function(d){d.classList.add('js');if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion','intro')})(document.documentElement)</script>
+  <script>(function(d){d.classList.add('js');if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion','stage');window.__vtStage=true;setTimeout(function(){d.classList.remove('stage')},2500)}})(document.documentElement)</script>
   <meta name="theme-color" content="#0d1d35">
   <meta name="description" content="Portfolio de Victor Travers : analyse de performance et marketing des offres en assurance (MAIF, Groupama, MAPA). Disponible en janvier 2027.">
   <meta name="author" content="Victor Travers">
@@ -31,14 +31,14 @@
   <meta name="twitter:image" content="https://victortravers79-hash.github.io/cv-interactif/assets/og-portfolio-linkedin-2026.jpg?v=20261112-2">
   <meta name="twitter:image:alt" content="Victor Travers — Portfolio interactif dans l’assurance">
   <title>Victor Travers | Analyse de performance et marketing en assurance</title>
-  <link rel="preload" href="assets/fonts/ibm-plex-serif-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/commun.css">
   <style>
-    /* Hallmark · shape: kept · genre: editorial · theme: brand · redesign: restyle · copy: verbatim
-     * paper: oklch(97% 0.005 250) · accent: oklch(47% 0.08 200) · display: IBM Plex Serif · body: IBM Plex Sans · hero: kept · nav: kept, a hairline under it · footer: kept, a mast over the links · signature: the timeline, a filing ledger of 2016 to 2027
-     * axes: light/roman-serif/cool · posture: settled · contrast: pass · fold: pass · v2.0.0 */
-    /* Hallmark · pre-emit critique: P3 H3 E3 S3 R3 V3 · weakest: the timeline's density, set on surfaces with hairlines and a lane rule instead of tinted boxes */
+    /* Hallmark · shape: kept · genre: editorial · theme: brand · redesign: full · copy: verbatim
+     * paper: #141b2d (ink blue) · text: #f4f1ea (pearl) · accent: #ff5a4e (coral) · display: IBM Plex Sans Condensed · body: IBM Plex Sans · mono: IBM Plex Mono · hero: kept, a market line drawn behind the title · nav: sticky glass, hides on scroll down · footer: kept · signature: the timeline, pinned and scrubbed horizontally from 2016 to 2027
+     * axes: dark/condensed-sans/cool · posture: kinetic · contrast: pass · fold: pass · motion: assets/motion.js (GSAP), frozen under reduced motion · v2.0.0 */
+    /* Hallmark · pre-emit critique: weakest: the pinned timeline needs ~800px of height; shorter windows fall back to the arrow-driven scroll */
     /* Hallmark · waive 49b · the timeline links are blocks of 46px or more on a phone · their titles are the owner's words (copy: verbatim) and wrap by design */
     /* Hallmark · waive 24b · the spacing values come from the kept layout · a restyle keeps the layout; new rules use the 4px scale */
     /* Hallmark · waive 71 · the period labels of the timeline sit on its axis, over the lanes they date · the axis is the design, not a section head */
@@ -862,6 +862,7 @@
     @media(prefers-reduced-motion:reduce){.contact-figure{pointer-events:none}}
   </style>
   <link rel="stylesheet" href="chatbot/chat.css">
+  <link rel="stylesheet" href="assets/salle.css">
   <script type="application/ld+json" id="ld-home">
   {"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://victortravers79-hash.github.io/cv-interactif/#website", "url": "https://victortravers79-hash.github.io/cv-interactif/", "name": "Portfolio de Victor Travers", "inLanguage": "fr-FR", "publisher": {"@id": "https://victortravers79-hash.github.io/cv-interactif/#person"}}, {"@type": "ProfilePage", "@id": "https://victortravers79-hash.github.io/cv-interactif/#profile", "url": "https://victortravers79-hash.github.io/cv-interactif/", "name": "Victor Travers — Analyse de performance et marketing en assurance", "inLanguage": "fr-FR", "isPartOf": {"@id": "https://victortravers79-hash.github.io/cv-interactif/#website"}, "mainEntity": {"@id": "https://victortravers79-hash.github.io/cv-interactif/#person"}, "dateModified": "2026-12-10", "hasPart": {"@type": "ItemList", "name": "Réalisations", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://victortravers79-hash.github.io/cv-interactif/realisations/benchmarks-etudes-de-marche-assurance/", "name": "Benchmarks pour éclairer l’évolution des offres"}, {"@type": "ListItem", "position": 2, "url": "https://victortravers79-hash.github.io/cv-interactif/realisations/analyse-de-portefeuille-sinistralite/", "name": "Analyse de portefeuille, sinistralité et usages clients"}, {"@type": "ListItem", "position": 3, "url": "https://victortravers79-hash.github.io/cv-interactif/realisations/mission-conseil-auto-mission-maif/", "name": "Auto-Mission : diagnostiquer la performance et concevoir des indicateurs de pilotage"}, {"@type": "ListItem", "position": 4, "url": "https://victortravers79-hash.github.io/cv-interactif/realisations/newsletter-de-veille-assurance/", "name": "Concevoir et diffuser une newsletter de veille à plus de 200 collaborateurs"}, {"@type": "ListItem", "position": 5, "url": "https://victortravers79-hash.github.io/cv-interactif/realisations/reseau-linkedin-assurance/", "name": "Développer un réseau LinkedIn de 300 à 4 800 relations"}, {"@type": "ListItem", "position": 6, "url": "https://victortravers79-hash.github.io/cv-interactif/realisations/veille-strategique-ia-make/", "name": "Automatiser la veille stratégique en assurance avec Make et l’IA"}, {"@type": "ListItem", "position": 7, "url": "https://victortravers79-hash.github.io/cv-interactif/realisations/souscription-collectivites-associations/", "name": "Analyser les risques et gérer les contrats des collectivités et associations"}, {"@type": "ListItem", "position": 8, "url": "https://victortravers79-hash.github.io/cv-interactif/realisations/sinistres-corporels-mapa/", "name": "Gérer un portefeuille de sinistres corporels et accompagner les assurés"}, {"@type": "ListItem", "position": 9, "url": "https://victortravers79-hash.github.io/cv-interactif/realisations/sinistres-auto-groupama/", "name": "Traiter les déclarations de sinistres automobiles et conseiller les assurés"}, {"@type": "ListItem", "position": 10, "url": "https://victortravers79-hash.github.io/cv-interactif/realisations/assurance-de-personnes-clauses-beneficiaires/", "name": "Instruire des dossiers en assurance de personnes et gérer les clauses bénéficiaires"}, {"@type": "ListItem", "position": 11, "url": "https://victortravers79-hash.github.io/cv-interactif/realisations/challenge-smart-education-financiere/", "name": "Concevoir une solution d’éducation financière — 2e au Challenge S.M.A.R.T."}, {"@type": "ListItem", "position": 12, "url": "https://victortravers79-hash.github.io/cv-interactif/realisations/memoire-assurabilite-collectivites/", "name": "Étudier l’assurabilité des collectivités dans les marchés publics"}, {"@type": "ListItem", "position": 13, "url": "https://victortravers79-hash.github.io/cv-interactif/realisations/pratique-contractuelle-reglementaire/", "name": "Appliquer les règles contractuelles en souscription et assurance de personnes"}, {"@type": "ListItem", "position": 14, "url": "https://victortravers79-hash.github.io/cv-interactif/realisations/engagement-associatif-rotaract/", "name": "Coordonner 11 bénévoles et contribuer à six actions associatives"}]}}, {"@type": "Person", "@id": "https://victortravers79-hash.github.io/cv-interactif/#person", "name": "Victor Travers", "givenName": "Victor", "familyName": "Travers", "jobTitle": "Analyse de performance et marketing des offres en assurance", "description": "Diplômé en droit des assurances (Master) et en marketing et relation client en assurance (titre RNCP Bac+5), avec deux ans au marketing des offres IARD de la MAIF. Disponible à partir de janvier 2027.", "url": "https://victortravers79-hash.github.io/cv-interactif/", "image": "https://victortravers79-hash.github.io/cv-interactif/assets/portrait-accueil.webp", "sameAs": ["https://www.linkedin.com/in/victor-travers"], "homeLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Niort", "postalCode": "79000", "addressCountry": "FR"}}, "knowsLanguage": "fr", "knowsAbout": ["Analyse de portefeuille", "Analyse de la sinistralité", "Marketing des offres d'assurance", "Études de marché et benchmarks", "Pilotage de la performance et indicateurs (KPI)", "Droit des assurances", "Souscription IARD", "Gestion des sinistres", "Assurance de personnes", "Veille stratégique", "Marketing de contenu", "Automatisation avec l'IA"], "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Université de Poitiers (Pôle universitaire de Niort)"}, {"@type": "CollegeOrUniversity", "name": "IUT de Niort"}, {"@type": "EducationalOrganization", "name": "IFPASS"}, {"@type": "EducationalOrganization", "name": "ICD Business School"}], "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "Titre RNCP Bac+5 Management du marketing et de la relation client en assurance", "credentialCategory": "Titre RNCP niveau 7"}, {"@type": "EducationalOccupationalCredential", "name": "Master de droit des assurances", "credentialCategory": "Master"}, {"@type": "EducationalOccupationalCredential", "name": "Licence de droit des assurances", "credentialCategory": "Licence"}, {"@type": "EducationalOccupationalCredential", "name": "DUT Gestion des entreprises et des administrations", "credentialCategory": "DUT"}]}]}
   </script>
@@ -1448,7 +1449,8 @@
   })($('welcomeTitle'));
 
   // V14 — L'accueil en trois temps : chaque bloc apparaît une fois, quand il entre dans l'écran.
-  if(motionOn()&&'IntersectionObserver' in window){
+  // V19 — Quand assets/motion.js (GSAP) met la page en scène, cet ancien système d'apparition s'efface.
+  if(motionOn()&&'IntersectionObserver' in window&&!window.__vtStage){
     document.querySelectorAll('.tl-cols').forEach(row=>Array.from(row.children).forEach((child,i)=>child.style.setProperty('--k',i)));
     document.querySelectorAll('.tl-when').forEach((when,i)=>when.style.setProperty('--k',i));
     const io=new IntersectionObserver(entries=>entries.forEach(entry=>{
@@ -1500,6 +1502,10 @@
 </script>
   <script src="chatbot/config.js"></script>
   <script src="chatbot/chat.js"></script>
+  <script src="assets/vendor/gsap/gsap.min.js" defer></script>
+  <script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/gsap/SplitText.min.js" defer></script>
+  <script src="assets/motion.js" defer></script>
   <script>
     /* Frise repliable sur téléphone : chaque titre de période devient un bouton ; les deux périodes les plus récentes restent ouvertes */
     (function(){

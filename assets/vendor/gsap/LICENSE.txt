@@ -1,0 +1,2 @@
+GSAP 3.15.1 (gsap.min.js, ScrollTrigger.min.js, SplitText.min.js), copiés depuis le paquet npm « gsap ».
+Utilisation gratuite selon la licence standard de GreenSock : https://gsap.com/standard-license

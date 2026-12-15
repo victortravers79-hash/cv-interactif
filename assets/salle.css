@@ -1,0 +1,214 @@
+/* V19 — « Salle des marchés du risque ».
+   Couche de design de l'accueil, chargée après le style intégré à index.html et après chatbot/chat.css.
+   Les couleurs, polices et tailles viennent d'assets/commun.css ; ce fichier ne fait que les mettre en scène.
+   Les animations sont dans assets/motion.js : sans JavaScript, ou avec « réduire les animations », tout s'affiche à l'état final. */
+
+/* ---------- Fond : bleu encre, grille de cotation, halo corail ---------- */
+body{
+  background:
+    radial-gradient(1200px 620px at 78% -8%,color-mix(in srgb,var(--amber) 12%,transparent),transparent 62%),
+    radial-gradient(900px 560px at -12% 18%,color-mix(in srgb,var(--lane-formation) 7%,transparent),transparent 60%),
+    linear-gradient(var(--paper),var(--paper));
+  background-attachment:fixed;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    linear-gradient(to right,color-mix(in srgb,var(--rule) 50%,transparent) 1px,transparent 1px),
+    linear-gradient(to bottom,color-mix(in srgb,var(--rule) 50%,transparent) 1px,transparent 1px);
+  background-size:96px 96px;
+  mask-image:radial-gradient(ellipse 90% 70% at 50% 20%,var(--mask) 30%,transparent 85%);
+}
+::selection{background:color-mix(in srgb,var(--amber) 40%,transparent);color:var(--ink)}
+.wrap{width:min(100% - 48px,1240px)}
+
+/* ---------- Barre de progression de lecture (créée par motion.js) ---------- */
+.vt-progress{position:fixed;inset:0 0 auto;height:3px;z-index:400;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--teal),var(--amber));pointer-events:none}
+
+/* ---------- Navigation : verre fumé, collée en haut ---------- */
+.topnav{position:sticky;top:0;z-index:60;margin-inline:-24px;padding:16px 24px;background:color-mix(in srgb,var(--paper) 82%,transparent);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--rule);transition:translate var(--dur-slow) var(--ease-out)}
+.topnav.is-hidden{translate:0 -110%}
+.topnav:focus-within{translate:none}
+.brand-mark{background:var(--amber);color:var(--on-ink);font-family:var(--mono);font-weight:500;letter-spacing:0}
+.brand{color:var(--ink)}
+.brand-sub{color:var(--muted)}
+.navlinks a{color:var(--slate)}
+.navlinks a:hover{color:var(--ink)}
+.nav-cta,.navlinks .nav-cta{background:var(--amber);border-color:var(--amber);color:var(--on-ink);border-radius:var(--radius-pill);padding-inline:18px}
+.nav-cta:hover,.navlinks .nav-cta:hover{background:var(--amber-dark);border-color:var(--amber-dark);color:var(--on-ink)}
+.nav-cta:active{background:var(--amber)}
+
+/* ---------- Accueil ---------- */
+.hero{position:relative}
+.hero-top{position:relative;isolation:isolate;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"title id" "desc id";column-gap:56px;padding-top:24px}
+.hero-entry h1,#welcomeTitle{font-family:var(--display);font-weight:700;font-size:clamp(46px,6.6vw,100px);line-height:.98;letter-spacing:-.015em;color:var(--ink);max-width:none;text-wrap:balance}
+#welcomeTitle .hl-word-accent{color:var(--amber)}
+.hero-desc{font-size:var(--fs-19);line-height:1.6;color:var(--slate);max-width:62ch}
+.hero-desc strong{color:var(--ink)}
+.hero-id{position:relative}
+.hero-photo{display:block;border-radius:var(--radius);overflow:hidden;box-shadow:0 0 0 1px var(--rule),0 30px 80px -30px color-mix(in srgb,var(--teal) 40%,transparent)}
+.hero-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:58% 30%;filter:saturate(.9) contrast(1.05)}
+.hero-id figcaption strong{font-family:var(--display);font-size:var(--fs-23);color:var(--ink)}
+.hero-id .availability,.availability{color:var(--live);font-family:var(--mono);font-size:var(--fs-14)}
+.availability::before,.hero-id .availability::before{background:var(--live);box-shadow:0 0 0 0 color-mix(in srgb,var(--live) 60%,transparent)}
+.motion .availability::before{animation:vt-ping 2.4s var(--ease-out) infinite}
+@keyframes vt-ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--live) 55%,transparent)}70%,100%{box-shadow:0 0 0 9px transparent}}
+
+/* Courbe de marché derrière le titre (décorative, créée par motion.js) */
+.vt-chart{position:absolute;left:-2%;right:-2%;top:6%;height:72%;z-index:-1;pointer-events:none;opacity:.55}
+.vt-chart path{fill:none;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.vt-chart .vt-chart-line{stroke:url(#vtChartStroke)}
+.vt-chart .vt-chart-area{fill:url(#vtChartFill);stroke:none}
+
+/* Chiffres clés : quatre cotations */
+.proof-figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:56px}
+.proof-figures li{min-width:0}
+.proof-figures a{display:flex;flex-direction:column;gap:12px;height:100%;padding:22px 22px 20px;border:1px solid var(--rule);border-top:0;border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-card);position:relative;overflow:hidden;transition:border-color var(--dur-mid) var(--ease-out),box-shadow var(--dur-mid) var(--ease-out),translate var(--dur-mid) var(--ease-out)}
+.proof-figures a::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,var(--amber),color-mix(in srgb,var(--amber) 10%,transparent))}
+.proof-figures a:hover{border-color:color-mix(in srgb,var(--amber) 55%,transparent);box-shadow:var(--glow)}
+@media(hover:hover) and (pointer:fine){.motion .proof-figures a:hover{translate:0 -4px}}
+.proof-figures b{font-family:var(--display);font-weight:700;font-size:clamp(34px,3.3vw,50px);line-height:1;letter-spacing:-.01em;color:var(--amber);white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
+.proof-figures span{font-size:var(--fs-15);line-height:1.5;color:var(--slate)}
+.proof-figures a:hover span{color:var(--ink-2)}
+
+/* Actions de l'accueil */
+.hero-contact{margin-top:36px;gap:14px 22px}
+.hero-contact-mail{min-height:52px;padding:0 26px;border-radius:var(--radius-pill);background:var(--amber);color:var(--on-ink);font-weight:600;font-size:var(--fs-16);box-shadow:0 10px 40px -12px color-mix(in srgb,var(--amber) 70%,transparent)}
+.hero-contact-mail:hover{background:var(--amber-dark);color:var(--on-ink)}
+.hero-contact-chat{min-height:52px;border-radius:var(--radius-pill);border:1px solid var(--rule-strong);background:color-mix(in srgb,var(--surface) 60%,transparent);color:var(--ink)}
+.hero-contact-chat:hover{border-color:var(--teal);color:var(--ink);background:var(--surface)}
+.hero-contact-chat svg{color:var(--teal)}
+.hero-contact-phone{color:var(--teal)}
+.hero-contact-phone:hover{color:var(--teal-dark)}
+
+/* ---------- Titres de section ---------- */
+.timeline>h2,.featured-study h2,.about h2,.contact h2,#careerHeading,#aboutHeading,#contactHeading,#featuredStudyHeading{font-family:var(--display);font-weight:700;font-size:var(--fs-h2);line-height:1.02;letter-spacing:-.012em;color:var(--ink);max-width:18ch}
+.featured-kicker,.eyebrow,.catalogue-kicker,.detail-kicker,.research-case-kicker{font-family:var(--mono);font-weight:500;letter-spacing:.02em;color:var(--amber)}
+
+/* ---------- Frise ---------- */
+.timeline{position:relative}
+.timeline-intro{font-size:var(--fs-17);color:var(--slate);max-width:62ch}
+.tl-when{font-family:var(--display);font-weight:700;color:var(--ink)}
+.tl-when small{font-family:var(--sans);font-weight:600;color:var(--live)}
+.tl-axis-line{background:linear-gradient(90deg,var(--teal),var(--amber))}
+.tl-item{background:color-mix(in srgb,var(--surface) 88%,transparent);border-radius:var(--radius);transition:border-color var(--dur-mid) var(--ease-out),box-shadow var(--dur-mid) var(--ease-out)}
+.tl-item:hover,.tl-item:focus-within{border-color:color-mix(in srgb,var(--lane) 70%,transparent);box-shadow:0 14px 40px -18px color-mix(in srgb,var(--lane) 60%,transparent)}
+.tl-dates{font-family:var(--mono);font-weight:500}
+.tl-item strong{color:var(--ink)}
+/* Un caractère « > » parasite traîne dans le balisage des flèches (déjà en ligne) : on le masque sans toucher au texte. */
+.timeline-nav button{background:var(--surface);border-color:var(--rule-strong);color:var(--ink);font-size:0}
+.timeline-nav button:hover:not(:disabled){border-color:var(--amber);color:var(--amber)}
+.timeline-nav button:disabled{background:transparent;border-color:var(--rule-soft);color:var(--muted)}
+/* Ordinateur : la frise s'élargit et se déroule à l'horizontale pendant le défilement (classe posée par motion.js).
+   Colonnes larges et cartes en deux volets (texte à gauche, réalisations à droite) : la frise tient dans un écran. */
+@media(min-width:1025px){
+  .timeline.is-scrubbed .timeline-grid{min-width:3100px}
+  .timeline.is-scrubbed .timeline-scroll{scrollbar-width:none;margin-top:14px;padding-bottom:8px}
+  .timeline.is-scrubbed .timeline-scroll::-webkit-scrollbar{display:none}
+  .timeline.is-scrubbed .tl-band{margin:10px 0 4px}
+  .timeline.is-scrubbed .tl-band-formation{margin-top:14px}
+  .timeline.is-scrubbed .tl-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:min-content;column-gap:18px;row-gap:3px;margin:6px 0;padding:12px 14px}
+  .timeline.is-scrubbed .tl-item>:not(.tl-proofs){grid-column:1}
+  .timeline.is-scrubbed .tl-item .tl-proofs{grid-column:2;grid-row:1/span 6;align-self:start;margin:0;padding:0 0 0 16px;border-top:0;border-left:1px solid color-mix(in srgb,var(--lane) 30%,transparent)}
+  .timeline.is-scrubbed .tl-item:not(:has(.tl-proofs)){grid-template-columns:minmax(0,1fr)}
+  .timeline.is-scrubbed .tl-item:has(.tl-proofs) .tl-desc{margin-bottom:0}
+}
+
+/* ---------- Étude de cas : un écran à elle seule ---------- */
+.featured-study{position:relative;padding:clamp(36px,6vw,88px);border:1px solid var(--rule);border-radius:calc(var(--radius) * 2);background:
+  radial-gradient(700px 360px at 100% 0%,color-mix(in srgb,var(--amber) 16%,transparent),transparent 70%),
+  linear-gradient(160deg,var(--surface),color-mix(in srgb,var(--surface) 55%,var(--paper)));box-shadow:var(--shadow-card);overflow:hidden}
+.featured-study::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,color-mix(in srgb,var(--rule) 50%,transparent) 1px,transparent 1px);background-size:64px 100%;mask-image:linear-gradient(90deg,transparent,var(--mask) 60%)}
+.featured-study>*{position:relative;z-index:1}
+/* Tableau de bord décoratif, construit par motion.js pendant que l'étude de cas est épinglée (grand écran) */
+.featured-study>.vt-study-chart{position:absolute;z-index:0;right:5%;bottom:12%;width:min(32%,420px);height:auto;pointer-events:none}
+.vt-sc-grid{stroke:var(--rule);stroke-width:1;stroke-dasharray:3 5}
+.vt-sc-bar{fill:color-mix(in srgb,var(--ink) 16%,var(--surface))}
+.vt-sc-bar.is-last{fill:var(--amber)}
+.vt-sc-line{fill:none;stroke:var(--amber);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.vt-sc-dot{fill:var(--surface);stroke:var(--amber);stroke-width:2.5}
+@media(max-width:1199px){.featured-study>.vt-study-chart{width:30%;opacity:.6}}
+.featured-study h2{max-width:20ch;font-size:var(--fs-h2-lg)}
+.featured-study p:not(.featured-kicker){font-size:var(--fs-19);line-height:1.6;color:var(--slate);max-width:58ch}
+.btn-primary,.featured-study .btn,.contact .btn-primary{min-height:52px;padding-inline:26px;border-radius:var(--radius-pill);background:var(--amber);border-color:var(--amber);color:var(--on-ink);font-weight:600}
+.btn-primary:hover:not(:disabled),.featured-study .btn:hover,.contact .btn-primary:hover{background:var(--amber-dark);border-color:var(--amber-dark);color:var(--on-ink)}
+.btn-secondary{min-height:52px;border-radius:var(--radius-pill);border-color:var(--rule-strong);background:transparent;color:var(--ink)}
+.btn-secondary:hover{border-color:var(--teal);color:var(--ink);background:var(--surface)}
+
+/* ---------- Ce que j'apporte : les mots-clés se surlignent au défilement ---------- */
+.about p{font-size:var(--fs-19);line-height:1.65;color:var(--slate);max-width:64ch}
+.about strong{color:var(--ink);background:linear-gradient(color-mix(in srgb,var(--amber) 45%,transparent),color-mix(in srgb,var(--amber) 45%,transparent)) 0 92%/var(--hl,100%) .3em no-repeat;padding-inline:.06em}
+.about-more summary{color:var(--teal)}
+
+/* ---------- Deux entrées vers les 14 réalisations ---------- */
+.journey-card{padding:28px 28px 24px;border:1px solid var(--rule);border-top:1px solid var(--rule);border-radius:calc(var(--radius) * 1.5);background:var(--surface);box-shadow:var(--shadow-card);transition:border-color var(--dur-mid) var(--ease-out),box-shadow var(--dur-mid) var(--ease-out)}
+.journey-card:hover{border-color:color-mix(in srgb,var(--amber) 55%,transparent);box-shadow:var(--glow)}
+.journey-copy strong{font-family:var(--display);font-weight:700;font-size:clamp(26px,2.4vw,36px);line-height:1.05;color:var(--ink)}
+.journey-card:hover strong{color:var(--ink)}
+.journey-foot{border-color:var(--rule-strong);background:transparent;color:var(--ink);border-radius:var(--radius-pill)}
+.journey-card:hover .journey-foot,.journey-card:focus-visible .journey-foot{background:var(--amber);border-color:var(--amber);color:var(--on-ink)}
+.journey-card:active .journey-foot{background:var(--amber-dark);color:var(--on-ink)}
+
+/* ---------- Contact ---------- */
+.contact{padding:clamp(32px,5vw,72px);border:1px solid var(--rule);border-radius:calc(var(--radius) * 2);background:radial-gradient(800px 400px at 0% 100%,color-mix(in srgb,var(--amber) 12%,transparent),transparent 70%),var(--surface);box-shadow:var(--shadow-card)}
+.contact h2{font-size:var(--fs-h2-lg);max-width:14ch}
+.contact p{font-size:var(--fs-19);color:var(--slate)}
+.contact-direct a{color:var(--ink);font-family:var(--mono);font-size:var(--fs-15);text-decoration-color:var(--rule-strong)}
+.contact-direct a:hover{color:var(--amber)}
+.contact .contact-photo{border-radius:var(--radius);filter:saturate(.95)}
+
+/* ---------- Pied de page ---------- */
+.site-footer{color:var(--muted)}
+.site-footer a{color:var(--slate)}
+.site-footer a:hover{color:var(--amber)}
+
+/* ---------- Vues : réalisations, fiches, compétences ---------- */
+.theme-card,.catalogue-button,.project-card{border-top-color:var(--rule-strong)}
+.theme-card:hover,.catalogue-button:hover,.project-card:hover{border-top-color:var(--amber)}
+.theme-card .theme-art img,.theme-art img{border-radius:var(--radius)}
+.breadcrumb{font-family:var(--mono);font-size:var(--fs-14)}
+
+/* ---------- Bouton flottant du chatbot ---------- */
+.ai-launcher{background:var(--surface);color:var(--ink);border:1px solid var(--rule-strong);box-shadow:var(--shadow-float)}
+.ai-launcher:hover{border-color:var(--amber);background:var(--surface);color:var(--ink)}
+.ai-launcher svg{color:var(--amber)}
+
+/* ---------- Mise en scène : état de départ, seulement quand motion.js prend la main ----------
+   La classe .stage est posée dans <head> si les animations sont permises ; elle est retirée par motion.js,
+   ou au bout de 2,5 s si le script ne se charge pas. Sans JavaScript, rien n'est caché. */
+.stage .hero-top>*,.stage .proof-figures li,.stage .hero-contact,.stage .topnav{opacity:0}
+.vt-count{font-variant-numeric:tabular-nums}
+/* Figure Hairline du contact, réaccordée au fond sombre */
+.js .contact-figure.is-ready{--hairline-plate:var(--surface-2);--hairline-hi:var(--amber);--hairline-edge:var(--teal);--hairline-mid:color-mix(in srgb,var(--teal) 45%,var(--rule));--hairline-lo:var(--rule-strong)}
+.timeline.is-scrubbed{scroll-margin-top:0}
+@media print{[data-vt-anim]{opacity:1!important;visibility:visible!important;transform:none!important;clip-path:none!important}.vt-progress,.vt-chart{display:none}}
+
+/* ---------- Téléphone et tablette ---------- */
+@media(max-width:1024px){
+  .hero-top{grid-template-columns:minmax(0,1fr) 220px;column-gap:32px}
+  .proof-figures{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .wrap{width:min(100% - 32px,1240px)}
+  .topnav{position:relative;margin-inline:-16px;padding:12px 16px}
+  .hero-top{grid-template-columns:minmax(0,1fr);grid-template-areas:"id" "title" "desc";padding-top:8px}
+  .hero-photo img{aspect-ratio:1}
+  .hero-entry h1,#welcomeTitle{font-size:clamp(40px,11.5vw,56px)}
+  .proof-figures{gap:10px;margin-top:36px}
+  .proof-figures a{padding:16px 14px}
+  .proof-figures b{font-size:clamp(28px,8vw,38px)}
+}
+@media(max-width:400px){
+  .featured-study .btn{white-space:nowrap;font-size:var(--fs-14);padding-inline:16px}
+}
+@media(max-width:480px){
+  .proof-figures b{white-space:normal;font-size:clamp(26px,7.4vw,32px);line-height:1.05}
+  .proof-figures span{font-size:var(--fs-14)}
+  .hero-contact-mail,.hero-contact-chat{width:100%;justify-content:center}
+  .featured-study,.contact{padding:24px 20px;border-radius:var(--radius)}
+  .tl-when{background:var(--paper)}
+}
+@media(prefers-reduced-motion:reduce){
+  .topnav,.proof-figures a,.journey-card,.tl-item{transition:none}
+  .topnav.is-hidden{translate:none}
+}

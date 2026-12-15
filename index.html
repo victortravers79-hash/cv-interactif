@@ -833,6 +833,15 @@
       .featured-study,.about,.contact{padding-top:28px}
       .tl-proofs a{font-size:var(--fs-14)}
     }
+    /* Figure Hairline du bloc contact : décorative, chargée à l'approche, figée si mouvement réduit */
+    .contact-figure{display:none}
+    .js .contact-figure.is-ready{display:block;align-self:center;width:100%;--hairline-plate:var(--paper);--hairline-hi:var(--ink);--hairline-edge:var(--ink-2);--hairline-mid:var(--rule-strong);--hairline-lo:var(--rule);--hairline-stroke:1}
+    .contact:has(.contact-figure.is-ready){grid-template-columns:minmax(0,1fr) 200px 240px}
+    @media(max-width:760px){
+      .contact:has(.contact-figure.is-ready){grid-template-columns:minmax(0,1fr)}
+      .js .contact-figure.is-ready{max-width:160px}
+    }
+    @media(prefers-reduced-motion:reduce){.contact-figure{pointer-events:none}}
   </style>
   <link rel="stylesheet" href="chatbot/chat.css">
   <script type="application/ld+json" id="ld-home">
@@ -993,6 +1002,7 @@
         <div class="contact-actions"><a class="btn btn-primary" href="mailto:victortravers79@gmail.com?subject=%C3%89change%20professionnel%20-%20Victor%20Travers">M’écrire</a><a class="btn btn-secondary" href="tel:+33669230303">M’appeler</a><a class="btn-link" href="https://www.linkedin.com/in/victor-travers" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
         <p class="contact-direct"><a href="mailto:victortravers79@gmail.com">victortravers79@gmail.com</a><a href="tel:+33669230303">06 69 23 03 03</a></p>
         </div>
+        <div class="contact-figure" id="contactFigure" aria-hidden="true"></div>
         <img class="contact-photo" src="assets/portrait-contact.webp" alt="Victor Travers, souriant, en veste marron et polo rose" width="650" height="975" loading="lazy" decoding="async">
       </section>
     </div>
@@ -1472,5 +1482,23 @@
 </script>
   <script src="chatbot/config.js"></script>
   <script src="chatbot/chat.js"></script>
+  <script type="module">
+    /* Hairline (classeur à tiroirs) : module copié dans assets/vendor, sans build, chargé quand le bloc contact approche */
+    const box = document.getElementById('contactFigure');
+    if (box && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(async (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        try {
+          const { drawer } = await import('./assets/vendor/hairline.js');
+          box.classList.add('is-ready');
+          drawer(box, { theme: 'light', intensity: 0.5 });
+        } catch (err) {
+          box.classList.remove('is-ready');
+        }
+      }, { rootMargin: '400px 0px' });
+      io.observe(box.closest('.contact') || box);
+    }
+  </script>
 </body>
 </html>

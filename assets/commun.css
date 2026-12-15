@@ -97,7 +97,7 @@ body{caret-color:var(--teal)}
 .navlinks a:active{color:var(--teal-dark)}
 @media(max-width:930px){.topnav{margin-bottom:28px}}
 @media(max-width:480px){
-  .topnav{flex-wrap:wrap;gap:6px 10px;margin-bottom:22px;padding-bottom:10px}
+  .topnav{flex-wrap:wrap;gap:6px 10px;margin-bottom:22px;padding-bottom:12px}
   .brand-sub,.navlinks .nav-cv{display:none}
   .navlinks{gap:0 18px}
   /* Zones de clic d'au moins 44 px de haut sur téléphone */

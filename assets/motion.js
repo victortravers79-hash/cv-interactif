@@ -332,7 +332,34 @@
     if(photo){mark([photo]);gsap.set(photo,{clipPath:'inset(0% 0% 100% 0%)'});
       ST.create({trigger:photo,start:'top 85%',once:true,onEnter:function(){gsap.to(photo,{clipPath:'inset(0% 0% 0% 0%)',duration:1.2,ease:'expo.inOut',onComplete:function(){gsap.set(photo,{clearProps:'clipPath'});}});}});}
     if(fig)revealGroup([fig]);
+    aboutPhoto();
+    journeyArt();
     watchViews();
+  }
+  // V20 — Photo de « Ce que je peux apporter » : dévoilée comme un rideau, puis une légère parallaxe ; le cadre corail glisse en place.
+  function aboutPhoto(){
+    var fig=$('.about-photo'),img=fig&&$('img',fig);if(!img)return;
+    mark([img]);
+    gsap.set(img,{clipPath:'inset(100% 0% 0% 0%)'});
+    ST.create({trigger:fig,start:'top 85%',once:true,onEnter:function(){
+      gsap.to(img,{clipPath:'inset(0% 0% 0% 0%)',duration:1.3,ease:'expo.inOut',onComplete:function(){gsap.set(img,{clearProps:'clipPath'});}});
+    }});
+    gsap.fromTo(img,{yPercent:-4},{yPercent:4,ease:'none',scrollTrigger:{trigger:fig,start:'top bottom',end:'bottom top',scrub:true}});
+  }
+  // V20 — Cartes d'entrée : les quatre illustrations arrivent l'une après l'autre, la grille de compétences se coche.
+  function journeyArt(){
+    var imgs=$$('.journey-art-themes img'),boxes=$$('.journey-skills .js-box.is-on,.journey-skills .js-tick'),target=$$('.journey-skills .js-target,.journey-skills .js-target-core');
+    var host=$('.journey-grid');if(!host||(!imgs.length&&!boxes.length))return;
+    gsap.set(imgs,{yPercent:30,opacity:0});
+    gsap.set(boxes,{scale:0,transformOrigin:'50% 50%'});
+    gsap.set(target,{scale:.4,opacity:0,transformOrigin:'50% 50%'});
+    ST.create({trigger:host,start:'top 85%',once:true,onEnter:function(){
+      var tl=gsap.timeline({delay:.3,defaults:{ease:EASE}});
+      tl.to(imgs,{yPercent:0,opacity:1,duration:.7,stagger:.1},0);
+      tl.to(target,{scale:1,opacity:1,duration:.8,stagger:.1,ease:'back.out(1.6)'},.2);
+      tl.to(boxes,{scale:1,duration:.4,stagger:.15,ease:'back.out(2)'},.5);
+      tl.add(function(){gsap.set(imgs.concat(boxes,target),{clearProps:'transform,opacity'});});
+    }});
   }
   function revealGroup(els,trigger){
     els=els.filter(Boolean);if(!els.length)return;

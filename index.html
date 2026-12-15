@@ -206,7 +206,7 @@
     .journey-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:15px;border-top:1px solid var(--theme-risques-soft);color:var(--teal-dark);font-size:var(--fs-13);font-weight:820}
     .journey-criteria .journey-foot{color:var(--lane-formation)}
     .journey-foot span{font-size:var(--fs-19);line-height:1}
-    @media(max-width:760px){.journey-grid{grid-template-columns:1fr;gap:13px}.journey-card{min-height:0;padding:20px;gap:15px}.journey-copy strong{font-size:var(--fs-17)}.journey-foot{padding-top:12px}}
+    @media(max-width:760px){.journey-grid{grid-template-columns:minmax(0,1fr);gap:13px}.journey-card{min-height:0;padding:20px;gap:15px}.journey-copy strong{font-size:var(--fs-17)}.journey-foot{padding-top:12px}}
     @media(prefers-reduced-motion:reduce){.journey-card{transition:none}.journey-card:hover{transform:none}}
     /* Étape intermédiaire : choisir une thématique avant les réalisations. */
     .theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin:12px 0 26px}
@@ -287,7 +287,7 @@
     .journey-portfolio .journey-copy strong{font-size:var(--fs-h3)}
     .journey-portfolio .journey-foot{border-top:0;padding:0;margin-top:auto;color:inherit}
     .journey-portfolio .journey-foot>span:last-child{display:none}
-    @media(max-width:760px){.journey-grid{grid-template-columns:1fr}.journey-portfolio .journey-copy strong{font-size:var(--fs-23)}}
+    @media(max-width:760px){.journey-grid{grid-template-columns:minmax(0,1fr)}.journey-portfolio .journey-copy strong{font-size:var(--fs-23)}}
     .proof-figures{list-style:none;margin:8px 0 4px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
     .proof-figures a{display:flex;flex-direction:column;gap:5px;height:100%;padding:14px 15px;border:1px solid var(--rule-soft);border-radius:var(--radius);background:var(--surface);color:var(--theme-risques);text-decoration:none;box-shadow:var(--shadow);transition:border-color .15s ease,transform .15s ease}
     .proof-figures a:hover{border-color:var(--live)}
@@ -394,7 +394,7 @@
     .journey-copy strong{font-family:var(--serif);font-weight:600;font-size:var(--fs-h3);letter-spacing:-.01em;color:var(--ink)}
     .journey-copy>span{font-size:var(--fs-15);line-height:1.6;color:var(--slate)}
     .journey-foot{padding:0;border:0;color:var(--teal);font-size:var(--fs-14);font-weight:600;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--teal) 40%,transparent);text-underline-offset:4px;justify-content:flex-start}
-    @media(max-width:760px){.journey-grid{grid-template-columns:1fr;gap:22px}}
+    @media(max-width:760px){.journey-grid{grid-template-columns:minmax(0,1fr);gap:22px}}
     @media(max-width:480px){.hero-contact-mail{flex:1 1 100%;justify-content:center}.hero-contact-phone{padding:6px 0}.proof-figures{gap:20px 16px}}
     /* Vues secondaires : bordures fines, rayons discrets, sans ombre ni dégradé décoratif. */
     .project-card,.catalogue-button,.theme-card,.detail-panel,.skill-section,.education-card,.research-case,.kpi-framework,.kpi-axis,.metric,.prospects,.human-evidence,.what-it-means{box-shadow:none!important;border-radius:var(--radius)}
@@ -868,6 +868,8 @@
   </script>
 </head>
 <body>
+  <!-- Icônes : Lucide (lucide.dev), licence ISC, © Lucide Icons and Contributors. Décoratives : aria-hidden. -->
+  <svg class="vt-sprite" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute"><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol><symbol id="i-mail-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0z"/><path d="m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10"/></symbol><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol><symbol id="i-network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol><symbol id="i-users-round" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"/><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"/><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"/></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol><symbol id="i-briefcase-business" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol><symbol id="i-lightbulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol><symbol id="i-car-front" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/><path d="M7 14h.01"/><path d="M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2"/><path d="M19 18v2"/></symbol><symbol id="i-circle-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/></symbol><symbol id="i-list-checks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol></svg>
 <a href="#main" class="skip-to-content">Aller au contenu principal</a>
 <div class="layout">
   <main class="workspace" id="main" tabindex="-1">
@@ -887,16 +889,16 @@
           <p class="hero-desc">Je recherche dès le <strong>1er janvier 2027</strong> une opportunité en études, marketing des offres ou pilotage transverse en assurance. Mon expérience en sinistres, souscription et marketing m’a donné une vision transversale de l’assurance : j’ai appris à croiser indicateurs techniques, besoins sociétaires et réalités de terrain pour éclairer les décisions.</p>
         </div>
         <ul class="proof-figures" aria-label="Quelques résultats mesurés">
-          <li><a href="#projet-newsletter"><b>60&nbsp;%</b><span>d’ouverture pour ma newsletter de veille, diffusée à 200+ collaborateurs MAIF</span></a></li>
-          <li><a href="#projet-social"><b>300 → 4&nbsp;800</b><span>relations LinkedIn en 18 mois, grâce à une ligne éditoriale sur l’assurance</span></a></li>
-          <li><a href="#projet-auto"><b>≈&nbsp;10</b><span>interlocuteurs métiers croisés pour le diagnostic Auto-Mission</span></a></li>
-          <li><a href="#projet-smart"><b>2<sup>e</sup>&nbsp;/&nbsp;6</b><span>équipes au Challenge S.M.A.R.T., devant un jury de 10 membres</span></a></li>
+          <li><a href="#projet-newsletter"><span class="fig-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mail-open"/></svg></span><b>60&nbsp;%</b><span>d’ouverture pour ma newsletter de veille, diffusée à 200+ collaborateurs MAIF</span></a></li>
+          <li><a href="#projet-social"><span class="fig-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-network"/></svg></span><b>300 → 4&nbsp;800</b><span>relations LinkedIn en 18 mois, grâce à une ligne éditoriale sur l’assurance</span></a></li>
+          <li><a href="#projet-auto"><span class="fig-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-users-round"/></svg></span><b>≈&nbsp;10</b><span>interlocuteurs métiers croisés pour le diagnostic Auto-Mission</span></a></li>
+          <li><a href="#projet-smart"><span class="fig-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg></span><b>2<sup>e</sup>&nbsp;/&nbsp;6</b><span>équipes au Challenge S.M.A.R.T., devant un jury de 10 membres</span></a></li>
         </ul>
         <div class="hero-contact" aria-label="Disponibilité et contact">
-          <a href="mailto:victortravers79@gmail.com?subject=%C3%89change%20professionnel%20-%20Assurance" class="hero-contact-mail">Me proposer un échange</a>
+          <a href="mailto:victortravers79@gmail.com?subject=%C3%89change%20professionnel%20-%20Assurance" class="hero-contact-mail"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>Me proposer un échange</a>
           <button type="button" class="hero-contact-chat" data-open-chat aria-haspopup="dialog" aria-controls="aiPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v3"/><rect x="4" y="6" width="16" height="14" rx="4"/><path d="M2 12h2M20 12h2M9 16h6"/><circle cx="9" cy="11" r="1"/><circle cx="15" cy="11" r="1"/></svg>Poser une question au chatbot IA</button>
-          <a href="tel:+33669230303" class="hero-contact-phone">M’appeler</a>
-          <a href="cv-victor-travers.pdf" target="_blank" rel="noopener" class="hero-contact-phone">Télécharger mon CV</a>
+          <a href="tel:+33669230303" class="hero-contact-phone"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>M’appeler</a>
+          <a href="cv-victor-travers.pdf" target="_blank" rel="noopener" class="hero-contact-phone"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Télécharger mon CV</a>
         </div>
 
         <section class="timeline" id="parcours-professionnel" aria-labelledby="careerHeading" data-reveal="steps">
@@ -907,9 +909,9 @@
             <div class="timeline-grid">
               <div class="tl-cols" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
               <div class="tl-axis-line" aria-hidden="true"></div>
-              <div class="tl-band tl-band-formation" aria-hidden="true"><span>Formation</span></div><div class="tl-track tl-track-formation" aria-hidden="true"></div>
-              <div class="tl-band tl-band-pro" aria-hidden="true"><span>Expériences professionnelles</span></div><div class="tl-track tl-track-pro" aria-hidden="true"></div>
-              <div class="tl-band tl-band-perso" aria-hidden="true"><span>Projets et engagement</span></div><div class="tl-track tl-track-perso" aria-hidden="true"></div>
+              <div class="tl-band tl-band-formation" aria-hidden="true"><span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-graduation-cap"/></svg>Formation</span></div><div class="tl-track tl-track-formation" aria-hidden="true"></div>
+              <div class="tl-band tl-band-pro" aria-hidden="true"><span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-briefcase-business"/></svg>Expériences professionnelles</span></div><div class="tl-track tl-track-pro" aria-hidden="true"></div>
+              <div class="tl-band tl-band-perso" aria-hidden="true"><span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-lightbulb"/></svg>Projets et engagement</span></div><div class="tl-track tl-track-perso" aria-hidden="true"></div>
               <ol class="tl-periods">
                 <li class="tl-period" style="--c:1"><h3 class="tl-when">2016–2018</h3><ul class="tl-steps">
                   <li class="tl-item tl-formation" style="--s:1;--e:2"><span class="tl-kind">Formation</span><span class="tl-dates">2016–2018</span><strong>DUT GEA</strong><span class="tl-place">IUT de Niort</span><span class="tl-desc">Gestion des entreprises : comptabilité, économie, marketing et droit des affaires.</span></li>
@@ -945,7 +947,7 @@
         </section>
 
         <article class="featured-study" aria-labelledby="featuredStudyHeading" data-reveal>
-          <p class="featured-kicker">Mission-conseil pour la MAIF, 2026</p>
+          <p class="featured-kicker"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-car-front"/></svg>Mission-conseil pour la MAIF, 2026</p>
           <h2 id="featuredStudyHeading">Comment piloter la performance d’une offre d’assurance ?</h2>
           <p>Sur le contrat Auto-Mission, j’ai rapproché rentabilité, sinistralité, portefeuille et retours des métiers. J’ai formulé des recommandations et conçu des KPI, repris par le chargé de marketing mobilité pour construire le futur dispositif de pilotage du contrat.</p>
           <a class="btn btn-primary" href="#projet-auto">Lire l’étude de cas Auto-Mission</a>
@@ -956,15 +958,18 @@
           <p>Je suis diplômé en <strong>marketing et droit des assurances</strong>, avec deux années au marketing des offres de la MAIF. Je souhaite mobiliser ce double regard dans des missions d’analyse de performance, de marketing des offres, d’études ou de pilotage transverse en assurance, sans renoncer à ma compétence juridique.</p>
           <p>Mon parcours m’a conduit de la <strong>gestion des sinistres</strong> à la <strong>souscription</strong>, puis au <strong>marketing des offres</strong>, avec également une expérience en assurance de personnes. J’y ai appris à regarder les sujets sous plusieurs angles : les garanties, la réglementation, les réalités opérationnelles et les attentes des assurés.</p>
           <details class="about-more"><summary>En savoir plus sur mon parcours et ma méthode</summary><p>Un échange avec un assuré confronté à un moment difficile m’a particulièrement marqué. Il m’a rappelé qu’au-delà des garanties, l’assurance doit être compréhensible et utile lorsqu’on en a besoin. Cette conviction nourrit mon intérêt pour les parcours clients.</p><p>En parallèle, j’ai construit des projets de veille stratégique, de production de contenus et d’automatisation. J’aime <strong>analyser un sujet, confronter les points de vue et transformer les constats en pistes d’amélioration</strong>.</p><p>Ce site vous laisse partir de vos critères de recrutement. Vous découvrirez des réalisations documentées et, pour chacune, ce qu’elles peuvent vous apprendre sur ma façon de travailler.</p><p>Je recherche un environnement où la qualité de l’analyse, la coopération entre métiers et la compréhension des contraintes techniques permettent de prendre de meilleures décisions. Je préfère distinguer clairement les résultats obtenus des recommandations formulées ou des pistes encore à approfondir.</p></details>
+          <figure class="about-photo"><img src="assets/challenge-smart-action.webp" alt="Victor Travers en pleine réflexion pendant le Challenge S.M.A.R.T. de France Assureurs" width="1000" height="667" loading="lazy" decoding="async"></figure>
         </section>
 
         <nav class="journey-grid" aria-label="Explorer le portfolio" data-reveal>
           <a class="journey-card" href="#realisations" data-view-target="catalogue">
+            <span class="journey-art journey-art-themes" aria-hidden="true"><img src="assets/themes/marketing.svg" alt="" width="800" height="260" loading="lazy" decoding="async"><img src="assets/themes/risques.svg" alt="" width="800" height="260" loading="lazy" decoding="async"><img src="assets/themes/droit.svg" alt="" width="800" height="260" loading="lazy" decoding="async"><img src="assets/themes/innovation.svg" alt="" width="800" height="260" loading="lazy" decoding="async"></span>
             <span class="journey-copy"><strong>Parcourir les 14 réalisations</strong>
               <span>Classées en quatre thématiques : marketing et études, souscription et sinistres, droit des assurances, innovation et engagement.</span></span>
             <span class="journey-foot">Choisir une thématique</span>
           </a>
           <a class="journey-card" href="#selectionArea" data-view-target="criteria">
+            <span class="journey-art journey-art-skills" aria-hidden="true"><svg class="journey-skills" viewBox="0 0 320 132" aria-hidden="true" focusable="false"><rect class="js-panel" x="1" y="1" width="318" height="130" rx="14"/><rect class="js-box is-on" x="22" y="20" width="22" height="22" rx="6"/><path class="js-tick" d="M27 31 l4.5 4.5 l8 -9"/><rect class="js-bar" x="58" y="27" width="130" height="8" rx="4"/><rect class="js-box" x="22" y="54" width="22" height="22" rx="6"/><rect class="js-bar" x="58" y="61" width="150" height="8" rx="4"/><rect class="js-box is-on" x="22" y="88" width="22" height="22" rx="6"/><path class="js-tick" d="M27 99 l4.5 4.5 l8 -9"/><rect class="js-bar" x="58" y="95" width="110" height="8" rx="4"/><circle class="js-target" cx="272" cy="66" r="32"/><circle class="js-target" cx="272" cy="66" r="20"/><circle class="js-target-core" cx="272" cy="66" r="8"/></svg></span>
             <span class="journey-copy"><strong>Partir des compétences de votre poste</strong>
               <span>Cochez les compétences recherchées : je vous montre les trois réalisations qui les illustrent le mieux.</span></span>
             <span class="journey-foot">Choisir les compétences</span>
@@ -1018,8 +1023,8 @@
         <div class="contact-text">
         <h2 id="contactHeading">Parlons de votre besoin</h2>
         <p>Si une expérience fait écho à votre poste, je serais heureux d’en parler et de vous expliquer comment je pourrais contribuer à votre équipe.</p>
-        <div class="contact-actions"><a class="btn btn-primary" href="mailto:victortravers79@gmail.com?subject=%C3%89change%20professionnel%20-%20Victor%20Travers">M’écrire</a><a class="btn btn-secondary" href="tel:+33669230303">M’appeler</a><a class="btn-link" href="https://www.linkedin.com/in/victor-travers" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
-        <p class="contact-direct"><a href="mailto:victortravers79@gmail.com">victortravers79@gmail.com</a><a href="tel:+33669230303">06 69 23 03 03</a></p>
+        <div class="contact-actions"><a class="btn btn-primary" href="mailto:victortravers79@gmail.com?subject=%C3%89change%20professionnel%20-%20Victor%20Travers"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>M’écrire</a><a class="btn btn-secondary" href="tel:+33669230303"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>M’appeler</a><a class="btn-link" href="https://www.linkedin.com/in/victor-travers" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-circle-user"/></svg>LinkedIn ↗</a></div>
+        <p class="contact-direct"><a href="mailto:victortravers79@gmail.com"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>victortravers79@gmail.com</a><a href="tel:+33669230303"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>06 69 23 03 03</a></p>
         </div>
         <div class="contact-figure" id="contactFigure" aria-hidden="true"></div>
         <img class="contact-photo" src="assets/portrait-contact.webp" alt="Victor Travers, souriant, en veste marron et polo rose" width="650" height="975" loading="lazy" decoding="async">

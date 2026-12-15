@@ -212,3 +212,49 @@ body::before{
   .topnav,.proof-figures a,.journey-card,.tl-item{transition:none}
   .topnav.is-hidden{translate:none}
 }
+
+/* ---------- Images et icônes (V20) ----------
+   Icônes Lucide (licence ISC) en sprite dans index.html, toutes décoratives (aria-hidden) : elles doublent un libellé, jamais ne le remplacent. */
+.ico{width:1.15em;height:1.15em;flex:none}
+/* Chiffres clés : un pictogramme corail au-dessus de chaque chiffre */
+.fig-ico{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--amber) 14%,transparent);color:var(--amber);transition:background var(--dur-mid) var(--ease-out),color var(--dur-mid) var(--ease-out)}
+.fig-ico .ico{width:22px;height:22px}
+.proof-figures a:hover .fig-ico{background:var(--amber);color:var(--on-ink)}
+/* Boutons et liens de contact */
+.hero-contact-mail .ico{width:20px;height:20px}
+.hero-contact-phone,.btn-link,.contact-direct a{gap:8px}
+.contact-actions .btn-link{white-space:nowrap}
+.contact-direct a{display:inline-flex;align-items:center}
+.contact-direct .ico{color:var(--amber)}
+/* Frise : un pictogramme par bande */
+.tl-band span{gap:7px;align-items:center}
+.tl-band .ico{width:16px;height:16px}
+/* Étude de cas */
+.featured-kicker{display:flex;align-items:center;gap:10px}
+.featured-kicker .ico{width:22px;height:22px}
+/* Ce que je peux apporter : une vraie photo, cadre corail décalé */
+.about-photo{display:none}
+@media(min-width:901px){
+  .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.78fr);column-gap:clamp(40px,5vw,80px);align-items:start}
+  .about>*:not(.about-photo){grid-column:1}
+  .about-photo{display:block;grid-column:2;grid-row:1/span 5;margin:8px 0 0;position:relative}
+}
+@media(max-width:900px){.about-photo{display:block;margin:32px 0 0;position:relative}}
+.about-photo::before{content:"";position:absolute;inset:18px 18px -18px -18px;border:2px solid var(--amber);border-radius:calc(var(--radius) * 1.5);z-index:0}
+.about-photo img{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:28% 40%;border-radius:calc(var(--radius) * 1.5)}
+@media(max-width:900px){.about-photo img{aspect-ratio:16/11}.about-photo::before{inset:12px 10px -12px -10px}}
+/* Cartes d'entrée : une illustration en tête de carte */
+.journey-art{display:block;margin:-28px -28px 6px;height:164px;overflow:hidden;border-top-left-radius:inherit;border-top-right-radius:inherit;border-bottom:1px solid var(--rule)}
+.journey-art-themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:2px;background:var(--rule)}
+.journey-art-themes img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transition:transform .6s var(--ease-out)}
+.journey-art-skills{display:grid;place-items:center;background:radial-gradient(260px 140px at 80% 50%,color-mix(in srgb,var(--amber) 16%,transparent),transparent 70%),var(--surface-2)}
+.journey-skills{width:min(86%,320px);height:auto}
+.js-panel{fill:var(--surface);stroke:var(--rule-strong)}
+.js-box{fill:none;stroke:var(--rule-strong);stroke-width:2}
+.js-box.is-on{fill:var(--amber);stroke:var(--amber)}
+.js-tick{fill:none;stroke:var(--on-ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.js-bar{fill:var(--rule-strong)}
+.js-target{fill:none;stroke:var(--amber);stroke-width:2}
+.js-target-core{fill:var(--amber)}
+@media(hover:hover) and (pointer:fine){.motion .journey-card:hover .journey-art-themes img{transform:scale(1.05)}}
+@media(max-width:760px){.journey-art{height:120px}}

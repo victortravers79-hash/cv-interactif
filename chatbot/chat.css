@@ -11,39 +11,39 @@
 .ai-launch-icon{display:grid;place-items:center;flex:none;padding-left:8px;color:var(--on-ink)}
 .ai-launch-svg{width:21px;height:21px}
 .ai-launch-copy{display:flex;flex-direction:column;min-width:0}
-.ai-launch-copy strong{font-size:var(--fs-15);font-weight:600;line-height:1.2}
+.ai-launch-copy strong{font-size:var(--fs-16);font-weight:600;line-height:1.2}
 .ai-launch-copy small{display:none}
 .ai-launcher.is-open{opacity:0;pointer-events:none}
 
 /* Fenêtre de dialogue. */
 .ai-panel{position:fixed;right:20px;bottom:84px;z-index:100;display:flex;flex-direction:column;width:min(410px,100% - 24px);height:min(625px,calc(100dvh - 150px));overflow:hidden;background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:0 8px 16px color-mix(in srgb,var(--ink) 18%,transparent)}
 .ai-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px 14px;background:var(--ink);color:var(--on-ink)}
-.ai-title{margin:0;font-family:var(--sans);font-size:var(--fs-15);font-weight:600;line-height:1.4;letter-spacing:0}
-.ai-head small{display:block;margin-top:3px;font-size:var(--fs-13);line-height:1.45;color:color-mix(in srgb,var(--on-ink) 85%,var(--ink))}
+.ai-title{margin:0;font-family:var(--sans);font-size:var(--fs-16);font-weight:600;line-height:1.4;letter-spacing:0}
+.ai-head small{display:block;margin-top:3px;font-size:var(--fs-14);line-height:1.45;color:color-mix(in srgb,var(--on-ink) 85%,var(--ink))}
 .ai-close{flex:0 0 36px;width:36px;height:36px;border:0;border-radius:var(--radius);background:color-mix(in srgb,var(--on-ink) 14%,transparent);color:var(--on-ink);font-size:var(--fs-19);cursor:pointer;transition:background-color var(--dur-fast) var(--ease-out)}
 .ai-close:hover{background:color-mix(in srgb,var(--on-ink) 24%,transparent)}
 .ai-close:focus-visible{outline:3px solid var(--on-ink);outline-offset:-3px}
-.ai-modes{padding:10px 16px;border-bottom:1px solid var(--rule-soft);background:var(--tint-ink);color:var(--slate);font-size:var(--fs-13);line-height:1.45}
+.ai-modes{padding:10px 16px;border-bottom:1px solid var(--rule-soft);background:var(--tint-ink);color:var(--slate);font-size:var(--fs-14);line-height:1.45}
 .ai-thread{flex:1;display:flex;flex-direction:column;gap:12px;padding:18px;overflow:auto;overscroll-behavior:contain}
-.ai-bubble{align-self:flex-start;max-width:95%;padding:12px 14px;border-radius:var(--radius) var(--radius) var(--radius) var(--radius-s);background:var(--tint-ink);color:var(--ink-2);font-size:var(--fs-14);line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.ai-bubble{align-self:flex-start;max-width:95%;padding:12px 14px;border-radius:var(--radius) var(--radius) var(--radius) var(--radius-s);background:var(--tint-ink);color:var(--ink-2);font-size:var(--fs-15);line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
 .ai-bubble.me{align-self:flex-end;border-radius:var(--radius) var(--radius) var(--radius-s) var(--radius);background:var(--tint);color:var(--teal-dark)}
 .ai-bubble.error{background:var(--error-soft);color:var(--error)}
-.ai-sources{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);font-size:var(--fs-13);white-space:normal}
+.ai-sources{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);font-size:var(--fs-14);white-space:normal}
 .ai-sources strong{font-weight:600;color:var(--ink-2)}
 .ai-sources a{color:var(--teal);line-height:1.45;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .ai-sources a:hover{color:var(--teal-dark)}
 .ai-sources a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .ai-suggestions{display:flex;flex-wrap:wrap;gap:8px;padding:4px 16px 12px}
-.ai-suggestions button{padding:8px 10px;border:1px solid var(--rule);border-radius:var(--radius);background:var(--surface);color:var(--ink-2);font-size:var(--fs-13);line-height:1.35;text-align:left;cursor:pointer;transition:border-color var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out)}
+.ai-suggestions button{padding:8px 10px;border:1px solid var(--rule);border-radius:var(--radius);background:var(--surface);color:var(--ink-2);font-size:var(--fs-14);line-height:1.35;text-align:left;cursor:pointer;transition:border-color var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out)}
 .ai-suggestions button:hover{border-color:var(--teal);background:var(--tint)}
 .ai-form{display:flex;align-items:end;gap:8px;padding:12px;border-top:1px solid var(--rule-soft)}
-.ai-input{flex:1;min-width:0;height:60px;max-height:100px;padding:11px;border:1px solid var(--rule-strong);border-radius:var(--radius);background:var(--surface);color:var(--ink);font-family:inherit;font-size:var(--fs-14);line-height:1.4;resize:none;caret-color:var(--teal)}
+.ai-input{flex:1;min-width:0;height:60px;max-height:100px;padding:11px;border:1px solid var(--rule-strong);border-radius:var(--radius);background:var(--surface);color:var(--ink);font-family:inherit;font-size:var(--fs-15);line-height:1.4;resize:none;caret-color:var(--teal)}
 .ai-input:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
-.ai-send{align-self:center;height:44px;padding:0 16px;border:0;border-radius:var(--radius);background:var(--ink);color:var(--on-ink);font-size:var(--fs-13);font-weight:600;cursor:pointer;transition:background-color var(--dur-fast) var(--ease-out)}
+.ai-send{align-self:center;height:44px;padding:0 16px;border:0;border-radius:var(--radius);background:var(--ink);color:var(--on-ink);font-size:var(--fs-14);font-weight:600;cursor:pointer;transition:background-color var(--dur-fast) var(--ease-out)}
 .ai-send:hover:not(:disabled){background:var(--teal)}
 .ai-send:disabled{background:var(--rule-soft);color:var(--slate);cursor:not-allowed}
-.ai-foot{padding:0 13px 10px;background:var(--surface);color:var(--muted);font-size:var(--fs-12);line-height:1.5}
-.ai-foot button{padding:0 4px 0 0;border:0;background:none;color:var(--teal-dark);font-size:var(--fs-12);text-decoration:underline;cursor:pointer}
+.ai-foot{padding:0 13px 10px;background:var(--surface);color:var(--muted);font-size:var(--fs-13);line-height:1.5}
+.ai-foot button{padding:0 4px 0 0;border:0;background:none;color:var(--teal-dark);font-size:var(--fs-13);text-decoration:underline;cursor:pointer}
 @keyframes ai-dot{0%,80%,100%{opacity:.3;translate:0 0}40%{opacity:1;translate:0 -3px}}
 .ai-typing{display:inline-flex;align-items:center;gap:5px;padding:14px 16px}
 .ai-typing span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:ai-dot 1s ease-in-out infinite}
@@ -56,14 +56,14 @@
 @starting-style{.ai-panel{opacity:0;translate:0 8px;scale:.98}}
 
 /* Bouton du chatbot placé dans le haut de page. */
-.hero-contact-chat{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:11px 20px 11px 16px;border:1px solid var(--rule-strong);border-radius:var(--radius);background:var(--surface);color:var(--ink);font:inherit;font-size:var(--fs-14);font-weight:600;cursor:pointer}
+.hero-contact-chat{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:11px 20px 11px 16px;border:1px solid var(--rule-strong);border-radius:var(--radius);background:var(--surface);color:var(--ink);font:inherit;font-size:var(--fs-15);font-weight:600;cursor:pointer}
 .hero-contact-chat svg{flex:0 0 20px;width:20px;height:20px;color:var(--teal)}
 .hero-contact-chat:hover{border-color:var(--teal);color:var(--teal)}
 .hero-contact-chat:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 /* Téléphone : une icône ronde qui s'efface pendant la lecture et revient quand on remonte. */
-@media(max-width:930px){.ai-input{font-size:var(--fs-16)}}
+@media(max-width:930px){.ai-input{font-size:var(--fs-17)}}
 @media(max-width:760px){
   .ai-launcher{right:14px;bottom:14px;justify-content:center;width:56px;height:56px;min-height:0;padding:0;transition:translate 240ms var(--ease-out),opacity 200ms ease,background-color var(--dur-fast) var(--ease-out)}
   .ai-launch-copy{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

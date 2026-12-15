@@ -240,6 +240,7 @@
     nodes.forEach(function(node){
       var text=node.nodeValue,re=/\d{1,3}(?: \d{3})+|\d+/g,m,last=0,frag=document.createDocumentFragment(),found=false;
       while((m=re.exec(text))){
+        if(/^(19|20)\d\d$/.test(m[0]))continue; // une année ne « compte » pas
         found=true;frag.append(text.slice(last,m.index));
         var span=document.createElement('span'),target=parseInt(m[0].replace(/ /g,''),10),grouped=m[0].indexOf(' ')>-1;
         span.textContent=format(0,grouped);frag.append(span);jobs.push({span:span,target:target,grouped:grouped});

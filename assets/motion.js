@@ -47,7 +47,7 @@
   // Grand écran : la frise défile à l'horizontale et l'étude de cas se raconte en écrans, sections épinglées.
   mm.add(DESKTOP,function(){
     var undo=[];
-    guard(function(){undo.push(timelinePin(),featuredPinned());});
+    guard(function(){undo.push(timelinePin(),featuredStory());});
     return function(){undo.forEach(function(f){f&&f();});};
   });
   mm.add(NARROW,function(){guard(featuredSimple);});
@@ -217,7 +217,8 @@
         trigger:section,
         // Le bloc « flèches + frise » s'arrête centré dans l'écran ; le titre de section a déjà défilé au-dessus.
         start:function(){return 'top+='+Math.round(offsetTop()-Math.max(12,(window.innerHeight-blockHeight())/2))+' top';},
-        end:function(){return '+='+Math.round(max()*0.85);},
+        // Moitié de la largeur à parcourir : la frise avance deux fois plus vite que la page, elle ne retient pas le lecteur trop longtemps.
+        end:function(){return '+='+Math.round(max()*0.5);},
         pin:true,anticipatePin:1,invalidateOnRefresh:true,
         onToggle:function(self){
           pinBusy=self.isActive;
@@ -270,8 +271,8 @@
     return function(){ac.abort();clearTimeout(syncing);clearTimeout(resizeT);if(scrollTween)scrollTween.kill();destroy();};
   }
 
-  /* ---------- 5. Étude de cas : racontée en écrans successifs ---------- */
-  function featuredPinned(){
+  /* ---------- 5. Étude de cas : elle se compose à l'arrivée à l'écran ---------- */
+  function featuredStory(){
     var art=$('.featured-study'),h=$('#featuredStudyHeading');if(!art||!h||!Split)return featuredSimple();
     var kicker=$('.featured-kicker',art),rest=$$('p:not(.featured-kicker),.btn',art);
     var split=Split.create(h,{type:'words',wordsClass:'vt-word'});
@@ -280,16 +281,17 @@
     gsap.set(split.words,{opacity:.16});
     gsap.set(rest,{opacity:0,y:30});
     if(kicker)gsap.set(kicker,{opacity:0,x:-20});
-    var tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:art,start:'center center',end:'+=130%',pin:true,scrub:.6,anticipatePin:1}});
-    if(kicker)tl.to(kicker,{opacity:1,x:0,duration:.6});
-    tl.to(split.words,{opacity:1,duration:.5,stagger:.35},'>-.1');
-    tl.to(rest[0],{opacity:1,y:0,duration:1});
-    tl.to(rest.slice(1),{opacity:1,y:0,duration:.8},'>-.2');
+    // Animation jouée une fois, en 1,5 s environ, dès que l'étude arrive à l'écran : pas d'épinglage, rien à « faire défiler » pour lire.
+    var tl=gsap.timeline({paused:true,defaults:{ease:'power2.out'}});
+    if(kicker)tl.to(kicker,{opacity:1,x:0,duration:.4});
+    tl.to(split.words,{opacity:1,duration:.35,stagger:.05},'>-.2');
+    tl.to(rest[0],{opacity:1,y:0,duration:.5},'>-.25');
+    tl.to(rest.slice(1),{opacity:1,y:0,duration:.45},'>-.25');
     // En parallèle, à droite : un tableau de bord se construit (barres, puis courbe des KPI).
-    tl.from(chart.bars,{scaleY:0,transformOrigin:'50% 100%',duration:.9,stagger:.18,ease:'power2.out'},.4);
-    tl.to(chart.line,{strokeDashoffset:0,duration:1.6,ease:'none'},'<.6');
-    tl.from(chart.dots,{scale:0,transformOrigin:'50% 50%',duration:.3,stagger:.15},'<.3');
-    tl.to({},{duration:.6});
+    tl.from(chart.bars,{scaleY:0,transformOrigin:'50% 100%',duration:.6,stagger:.08},.2);
+    tl.to(chart.line,{strokeDashoffset:0,duration:1,ease:'power1.inOut'},'<.3');
+    tl.from(chart.dots,{scale:0,transformOrigin:'50% 50%',duration:.25,stagger:.06},'<.3');
+    ST.create({trigger:art,start:'top 80%',once:true,onEnter:function(){tl.play();}});
     return function(){split.revert();chart.svg.remove();};
   }
   // Tableau de bord décoratif de l'étude de cas (aria-hidden, aucun texte).

@@ -96,6 +96,68 @@ PERSON = {
 
 esc = lambda s: html.escape(str(s), quote=True)
 
+# --- Habillage « dossier numérique » (icônes Lucide de assets/icones.svg, en-tête de dossier, bouclier) ---
+# Éléments décoratifs uniquement (aria-hidden) : aucun texte n'est ajouté ni modifié.
+PROJ_ICONS = {
+    "studies": "scan-search", "portfolio": "chart-spline", "auto": "gauge", "newsletter": "newspaper",
+    "social": "network", "underwriting": "file-pen-line", "claims_mapa": "heart-pulse", "claims_groupama": "car-front",
+    "claims_life": "heart-handshake", "memoire": "landmark", "regulation": "scale", "automation": "bot",
+    "smart": "trophy", "rotaract": "hand-heart",
+}
+H2_ICONS = {
+    "Contexte": "compass", "Ma méthode de travail": "route", "Ce que j’ai produit": "folder-check",
+    "Résultat et portée réelle": "target", "Ce que cette expérience montre de ma façon de travailler": "user-round-check",
+    "Ce que vous pouvez évaluer": "clipboard-check", "Ce que mon diagnostic a mis en évidence": "search-check",
+    "Le dispositif de pilotage conçu": "layout-dashboard", "Problématique, constats et pistes d’amélioration": "lightbulb",
+}
+BTN_ICONS = {"mailto:": "mail", "#projet": "panels-top-left", ".pdf": "file-down", "#realisations": "panels-top-left"}
+SHIELD = ('<svg class="dossier-shield" aria-hidden="true" focusable="false" viewBox="0 0 240 280" fill="none">'
+          '<path class="ds-outline" d="M120 14 C150 34 186 44 222 44 V128 C222 196 178 240 120 266 C62 240 18 196 18 128 V44 C54 44 90 34 120 14Z"/>'
+          '<path class="ds-inner" d="M120 40 C144 55 172 63 198 64 V128 C198 182 164 216 120 238 C76 216 42 182 42 128 V64 C68 63 96 55 120 40Z"/>'
+          '<g class="ds-net"><path d="M70 100 L110 86 L160 104 L182 140 M110 86 L120 140 L160 104 M70 100 L82 150 L120 140 L150 182 M82 150 L120 200 L150 182 L182 140"/></g>'
+          '<g class="ds-nodes"><circle cx="70" cy="100" r="4"/><circle cx="110" cy="86" r="4"/><circle cx="160" cy="104" r="4"/>'
+          '<circle cx="182" cy="140" r="4"/><circle cx="82" cy="150" r="4"/><circle class="ds-core" cx="120" cy="140" r="7"/>'
+          '<circle cx="150" cy="182" r="4"/><circle cx="120" cy="200" r="4"/></g></svg>')
+HEAD_STAGE = ("<script>(function(d){if(window.matchMedia&&!matchMedia('(prefers-reduced-motion: reduce)').matches){"
+              "d.classList.add('motion','stage');setTimeout(function(){d.classList.remove('stage')},2500)}})(document.documentElement);</script>")
+
+
+def page_scripts(up):
+    return "".join(f'\n<script src="{up}assets/vendor/gsap/{f}" defer></script>' for f in ["gsap.min.js", "ScrollTrigger.min.js", "SplitText.min.js"]) + \
+        f'\n<script src="{up}assets/dossier.js" defer></script>\n'
+
+
+def ico(name, up, cls="ico"):
+    return f'<svg class="{cls}" aria-hidden="true" focusable="false"><use href="{up}assets/icones.svg#i-{name}"/></svg>'
+
+
+def decorate_buttons(s, up):
+    def btn(m):
+        for k, i in BTN_ICONS.items():
+            if k in m.group(2):
+                return m.group(1) + ico(i, up)
+        return m.group(1)
+    return re.sub(r'(<a class="btn(?: primary)?" href="([^"]*)"[^>]*>)', btn, s)
+
+
+def decorate_proof(s, pid, number, slug_to_id):
+    up = "../../"
+    s = s.replace('<p class="tag">', f'<div class="dossier-head" aria-hidden="true"><span class="dossier-ico">{ico(PROJ_ICONS[pid], up)}</span>'
+                  f'<span class="dossier-ref">N° {number:02d} / 14</span><span class="dossier-line"></span></div>{SHIELD}<p class="tag">', 1)
+    for t, i in H2_ICONS.items():
+        s = s.replace(f"<h2>{t}</h2>", f'<h2>{ico(i, up, "h-ico")}{t}</h2>')
+    s = s.replace('<section class="more"><h2>', '<section class="more"><h2>' + ico("layers", up, "h-ico"))
+    s = s.replace('<ol class="steps">', '<ol class="steps" role="list">').replace('<ul class="traits">', '<ul class="traits" role="list">')
+    s = decorate_buttons(s, up)
+    return re.sub(r'<li><a href="\.\./([a-z-]+)/">', lambda m: f'<li><span class="more-ico" aria-hidden="true">{ico(PROJ_ICONS[slug_to_id[m.group(1)]], up)}</span><a href="../{m.group(1)}/">', s)
+
+
+def decorate_hub(s, slug_to_id):
+    up = "../"
+    s = re.sub(r'<li><a href="([a-z-]+)/">', lambda m: f'<li><a href="{m.group(1)}/"><span class="card-ico" aria-hidden="true">{ico(PROJ_ICONS[slug_to_id[m.group(1)]], up)}</span>', s)
+    s = s.replace('<ul class="cards">', '<ul class="cards" role="list">')
+    return decorate_buttons(s, up)
+
 
 def load_source():
     text = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -126,6 +188,7 @@ def short_description(text, limit=158):
 def head(title, description, canonical, depth, og_type="article", jsonld=None):
     up = "../" * depth
     ld = f'\n  <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
+    HEAD_STAGE_ = HEAD_STAGE
     return f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -149,10 +212,13 @@ def head(title, description, canonical, depth, og_type="article", jsonld=None):
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
-  <link rel="preload" href="{up}assets/fonts/ibm-plex-serif-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{up}assets/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{up}assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{up}assets/commun.css">
-  <link rel="stylesheet" href="{up}realisations/style.css">{ld}
+  <link rel="stylesheet" href="{up}realisations/style.css">
+  <link rel="stylesheet" href="{up}assets/salle.css">
+  <link rel="stylesheet" href="{up}assets/dossier.css">
+  {HEAD_STAGE_}{ld}
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -169,7 +235,7 @@ FOOT = """  <footer class="foot">
     <p><strong>Victor Travers</strong>, analyse de performance et marketing des offres en assurance. Niort, disponible à partir de janvier 2027.</p>
     <p><a href="mailto:{mail}">{mail}</a> · <a href="{linkedin}" rel="noopener">LinkedIn</a> · <a href="{up}cv-victor-travers.pdf">CV PDF</a></p>
   </footer>
-</body>
+{scripts}</body>
 </html>
 """
 
@@ -244,8 +310,9 @@ def proof_page(p, proofs, groups):
              + "".join(f'<li><a href="../{SLUGS[x["id"]]}/">{esc(x["title"])}</a><span>{esc(x["contextLabel"])}</span></li>' for x in related[:4])
              + '</ul><p><a href="../">Voir les 14 réalisations</a></p></section>\n')
     b.append("  </main>\n")
-    b.append(FOOT.format(mail=MAIL, linkedin=LINKEDIN, up="../../"))
-    return "".join(b)
+    b.append(FOOT.format(mail=MAIL, linkedin=LINKEDIN, up="../../", scripts=page_scripts("../../")))
+    order = [i for g in groups for i in g["ids"]]
+    return decorate_proof("".join(b), pid, order.index(pid) + 1, {v: k for k, v in SLUGS.items()})
 
 
 def hub_page(proofs, groups):
@@ -275,8 +342,8 @@ def hub_page(proofs, groups):
         b.append("</ul></section>\n")
     b.append('    <div class="actions"><a class="btn primary" href="mailto:' + MAIL + '?subject=%C3%89change%20professionnel%20-%20Victor%20Travers">Me proposer un échange</a><a class="btn" href="../#realisations">Explorer le portfolio interactif</a></div>\n')
     b.append("  </main>\n")
-    b.append(FOOT.format(mail=MAIL, linkedin=LINKEDIN, up="../"))
-    return "".join(b)
+    b.append(FOOT.format(mail=MAIL, linkedin=LINKEDIN, up="../", scripts=page_scripts("../")))
+    return decorate_hub("".join(b), {v: k for k, v in SLUGS.items()})
 
 
 def sitemap(proofs):

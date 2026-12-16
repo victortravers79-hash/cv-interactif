@@ -61,6 +61,22 @@ SEO_TITLES = {
     "rotaract": "Engagement associatif au Rotaract Niort",
 }
 
+# Organisations citées dans le portfolio, avec leur site officiel : elles relient le profil à des entités connues.
+ORGS = {
+    "MAIF": {"@type": "Organization", "@id": BASE + "#org-maif", "name": "MAIF", "url": "https://www.maif.fr/"},
+    "MAIF VIE": {"@type": "Organization", "@id": BASE + "#org-maif-vie", "name": "MAIF VIE", "parentOrganization": {"@id": BASE + "#org-maif"}},
+    "Groupama": {"@type": "Organization", "@id": BASE + "#org-groupama", "name": "Groupama", "url": "https://www.groupama.fr/"},
+    "MAPA": {"@type": "Organization", "@id": BASE + "#org-mapa", "name": "MAPA", "url": "https://www.mapa-assurances.fr/"},
+    "France Assureurs": {"@type": "Organization", "@id": BASE + "#org-france-assureurs", "name": "France Assureurs", "url": "https://www.franceassureurs.fr/"},
+    "Rotaract Niort": {"@type": "Organization", "@id": BASE + "#org-rotaract-niort", "name": "Rotaract Niort"},
+}
+UNIV = {"@type": "CollegeOrUniversity", "@id": BASE + "#org-univ-poitiers", "name": "Université de Poitiers (Pôle universitaire de Niort)", "url": "https://www.univ-poitiers.fr/"}
+IUT = {"@type": "CollegeOrUniversity", "@id": BASE + "#org-iut-niort", "name": "IUT de Niort", "parentOrganization": {"@id": BASE + "#org-univ-poitiers"}}
+IFPASS = {"@type": "EducationalOrganization", "@id": BASE + "#org-ifpass", "name": "IFPASS", "url": "https://www.ifpass.fr/"}
+ICD = {"@type": "EducationalOrganization", "@id": BASE + "#org-icd", "name": "ICD Business School"}
+ref = lambda o: {"@id": o["@id"]}
+CV_URL = BASE + "cv-victor-travers.pdf"
+
 PERSON = {
     "@type": "Person",
     "@id": BASE + "#person",
@@ -70,7 +86,9 @@ PERSON = {
     "jobTitle": "Analyse de performance et marketing des offres en assurance",
     "description": "Diplômé en droit des assurances (Master) et en marketing et relation client en assurance (titre RNCP Bac+5), avec deux ans au marketing des offres IARD de la MAIF. Disponible à partir de janvier 2027.",
     "url": BASE,
-    "image": BASE + "assets/portrait-accueil.webp",
+    "mainEntityOfPage": {"@id": BASE + "#profile"},
+    "image": {"@type": "ImageObject", "url": BASE + "assets/portrait-accueil.webp", "width": 850, "height": 567, "caption": "Portrait de Victor Travers"},
+    "email": "mailto:" + MAIL,
     "sameAs": [LINKEDIN],
     "homeLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Niort", "postalCode": "79000", "addressCountry": "FR"}},
     "knowsLanguage": "fr",
@@ -80,19 +98,35 @@ PERSON = {
         "Droit des assurances", "Souscription IARD", "Gestion des sinistres",
         "Assurance de personnes", "Veille stratégique", "Marketing de contenu", "Automatisation avec l'IA",
     ],
-    "alumniOf": [
-        {"@type": "CollegeOrUniversity", "name": "Université de Poitiers (Pôle universitaire de Niort)"},
-        {"@type": "CollegeOrUniversity", "name": "IUT de Niort"},
-        {"@type": "EducationalOrganization", "name": "IFPASS"},
-        {"@type": "EducationalOrganization", "name": "ICD Business School"},
-    ],
+    # Établissements de formation, puis entreprises du parcours (alternances et CDD décrits sur le site).
+    "alumniOf": [ref(UNIV), ref(IUT), ref(IFPASS), ref(ICD), ref(ORGS["MAIF"]), ref(ORGS["MAIF VIE"]), ref(ORGS["Groupama"]), ref(ORGS["MAPA"])],
     "hasCredential": [
-        {"@type": "EducationalOccupationalCredential", "name": "Titre RNCP Bac+5 Management du marketing et de la relation client en assurance", "credentialCategory": "Titre RNCP niveau 7"},
-        {"@type": "EducationalOccupationalCredential", "name": "Master de droit des assurances", "credentialCategory": "Master"},
-        {"@type": "EducationalOccupationalCredential", "name": "Licence de droit des assurances", "credentialCategory": "Licence"},
-        {"@type": "EducationalOccupationalCredential", "name": "DUT Gestion des entreprises et des administrations", "credentialCategory": "DUT"},
+        {"@type": "EducationalOccupationalCredential", "name": "Titre RNCP Bac+5 Management du marketing et de la relation client en assurance", "credentialCategory": "Titre RNCP niveau 7",
+         "recognizedBy": [ref(IFPASS), ref(ICD)], "url": "https://www.ifpass.fr/niveau-7-ou-bac5/manager-du-marketing-et-de-la-relation-client-en-assurance-formation-en-alternance"},
+        {"@type": "EducationalOccupationalCredential", "name": "Master de droit des assurances", "credentialCategory": "Master",
+         "recognizedBy": ref(UNIV), "url": "https://formations.univ-poitiers.fr/fr/index/master-XB/master-XB/master-droit-des-assurances-JAMIB61R.html"},
+        {"@type": "EducationalOccupationalCredential", "name": "Licence de droit des assurances", "credentialCategory": "Licence",
+         "recognizedBy": ref(UNIV), "url": "https://formations.univ-poitiers.fr/fr/index/licence-XA/licence-XA/licence-droit-JAJRUHA1/licence-droit-site-de-niort-JB3NIMY5.html"},
+        {"@type": "EducationalOccupationalCredential", "name": "DUT Gestion des entreprises et des administrations", "credentialCategory": "DUT", "recognizedBy": ref(IUT)},
     ],
+    "subjectOf": {"@type": "DigitalDocument", "@id": CV_URL, "name": "CV de Victor Travers (PDF)", "url": CV_URL, "encodingFormat": "application/pdf", "inLanguage": "fr-FR"},
 }
+
+# Organisation à l'origine de chaque réalisation (premier élément de contextLabel).
+def proof_org(p):
+    first = p["contextLabel"].split(" · ")[0]
+    if first.startswith("MAIF VIE"):
+        return [ORGS["MAIF VIE"], ORGS["Groupama"]] if "Groupama" in first else [ORGS["MAIF VIE"]]
+    return [ORGS[first]] if first in ORGS else []
+
+
+def proof_period(p):
+    years = re.findall(r"\b(20\d\d)\b", p["contextLabel"])
+    if not years:
+        return None
+    return years[0] if len(years) == 1 else f"{years[0]}/{years[-1]}"
+
+ROBOTS = "index, follow, max-snippet:-1, max-image-preview:large"
 
 esc = lambda s: html.escape(str(s), quote=True)
 
@@ -198,7 +232,9 @@ def head(title, description, canonical, depth, og_type="article", jsonld=None):
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
   <meta name="author" content="Victor Travers">
+  <meta name="robots" content="{ROBOTS}">
   <link rel="canonical" href="{canonical}">
+  <link rel="alternate" type="text/plain" href="{up}llms.txt" title="Résumé du portfolio pour les assistants IA">
   <meta property="og:type" content="{og_type}">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Portfolio de Victor Travers">
@@ -258,13 +294,17 @@ def proof_page(p, proofs, groups):
         {"@type": "CreativeWork", "@id": url + "#realisation", "name": p["title"], "headline": p["title"],
          "description": p["preview"], "url": url, "inLanguage": "fr-FR", "genre": p["category"],
          "about": [p["category"]] + ([theme["name"]] if theme else []),
-         "author": {"@id": BASE + "#person"}, "isPartOf": {"@id": BASE + "#website"},
-         "dateModified": TODAY},
+         "author": {"@id": BASE + "#person"}, "isPartOf": {"@id": BASE + "realisations/"},
+         "mainEntityOfPage": url, "dateModified": TODAY,
+         **({"sourceOrganization": [ref(o) for o in proof_org(p)]} if proof_org(p) else {}),
+         **({"temporalCoverage": proof_period(p)} if proof_period(p) else {})},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Portfolio", "item": BASE},
             {"@type": "ListItem", "position": 2, "name": "Réalisations", "item": BASE + "realisations/"},
             {"@type": "ListItem", "position": 3, "name": p["shortTitle"], "item": url}]},
-        {"@type": "Person", "@id": BASE + "#person", "name": "Victor Travers", "url": BASE, "sameAs": [LINKEDIN]},
+        {"@type": "Person", "@id": BASE + "#person", "name": "Victor Travers", "url": BASE, "sameAs": [LINKEDIN],
+         "jobTitle": PERSON["jobTitle"]},
+        *proof_org(p),
     ]}
     b = [head(title, desc, url, 2, jsonld=jsonld)]
     b.append('  <main id="contenu" class="page">\n')
@@ -357,6 +397,18 @@ INTRO = """# Victor Travers — Analyse de performance et marketing des offres e
 > Portfolio de Victor Travers, diplômé en droit des assurances (Master) et en marketing et relation client en assurance (titre RNCP Bac+5). Il recherche, à partir du 1er janvier 2027, un poste en analyse de performance, marketing des offres, études ou pilotage transverse dans l’assurance. Il est basé à Niort.
 
 Parcours : CDD en gestion des sinistres auto chez Groupama (été 2022), alternance en souscription des collectivités et associations chez Groupama (2022–2023), CDD en sinistres corporels chez MAPA (2023–2024), deux ans d’alternance au marketing des offres IARD de la MAIF (2024–2026), puis CDD en assurance de personnes chez MAIF VIE (septembre–décembre 2026). Chaque réalisation distingue ce qui a été produit, ce qui a été repris par les équipes et ce qui reste au stade de la recommandation.
+## En bref
+
+Faits repris du portfolio, pour répondre directement aux questions les plus fréquentes.
+
+- Nom : Victor Travers.
+- Disponibilité : à partir du 1er janvier 2027.
+- Postes recherchés : études, marketing des offres, analyse de performance ou pilotage transverse en assurance.
+- Ville : Niort.
+- Formation : DUT Gestion des entreprises et des administrations (IUT de Niort, 2016–2018) ; Licence de droit des assurances (Pôle universitaire de Niort, Université de Poitiers, 2018–2021) ; Master de droit des assurances (Pôle universitaire de Niort, Université de Poitiers, 2021–2023) ; titre RNCP Bac+5 Management du marketing et de la relation client en assurance (IFPASS et ICD Business School, 2024–2026, en alternance à la MAIF).
+- Domaines : marketing des offres IARD, études de marché et benchmarks, analyse de portefeuille et de sinistralité, indicateurs de pilotage (KPI), souscription IARD, gestion des sinistres, assurance de personnes, droit des assurances, veille stratégique.
+- Résultats mesurés : 60 % d’ouverture pour sa newsletter de veille, diffusée à plus de 200 collaborateurs MAIF ; réseau LinkedIn passé de 300 à 4 800 relations en 18 mois ; 2e sur 6 équipes au Challenge S.M.A.R.T. de France Assureurs (2025) ; KPI de la mission Auto-Mission repris par le chargé de marketing mobilité de la MAIF.
+- Contact : victortravers79@gmail.com ; LinkedIn https://www.linkedin.com/in/victor-travers
 """
 
 
@@ -410,14 +462,15 @@ def llms_full(proofs, groups):
 def home_jsonld(proofs):
     return {"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "@id": BASE + "#website", "url": BASE, "name": "Portfolio de Victor Travers",
-         "inLanguage": "fr-FR", "publisher": {"@id": BASE + "#person"}},
+         "inLanguage": "fr-FR", "publisher": {"@id": BASE + "#person"}, "about": {"@id": BASE + "#person"}},
         {"@type": "ProfilePage", "@id": BASE + "#profile", "url": BASE,
          "name": "Victor Travers — Analyse de performance et marketing en assurance",
          "inLanguage": "fr-FR", "isPartOf": {"@id": BASE + "#website"}, "mainEntity": {"@id": BASE + "#person"},
          "dateModified": TODAY,
          "hasPart": {"@type": "ItemList", "name": "Réalisations", "itemListElement": [
              {"@type": "ListItem", "position": i + 1, "url": page_url(p["id"]), "name": p["title"]} for i, p in enumerate(proofs)]}},
-        PERSON,
+        {**PERSON, "workExample": [{"@id": page_url(p["id"]) + "#realisation"} for p in proofs]},
+        UNIV, IUT, IFPASS, ICD, *ORGS.values(),
     ]}
 
 

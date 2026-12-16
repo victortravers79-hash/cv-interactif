@@ -121,3 +121,28 @@
 }
 @media(prefers-reduced-motion:reduce){.timeline .tl-when small::before{animation:none}}
 @media print{.timeline::before,.tl-watermark,.tl-head,.tl-map{display:none}}
+
+/* ---------- V23 — Cartes claires : elles se détachent du fond bleu encre ----------
+   Chaque carte prend une teinte pâle de sa ligne (bleu, corail, sable) ; le texte passe en bleu encre.
+   Contrastes calculés : texte 14,2:1 ; texte secondaire 6,2:1 ; dates et repères colorés 5,3:1 au minimum. */
+.timeline{--card-ink:var(--paper);--card-muted:#4a5470;--card-pill:#fffdf8}
+.tl-formation{--card-bg:#e3eaf8;--card-text:#2b4a86}
+.tl-pro{--card-bg:#ffe4df;--card-text:#b4271d}
+.tl-perso{--card-bg:#f5ead8;--card-text:#7a5418}
+.timeline .timeline-grid .tl-item.tl-formation,.timeline .timeline-grid .tl-item.tl-pro,.timeline .timeline-grid .tl-item.tl-perso{
+  background:var(--card-bg);color:var(--card-muted);border-color:color-mix(in srgb,var(--card-text) 35%,transparent)}
+.timeline .timeline-grid .tl-item.tl-pro{box-shadow:inset 0 4px 0 var(--lane),0 18px 36px -22px rgba(0,0,0,.65)}
+.timeline .timeline-grid .tl-item.tl-formation{box-shadow:inset 0 4px 0 var(--lane),0 14px 30px -22px rgba(0,0,0,.55)}
+.timeline .timeline-grid .tl-item.tl-perso{border-color:color-mix(in srgb,var(--card-text) 55%,transparent)}
+.timeline .tl-item strong{color:var(--card-ink)}
+.timeline .tl-item .tl-dates,.timeline .tl-item .tl-proofs::before{color:var(--card-text)}
+.timeline .tl-item .tl-place,.timeline .tl-item .tl-desc{color:var(--card-muted)}
+.timeline .tl-item .tl-ico,.timeline .tl-item.tl-pro .tl-ico{color:var(--card-bg);background:var(--card-text);box-shadow:none}
+.timeline.is-scrubbed .tl-item .tl-proofs,.timeline .tl-item .tl-proofs{border-color:color-mix(in srgb,var(--card-text) 25%,transparent)}
+.timeline .tl-item .tl-proofs a{background:var(--card-pill);color:var(--card-ink);border-color:color-mix(in srgb,var(--card-text) 35%,transparent);box-shadow:0 1px 2px color-mix(in srgb,var(--card-text) 20%,transparent)}
+.timeline .tl-item .tl-proofs a::after{background:var(--card-text);color:var(--card-pill)}
+.timeline .tl-item .tl-proofs a:hover{background:var(--card-text);border-color:var(--card-text);color:var(--card-pill)}
+.timeline .tl-item .tl-proofs a:hover::after{background:var(--card-pill);color:var(--card-text)}
+.timeline .tl-item .tl-proofs a:focus-visible{outline-color:var(--card-text)}
+.timeline .tl-item:hover,.timeline .tl-item:focus-within{border-color:var(--card-text)}
+@media(max-width:760px){.timeline .tl-item .tl-kind{background:var(--card-text);color:var(--card-pill)}}

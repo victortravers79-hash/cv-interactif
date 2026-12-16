@@ -29,7 +29,7 @@ Les quatre cartes de thématiques listent les réalisations qu’elles contienne
 - Présentation chronologique de **4 formations** avec leurs noms officiels, établissements et années : DUT GEA (IUT de Niort, 2016–2018), Licence de droit des assurances (Pôle Universitaire de Niort, 2018–2021), Master de droit des assurances (Pôle Universitaire de Niort, 2021–2023) et titre RNCP Bac+5 « Management du Marketing et de la Relation Client en Assurance » (IFPASS & ICD Business School, 2024–2026).
 - Accès direct à l'étude de cas du mémoire de Master depuis la formation (fragment `#memoire`), avec retour vers la thématique droit. Le titre RNCP est distingué des diplômes universitaires.
 
-- **Aperçu LinkedIn :** métadonnées Open Graph et image PNG 1200 × 630 hébergée dans `assets/og-victor-travers.png`. Un rafraîchissement LinkedIn Post Inspector peut être nécessaire lors du premier partage.
+- **Aperçu LinkedIn :** métadonnées Open Graph et image JPEG 1200 × 630 hébergée dans `assets/og-portfolio-2027.jpg`. Un rafraîchissement LinkedIn Post Inspector peut être nécessaire lors du premier partage.
 
 ## Référencement (SEO) et moteurs IA (GEO)
 
@@ -37,6 +37,10 @@ Les quatre cartes de thématiques listent les réalisations qu’elles contienne
 - L’accueil déclare un `ProfilePage` relié à la fiche `Person` (formations, diplômes, domaines de compétence, LinkedIn) et à la liste des réalisations ; un index des 14 pages, lisible sans JavaScript, figure dans le pied de page (bloc dépliable « Les 14 réalisations, une page chacune »), et chaque fiche interactive propose un lien « Page dédiée à partager ».
 - `sitemap.xml` liste les 17 adresses ; `llms.txt` résume le profil pour les assistants IA et `llms-full.txt` contient le texte intégral des réalisations.
 - **Après toute modification d’une réalisation dans `index.html`, relancer** `python3 tools/build_seo.py` : le script régénère les pages, le sitemap, les fichiers `llms*.txt` et les blocs de l’accueil situés entre les repères `pages-statiques`. Ne pas changer une adresse déjà publiée.
+- Le script reproduit aussi l’habillage « dossier numérique » des pages (icônes, en-tête de dossier, bouclier) : sa sortie est identique aux pages publiées, aux dates près.
+- Données structurées enrichies : la fiche `Person` relie formations, diplômes (avec l’établissement qui les délivre), entreprises du parcours (MAIF, MAIF VIE, Groupama, MAPA), CV PDF et les 14 réalisations (`workExample`) ; chaque réalisation indique l’organisation concernée et sa période.
+- `llms.txt` commence par un bloc « En bref » (disponibilité, postes recherchés, ville, formations, résultats mesurés, contact) repris des textes du site.
+- Balise `robots` autorisant les extraits longs et les grandes images ; page `404.html` (non indexée) qui renvoie vers l’accueil et les réalisations ; propriétés du CV PDF renseignées (titre, auteur, sujet, mots-clés, langue).
 
 ## V16 — audit design (Impeccable et transitions.dev)
 

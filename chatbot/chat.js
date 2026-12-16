@@ -31,10 +31,29 @@
   function reset(){thread.textContent='';history=[];msg('Bonjour ! Je vous invite à découvrir mon parcours en marketing, droit des assurances, souscription, sinistres et veille stratégique. Quelle expérience souhaitez-vous approfondir ?');}
   function makeSuggestions(){const container=$('aiSuggestions');suggestions.forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.addEventListener('click',()=>send(q));container.append(b);});}
   function demoReply(question){const q=question.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const found=demos.find(x=>new RegExp(x.match,'i').test(q));return found?.reply||"L’assistant IA est momentanément indisponible. Je peux tout de même répondre aux questions suggérées, et les fiches détaillées de mes réalisations restent consultables.";}
-  async function detect(){if(!API_BASE || location.protocol==='file:')return setMode('demo');try{const res=await fetch(API_BASE+'/api/status',{cache:'no-store'});const data=res.ok?await res.json():{};setMode(data.available?'online':'demo');}catch{setMode('demo');}}
+  // Le serveur peut ne pas répondre à la première tentative (réseau mobile instable, serveur Cloudflare en cours de réveil).
+  // On réessaie donc plusieurs fois au chargement, puis à nouveau à l'ouverture du chatbot et avant chaque question :
+  // une panne passagère ne bloque plus le chatbot en réponses guidées pour toute la visite.
+  const canReach=()=>!!API_BASE&&location.protocol!=='file:';
+  async function ping(){
+    if(!canReach())return false;
+    const ctrl=('AbortController' in window)?new AbortController():null;const timer=ctrl&&setTimeout(()=>ctrl.abort(),6000);
+    try{const res=await fetch(API_BASE+'/api/status',{cache:'no-store',signal:ctrl?.signal});const data=res.ok?await res.json():{};return !!data.available;}
+    catch{return false;}finally{if(timer)clearTimeout(timer);}
+  }
+  let pinging=null;
+  // Une seule vérification à la fois ; renvoie vrai si l'assistant IA est joignable.
+  function recheck(){if(mode==='online')return Promise.resolve(true);if(!pinging)pinging=ping().then(ok=>{pinging=null;if(ok)setMode('online');return ok;});return pinging;}
+  async function detect(){
+    if(!canReach())return setMode('demo');
+    for(const wait of [0,1500,4000]){if(wait)await new Promise(r=>setTimeout(r,wait));if(await recheck())return;}
+    if(mode!=='online')setMode('demo');
+  }
   function setMode(next){mode=next;$('aiMode').textContent=next==='online'?'Assistant IA actif · Réponses à partir de mon parcours documenté':'Réponses guidées · L’assistant IA est momentanément indisponible';$('aiPrivacy').textContent=next==='online'?'Vos questions sont transmises à Cloudflare pour générer une réponse. Aucun historique n’est conservé sur ce site.':'Aucune question transmise à l’IA.';}
   async function send(text){const question=String(text||'').trim();if(busy||question.length<3)return;
     msg(question,'me');$('aiQuestion').value='';busy=true;$('aiSend').disabled=true;const oldHistory=history.slice(-4);
+    // En réponses guidées, on retente de joindre l'assistant IA avant de répondre.
+    if(mode!=='online'&&canReach())await recheck();
     // Trois points pendant la rédaction de la réponse ; masqués aux lecteurs d'écran, qui reçoivent aria-busy.
     const typing=document.createElement('div');typing.className='ai-bubble ai-typing';typing.setAttribute('aria-hidden','true');
     for(let i=0;i<3;i++)typing.append(document.createElement('span'));
@@ -59,7 +78,7 @@
   launcher.addEventListener('click',()=>{
     panel.hidden=!panel.hidden;launcher.setAttribute('aria-expanded',String(!panel.hidden));
     launcher.classList.toggle('is-open',!panel.hidden);launcher.classList.remove('is-tucked');updateCompact();
-    if(!panel.hidden)$('aiQuestion').focus({preventScroll:true});
+    if(!panel.hidden){$('aiQuestion').focus({preventScroll:true});if(mode!=='online'&&canReach())recheck();}
   });
   $('aiClose').addEventListener('click',()=>closePanel());
   document.querySelectorAll('[data-open-chat]').forEach(btn=>btn.addEventListener('click',()=>{

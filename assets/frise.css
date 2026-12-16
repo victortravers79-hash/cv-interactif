@@ -129,7 +129,6 @@
 .tl-formation{--card-bg:#e3eaf8;--card-text:#2b4a86}
 .tl-pro{--card-bg:#ffe4df;--card-text:#b4271d}
 .tl-perso{--card-bg:#f5ead8;--card-text:#7a5418}
-.timeline.cards-perle .tl-item{--card-bg:var(--ink)}
 .timeline .timeline-grid .tl-item.tl-formation,.timeline .timeline-grid .tl-item.tl-pro,.timeline .timeline-grid .tl-item.tl-perso{
   background:var(--card-bg);color:var(--card-muted);border-color:color-mix(in srgb,var(--card-text) 35%,transparent)}
 .timeline .timeline-grid .tl-item.tl-pro{box-shadow:inset 0 4px 0 var(--lane),0 18px 36px -22px rgba(0,0,0,.65)}

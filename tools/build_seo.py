@@ -21,7 +21,7 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://victortravers79-hash.github.io/cv-interactif/"
 TODAY = datetime.date.today().isoformat()
-OG_IMAGE = BASE + "assets/og-portfolio-linkedin-2026.jpg?v=20261112-2"
+OG_IMAGE = BASE + "assets/og-portfolio-2027.jpg"
 MAIL = "victortravers79@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/victor-travers"
 

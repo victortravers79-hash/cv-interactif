@@ -183,6 +183,10 @@
   function timelineReveal(){
     var section=$('.timeline');if(!section)return;
     var items=$$('.tl-when,.tl-item',section),axis=$('.tl-axis-line',section);
+    // V22 : les trois lignes se tracent, puis les correspondances et le filigrane apparaissent.
+    var tracks=$$('.tl-track',section),extras=$$('.tl-link,.tl-watermark,.tl-head',section);
+    mark(tracks.concat(extras));
+    gsap.set(tracks,{scaleX:0,transformOrigin:'0 50%'});gsap.set(extras,{opacity:0});
     mark(items.concat([axis]));
     gsap.set(items,{opacity:0,y:34});
     if(axis)gsap.set(axis,{scaleX:0,transformOrigin:'0 50%'});
@@ -190,7 +194,9 @@
       var tl=gsap.timeline({defaults:{ease:EASE}});
       if(axis)tl.to(axis,{scaleX:1,duration:1.1,ease:EASE_IO},0);
       tl.to(items,{opacity:1,y:0,duration:.7,stagger:.045},.15);
-      tl.add(function(){gsap.set(items.concat([axis]).filter(Boolean),{clearProps:'transform,opacity'});});
+      if(tracks.length)tl.to(tracks,{scaleX:1,duration:1.3,stagger:.18,ease:EASE_IO},.1);
+      if(extras.length)tl.to(extras,{opacity:1,duration:.8,stagger:.1},.7);
+      tl.add(function(){gsap.set(items.concat([axis],tracks,extras).filter(Boolean),{clearProps:'transform,opacity'});});
     }});
   }
   function timelinePin(){
@@ -224,6 +230,8 @@
     }
     function destroy(){if(st){st.kill(true);st=null;}section.classList.remove('is-scrubbed');box.scrollLeft=0;}
     build();
+    // Mini-carte de la frise (frise.js) : aller à une période en faisant défiler la page quand la frise est épinglée.
+    section.__tlGoTo=function(left){if(!st)return false;scrollPage(yFor(Math.max(0,Math.min(max(),left))),true);return true;};
     // Position de la page qui correspond à un décalage horizontal donné de la frise.
     function yFor(left){var m=max();return st.start+(m?left/m:0)*(st.end-st.start);}
     function scrollPage(y,smooth){
@@ -234,7 +242,7 @@
     }
     // Les flèches gardent leur rôle : elles avancent la frise… en faisant défiler la page.
     navBar&&navBar.addEventListener('click',function(e){
-      var btn=e.target.closest('button');if(!st||!btn||btn.disabled)return;
+      var btn=e.target.closest('.timeline-prev,.timeline-next');if(!st||!btn||btn.disabled)return;
       e.stopPropagation();e.preventDefault();
       var dir=btn.classList.contains('timeline-prev')?-1:1;
       var left=Math.max(0,Math.min(max(),box.scrollLeft+dir*Math.round(box.clientWidth*.6)));

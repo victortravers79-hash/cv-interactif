@@ -1,0 +1,123 @@
+/* V22 — Frise « plan de lignes ».
+   Chargé après assets/salle.css. Trois lignes continues (formation, expériences, projets), des stations,
+   des correspondances pour les alternances, une tête de lecture et une arrivée en 2027.
+   Les éléments décoratifs (filigrane, correspondances, tête de lecture, mini-carte) sont créés par assets/frise.js ;
+   sans JavaScript, la frise garde ses lignes, ses stations et ses icônes. */
+
+/* ---------- Une scène à part : bandeau pleine largeur et années en filigrane ---------- */
+.timeline{--tl-stage:color-mix(in srgb,var(--surface) 62%,var(--paper));isolation:isolate;padding:64px 0 48px}
+.timeline::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--tl-stage);
+  box-shadow:0 0 0 100vmax var(--tl-stage);clip-path:inset(0 -100vmax)}
+.tl-watermark{position:absolute;z-index:-1;top:40px;right:0;margin:0;pointer-events:none;user-select:none;white-space:nowrap;
+  font:700 clamp(64px,7.6vw,120px)/.9 var(--display);letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums;
+  color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--ink) 16%,transparent)}
+.tl-watermark b{color:color-mix(in srgb,var(--amber) 22%,transparent);-webkit-text-stroke:0;font-weight:700}
+
+/* ---------- Cartes : une icône, un titre plus lisible ---------- */
+.timeline .timeline-grid .tl-item{position:relative;padding:12px 16px 12px 64px;font-size:var(--fs-14);line-height:1.45}
+.tl-ico{position:absolute;left:14px;top:14px;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;
+  color:var(--lane);background:color-mix(in srgb,var(--lane) 15%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lane) 30%,transparent)}
+.tl-ico .ico{width:20px;height:20px}
+/* La carte en deux volets est une grille : l'icône, positionnée, ne doit pas y prendre de place. */
+.timeline.is-scrubbed .timeline-grid .tl-item>.tl-ico{grid-column:auto;grid-row:auto}
+.timeline .tl-item strong{font-family:var(--display);font-weight:700;font-size:var(--fs-19);line-height:1.15;letter-spacing:-.005em}
+@media(min-width:761px){.timeline.is-scrubbed .tl-item{row-gap:2px}.timeline.is-scrubbed .tl-item strong{font-size:var(--fs-17)}.timeline.is-scrubbed .tl-desc{margin-top:2px}}
+.timeline .tl-place{font-size:var(--fs-14);color:var(--slate)}
+.timeline .tl-desc{font-size:var(--fs-14);line-height:1.5}
+.timeline .tl-dates{font-size:var(--fs-13);letter-spacing:.02em}
+
+/* Hiérarchie : expériences pleines, formations au trait, projets en pointillé. */
+.timeline .timeline-grid .tl-item.tl-formation{background:color-mix(in srgb,var(--paper) 55%,transparent);border:1px solid color-mix(in srgb,var(--lane) 45%,transparent)}
+.timeline .timeline-grid .tl-item.tl-pro{background:var(--surface);border:1px solid color-mix(in srgb,var(--lane) 32%,transparent);
+  box-shadow:inset 0 3px 0 var(--lane),0 22px 44px -30px color-mix(in srgb,var(--amber) 70%,transparent)}
+.timeline .timeline-grid .tl-item.tl-perso{background:color-mix(in srgb,var(--surface) 55%,transparent);border:1px dashed color-mix(in srgb,var(--lane) 55%,transparent)}
+.timeline .tl-item.tl-pro .tl-ico{color:var(--on-ink);background:var(--lane);box-shadow:none}
+.timeline .tl-item:hover,.timeline .tl-item:focus-within{border-color:var(--lane)}
+
+/* Liens « À découvrir » : des boutons pilule. */
+.timeline .tl-proofs a{border-radius:var(--radius-pill);padding:7px 7px 7px 14px;background:color-mix(in srgb,var(--paper) 50%,var(--surface))}
+.timeline .tl-proofs a::after{width:24px;height:24px}
+
+/* ---------- Grand écran : trois lignes et leurs stations ---------- */
+@media(min-width:761px){
+  .timeline .tl-cols span+span::before{background:color-mix(in srgb,var(--rule) 70%,transparent)}
+  /* L'étiquette de chaque ligne est posée sur le trait, au lieu d'occuper sa propre rangée. */
+  .timeline .tl-band,.timeline.is-scrubbed .tl-band{margin:16px 0 -16px;z-index:3}
+  .timeline .tl-band-formation,.timeline.is-scrubbed .tl-band-formation{margin-top:30px}
+  /* Sans épinglage (mouvement réduit, écran bas ou étroit) : la frise reste large et défile avec les flèches. */
+  .timeline .timeline-grid{min-width:2700px}
+  .timeline.is-scrubbed .timeline-grid{min-width:3700px}
+  .timeline .tl-band span{border-radius:var(--radius-pill);padding:5px 14px 5px 11px;box-shadow:0 0 0 4px var(--tl-stage)}
+  /* La ligne : un trait de 4 px en haut de la rangée, qui traverse toute la frise. */
+  .timeline .tl-track{align-self:start;height:4px;border:0;border-radius:4px;transform-origin:0 50%;
+    background:linear-gradient(90deg,var(--lane),color-mix(in srgb,var(--lane) 70%,transparent) 70%,var(--lane))}
+  .timeline .timeline-grid .tl-item{margin:22px 0 2px}
+  /* Station : une pastille sur la ligne, reliée à la carte par un court trait. */
+  .timeline .tl-item::before{content:"";position:absolute;z-index:2;left:calc(50% - 8px);top:-31px;width:16px;height:16px;border-radius:50%;
+    background:var(--tl-stage);border:3px solid var(--lane);box-shadow:0 0 0 4px var(--tl-stage)}
+  .timeline .tl-item::after{content:"";position:absolute;left:calc(50% - 1px);top:-16px;width:2px;height:16px;background:color-mix(in srgb,var(--lane) 60%,transparent)}
+  .timeline .tl-item.tl-pro::before{background:var(--lane);box-shadow:0 0 0 4px var(--tl-stage),0 0 18px 2px color-mix(in srgb,var(--lane) 60%,transparent)}
+  .timeline .tl-item.is-open::before{border-style:dashed}
+
+  /* Correspondance : une formation et l'alternance menée en parallèle (créée par frise.js). */
+  .tl-link{grid-row:3 / 5;justify-self:end;align-self:stretch;position:relative;z-index:0;width:2px;margin-right:44px;
+    background:repeating-linear-gradient(to bottom,var(--amber) 0 6px,transparent 6px 12px)}
+  .tl-link::before,.tl-link::after{content:"";position:absolute;left:-6px;width:14px;height:14px;border-radius:50%;
+    background:var(--tl-stage);border:3px solid var(--amber);box-shadow:0 0 0 3px var(--tl-stage)}
+  .tl-link::before{top:-5px}
+  .tl-link::after{bottom:-9px;background:var(--amber)}
+
+  /* Arrivée : la dernière colonne, halo corail et disponibilité qui pulse. */
+  .timeline .tl-cols span:last-child{background:radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--amber) 16%,transparent),transparent 70%)}
+  .timeline .tl-cols span:last-child::before{width:2px;background:repeating-linear-gradient(to bottom,color-mix(in srgb,var(--amber) 70%,transparent) 0 6px,transparent 6px 12px)}
+  .timeline .tl-when small{display:flex;width:max-content;align-items:center;gap:8px;padding:4px 10px 4px 8px;margin-bottom:8px;border-radius:var(--radius-pill);
+    background:color-mix(in srgb,var(--live) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--live) 40%,transparent);white-space:nowrap}
+  .timeline .tl-when small::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--live)}
+  .motion .timeline .tl-when small::before{animation:vt-ping 2.4s var(--ease-out) infinite}
+
+  /* Axe des années : plus présent. */
+  .timeline .tl-when{font-size:clamp(22px,2vw,28px);letter-spacing:-.01em}
+  .timeline .tl-axis-line{height:3px;background:color-mix(in srgb,var(--ink) 18%,transparent)}
+
+  /* Tête de lecture (créée par frise.js) : le fil corail avance sur l'axe, l'année suit. */
+  .tl-head{position:absolute;inset:0;z-index:0;pointer-events:none}
+  .tl-head-fill{position:absolute;left:0;top:var(--axis-y,0);height:3px;width:var(--x,0);border-radius:3px;
+    background:linear-gradient(90deg,var(--lane-formation),var(--amber));box-shadow:0 0 14px color-mix(in srgb,var(--amber) 55%,transparent)}
+  .tl-head-beam{position:absolute;top:var(--axis-y,0);bottom:0;left:var(--x,0);width:1px;
+    background:linear-gradient(to bottom,color-mix(in srgb,var(--amber) 55%,transparent),transparent 85%)}
+  .tl-head-year{position:absolute;z-index:3;left:var(--x,0);top:var(--axis-y,0);translate:-50% -50%;
+    padding:3px 9px;border-radius:var(--radius-pill);background:var(--amber);color:var(--on-ink);
+    font:600 var(--fs-13)/1.2 var(--mono);font-variant-numeric:tabular-nums;box-shadow:0 0 0 4px var(--tl-stage),0 6px 18px -6px var(--amber)}
+  .timeline:not(.is-overflowing) .tl-head{display:none}
+}
+
+/* ---------- Mini-carte des périodes, à côté des flèches (créée par frise.js) ---------- */
+.timeline-nav{flex-wrap:wrap;row-gap:10px}
+.tl-map{display:flex;align-items:center;gap:4px;margin:0 0 0 auto;padding:4px;border-radius:var(--radius-pill);
+  background:color-mix(in srgb,var(--paper) 60%,transparent);box-shadow:inset 0 0 0 1px var(--rule-strong)}
+.tl-map button{position:relative;min-height:32px;padding:4px 12px;border:0;border-radius:var(--radius-pill);background:transparent;cursor:pointer;
+  color:var(--slate);font:500 var(--fs-13)/1 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;
+  transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+.timeline-nav .tl-map button{width:auto;height:auto;display:inline-flex;font-size:var(--fs-13)}
+.tl-map button:hover{color:var(--ink);background:var(--surface)}
+.tl-map button[aria-current="true"]{background:var(--amber);color:var(--on-ink)}
+.tl-map button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.tl-map .is-last{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--live) 45%,transparent)}
+@media(max-width:1100px){.tl-map{display:none}}
+
+/* ---------- Téléphone : les lignes descendent à gauche ---------- */
+@media(max-width:760px){
+  .timeline{padding:104px 0 32px}
+  .tl-watermark{top:30px;left:0;right:auto;font-size:clamp(48px,15vw,72px)}
+  .timeline .tl-steps{position:relative;padding-left:26px}
+  .timeline .tl-steps::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;border-radius:2px;
+    background:linear-gradient(to bottom,var(--rule-strong),color-mix(in srgb,var(--rule-strong) 30%,transparent))}
+  .timeline .tl-item::before{content:"";position:absolute;left:-26px;top:18px;width:16px;height:16px;border-radius:50%;
+    background:var(--tl-stage);border:3px solid var(--lane);box-shadow:0 0 0 3px var(--tl-stage)}
+  .timeline .tl-item.tl-pro::before{background:var(--lane)}
+  .timeline .timeline-grid .tl-item{padding:12px 14px 14px 60px}
+  .tl-ico{left:12px;top:12px;width:36px;height:36px}
+  .timeline .tl-when{background:var(--tl-stage)}
+}
+@media(prefers-reduced-motion:reduce){.timeline .tl-when small::before{animation:none}}
+@media print{.timeline::before,.tl-watermark,.tl-head,.tl-map{display:none}}

@@ -4,6 +4,7 @@ export const PROFILE = {
   "disponibilite": "À partir de janvier 2027",
   "formation": "Master en droit des assurances (2023) ; Bac+5 management du marketing et de la relation client en assurance (2026).",
   "parcours": "Souscription des collectivités et associations chez Groupama (2022–2023) ; sinistres Auto chez Groupama (2022), sinistres corporels chez MAPA (2023–2024) ; marketing des offres IARD et services MAIF (2024–2026) ; assurance de personnes MAIF VIE (2026).",
+  "outils": "Excel, outil principal pour les analyses ; Make, outils d’IA et WordPress pour la veille.",
   "contact": "victortravers79@gmail.com ; 06 69 23 03 03 ; linkedin.com/in/victor-travers",
   "vigilances": [
     "Pour Auto-Mission, des recommandations ont été entendues en vue d’un approfondissement par le chargé de domaine marketing Mobilité : pas de déploiement ni de gain attribué.",
@@ -35,7 +36,7 @@ export const EXPERIENCES = [
     ],
     "deliverable": "Benchmarks sectoriels, synthèses de veille et recommandations pour les travaux de précadrage/cadrage.",
     "result": "Analyses utilisées pour alimenter les réflexions sur les garanties, les services de prévention et les parcours.",
-    "nuance": "Le nombre de recommandations déployées et leur effet commercial ne sont pas chiffrés dans les éléments disponibles.",
+    "nuance": "Ces analyses ont nourri les réflexions des équipes offres ; leur effet commercial n’est pas chiffré.",
     "contribution": "Une capacité à passer de l’information de marché à des options concrètes d’évolution produit.",
     "behaviorHighlights": [
       {
@@ -73,7 +74,7 @@ export const EXPERIENCES = [
     ],
     "deliverable": "Diagnostics de portefeuille et analyses destinées aux travaux d’évolution des offres.",
     "result": "Contribution à l’aide à la décision marketing ; effets sur les résultats techniques ou commerciaux non quantifiés.",
-    "nuance": "Les données brutes, la taille des portefeuilles et les gains économiques ne sont pas publics.",
+    "nuance": "Données confidentielles : la taille des portefeuilles et les chiffres bruts ne sont pas présentés ici.",
     "contribution": "Savoir articuler indicateurs techniques, compréhension des clients et stratégie d’offre.",
     "behaviorHighlights": [
       {
@@ -156,8 +157,8 @@ export const EXPERIENCES = [
       "Diffuser deux fois par mois et suivre les taux d’ouverture et de clic pour apprécier l’intérêt des contenus."
     ],
     "deliverable": "Newsletter régulière de diffusion des connaissances marché auprès de plus de 200 collaborateurs.",
-    "result": "Newsletter diffusée à plus de 200 collaborateurs, avec 60 % d’ouverture et 15 % de clics déclarés.",
-    "nuance": "Les périodes de mesure et définitions exactes des taux sont à confirmer avant une publication publique.",
+    "result": "Newsletter diffusée à plus de 200 collaborateurs, avec 60 % d’ouverture et 15 % de clics.",
+    "nuance": "Taux d’ouverture et de clic suivis à chaque envoi : ils mesurent l’intérêt pour les contenus, pas un effet commercial.",
     "contribution": "Transformer une analyse experte en communication opérationnelle mesurable.",
     "behaviorHighlights": [
       {
@@ -166,12 +167,12 @@ export const EXPERIENCES = [
       },
       {
         "label": "Organisation et méthode",
-        "evidence": "J’ai tenu une diffusion bimensuelle et suivi les taux d’ouverture et de clic."
+        "evidence": "J’ai tenu une diffusion deux fois par mois et suivi les taux d’ouverture et de clic."
       }
     ],
     "shortTitle": "Concevoir et diffuser une newsletter de veille à plus de 200 collaborateurs",
     "category": "Communication",
-    "preview": "J’ai conçu et animé une newsletter bimensuelle pour le réseau commercial, en transformant la veille marché en contenus directement utiles aux équipes."
+    "preview": "J’ai conçu et animé une newsletter envoyée deux fois par mois au réseau commercial, en transformant la veille marché en contenus directement utiles aux équipes."
   },
   {
     "id": "social",
@@ -203,7 +204,7 @@ export const EXPERIENCES = [
     ],
     "deliverable": "Ligne éditoriale spécialisée, publications récurrentes, expérimentation de formats et suivi d’indicateurs de diffusion et d’engagement.",
     "result": "Mon réseau LinkedIn est passé d’environ 300 à près de 4 800 relations en 18 mois, avec environ quatre publications et 70 engagements par semaine.",
-    "nuance": "Les chiffres concernent un projet personnel et des indicateurs de visibilité. Ils ne constituent pas des résultats de vente ou de génération de prospects.",
+    "nuance": "Des indicateurs de visibilité issus d’un projet personnel, distincts de résultats commerciaux.",
     "contribution": "Tester, mesurer et ajuster une stratégie de contenu avec des indicateurs suivis dans le temps.",
     "behaviorHighlights": [
       {
@@ -241,7 +242,7 @@ export const EXPERIENCES = [
     ],
     "deliverable": "Un dispositif de veille et de production de contenus associant Make, outils d’IA et publication web.",
     "result": "Chaîne de veille développée et utilisée dans le cadre de mes projets personnels, pour alimenter l’analyse et la production de contenus.",
-    "nuance": "Aucun gain de temps, coût économisé ou taux d’automatisation n’est avancé sans mesure vérifiée.",
+    "nuance": "Gains de temps et de coûts non mesurés : je n’avance donc aucun chiffre.",
     "contribution": "Savoir concevoir un processus marketing récurrent et articuler outils, sources et contrôle éditorial.",
     "behaviorHighlights": [
       {
@@ -279,7 +280,7 @@ export const EXPERIENCES = [
     ],
     "deliverable": "Études de risques et de demandes de souscription, projets et modifications de contrats, réponses techniques et assistance aux clients et au réseau commercial.",
     "result": "Participation au traitement des demandes de souscription et à la gestion de contrats IARD, y compris l’analyse d’une dizaine de dossiers d’appels d’offres.",
-    "nuance": "Le niveau de délégation individuelle pour les décisions d’acceptation ou de refus reste à préciser ; aucun volume de contrats conclus ni taux de transformation n’est revendiqué.",
+    "nuance": "Intervention dans le processus d’acceptation ou de refus selon les règles du service ; volumes de contrats et taux de transformation non communiqués.",
     "contribution": "Une compréhension concrète des critères de sélection des risques, de la vie contractuelle et des besoins du réseau commercial, utile pour apprécier la faisabilité des offres et des parcours.",
     "behaviorHighlights": [
       {
@@ -311,7 +312,7 @@ export const EXPERIENCES = [
       },
       {
         "value": "< 15 % AIPP",
-        "label": "niveau des dossiers corporels légers, selon mon parcours"
+        "label": "niveau des dossiers corporels légers"
       }
     ],
     "method": [
@@ -321,7 +322,7 @@ export const EXPERIENCES = [
     ],
     "deliverable": "Dossiers corporels instruits et suivis, informations fiables pour leur traitement, échanges avec les assurés et coordination des interventions nécessaires.",
     "result": "Prise en charge du suivi de dossiers corporels légers et de la relation avec les assurés, avec coordination des intervenants concernés.",
-    "nuance": "Ni le volume exact du portefeuille, ni les délais de règlement, ni un taux de satisfaction ne sont documentés. Aucun dossier médical ou client n’est présenté.",
+    "nuance": "Par confidentialité, aucun dossier médical ou client n’est présenté ; volumes et délais ne sont pas communiqués.",
     "contribution": "Comprendre les difficultés du parcours de gestion au-delà de la promesse commerciale, et identifier les impacts possibles sur le service et la lisibilité des garanties.",
     "behaviorHighlights": [
       {
@@ -363,7 +364,7 @@ export const EXPERIENCES = [
     ],
     "deliverable": "Déclarations enregistrées, dossiers ouverts et suivis, informations transmises aux assurés et propositions commerciales lorsque pertinentes.",
     "result": "Expérience de contact client et de traitement récurrent de déclarations, avec un volume d’environ vingt déclarations par jour.",
-    "nuance": "Volume d’activité propre à ce CDD de 2022, non extrapolable aux expériences MAPA ou MAIF VIE. Aucun taux de satisfaction ni de transformation commerciale n’est revendiqué.",
+    "nuance": "Volume propre à ce CDD de 2022 ; taux de satisfaction et de transformation non communiqués.",
     "contribution": "Savoir prendre en compte le vécu des assurés dès le premier contact et relier les garanties à la compréhension du parcours de gestion.",
     "behaviorHighlights": [
       {
@@ -401,7 +402,7 @@ export const EXPERIENCES = [
     ],
     "deliverable": "Dossiers d’assurance de personnes instruits, vérifications contractuelles et fiscales et traitement de demandes relatives aux clauses bénéficiaires.",
     "result": "Une expérience opérationnelle des situations où la technicité du contrat doit s’articuler à la clarté des échanges avec les bénéficiaires.",
-    "nuance": "Aucun volume de dossiers ni délai moyen de traitement n’est communiqué ; il ne s’agit pas d’une activité indépendante de conseil juridique ou fiscal.",
+    "nuance": "Volumes et délais non communiqués ; une activité de gestion encadrée, distincte du conseil juridique ou fiscal.",
     "contribution": "Relier les exigences contractuelles et fiscales au vécu des bénéficiaires, particulièrement utile pour les offres d’assurance de personnes et l’analyse des parcours.",
     "behaviorHighlights": [
       {
@@ -420,8 +421,8 @@ export const EXPERIENCES = [
   {
     "id": "smart",
     "tag": "Challenge étudiant · France Assureurs (2025)",
-    "title": "Concevoir une solution d’éducation financière — 2e au Challenge S.M.A.R.T.",
-    "context": "Conception en équipe d’une proposition de solution sur l’éducation financière dans un format intensif de challenge.",
+    "title": "Concevoir un jeu de société d’éducation financière — 2e au Challenge S.M.A.R.T.",
+    "context": "Conception en équipe d’un jeu de société d’éducation financière pour les jeunes, dans un format intensif de challenge : apprendre à tenir un budget et à mesurer l’utilité d’une assurance.",
     "kpis": [
       {
         "value": "2e / 6",
@@ -437,27 +438,27 @@ export const EXPERIENCES = [
       }
     ],
     "method": [
-      "Définir un problème lié à l’éducation financière et imaginer une solution répondant à un public identifié.",
-      "Concevoir une proposition collective en temps contraint, au sein d’une équipe de trois étudiants.",
-      "Formaliser et présenter un pitch devant un jury de décideurs du secteur."
+      "Imaginer un plateau qui fait vivre une année scolaire mois par mois, avec un budget de départ de 2 000 € : revenus, dépenses imposées, choix de consommation et imprévus.",
+      "Écrire des scénarios où le joueur décide de s’assurer ou non (vélo, smartphone, mutuelle, logement, véhicule, garantie rattrapage d’examen) ou de placer 4 000 € en assurance-vie ou en cryptomonnaie, puis découvre l’effet d’un imprévu sur sa trésorerie.",
+      "Concevoir le jeu à trois étudiants en temps contraint, puis le présenter en pitch devant un jury de décideurs du secteur."
     ],
-    "deliverable": "Proposition de solution et soutenance orale collective devant le jury.",
+    "deliverable": "Un plateau de jeu et des cartes de scénarios d’assurance et d’imprévus, présentés lors d’une soutenance collective devant le jury.",
     "result": "2e place parmi six équipes à l’issue du challenge étudiant 2025.",
-    "nuance": "Cette réalisation atteste d’un exercice de conception et de présentation, pas d’un produit commercialisé.",
+    "nuance": "Un exercice de conception et de pitch, pas un produit commercialisé.",
     "contribution": "Passer rapidement de l’identification d’un besoin à une proposition argumentée et présentable.",
     "behaviorHighlights": [
       {
         "label": "Coopération",
-        "evidence": "J’ai participé à la conception d’une solution au sein d’une équipe de trois étudiants pendant un challenge de 36 heures."
+        "evidence": "J’ai participé à la conception d’un jeu de société au sein d’une équipe de trois étudiants pendant un challenge de 36 heures."
       },
       {
         "label": "Écoute et communication adaptée",
-        "evidence": "Notre équipe a présenté et argumenté une solution devant un jury de décideurs."
+        "evidence": "Notre équipe a présenté et argumenté son jeu devant un jury de décideurs."
       }
     ],
-    "shortTitle": "Concevoir une solution d’éducation financière — 2e au Challenge S.M.A.R.T.",
+    "shortTitle": "Concevoir un jeu de société d’éducation financière — 2e au Challenge S.M.A.R.T.",
     "category": "Projet collectif",
-    "preview": "En équipe, j’ai participé à la conception d’une solution d’éducation financière en 36 heures et à sa présentation devant un jury de professionnels de l’assurance."
+    "preview": "En équipe, j’ai participé à la conception d’un jeu de société d’éducation financière en 36 heures et à sa présentation devant un jury de professionnels de l’assurance."
   },
   {
     "id": "memoire",
@@ -482,7 +483,7 @@ export const EXPERIENCES = [
     ],
     "deliverable": "Mémoire de Master 2 « L’assurabilité des collectivités territoriales à travers la procédure de passation des marchés publics », organisé autour des risques assurantiels, du cadre juridique, des effets des procédures sur le marché et de pistes d’amélioration.",
     "result": "Une analyse juridique et opérationnelle documentée, faisant ressortir les tensions entre mise en concurrence, dialogue contractuel et bonne appréciation du risque, puis plusieurs propositions argumentées. Aucun impact réglementaire ou économique directement attribuable à ce mémoire n’est revendiqué.",
-    "nuance": "Étude universitaire rédigée en 2023 : les textes, seuils et pratiques juridiques présentés sont ceux analysés à l’époque. Les pistes de réforme et d’organisation du risque sont des propositions de recherche, non des dispositifs mis en œuvre ou un avis juridique actualisé.",
+    "nuance": "Étude rédigée en 2023 à partir des textes alors en vigueur : ses pistes sont des propositions de recherche, pas un avis juridique actualisé.",
     "contribution": "Ce travail montre ma capacité à analyser des règles complexes, les confronter à la pratique de la souscription et produire des recommandations nuancées. Une méthode utile pour des études juridiques, des travaux de veille réglementaire ou l’analyse des offres d’assurance.",
     "behaviorHighlights": [
       {
@@ -554,8 +555,8 @@ export const EXPERIENCES = [
     ],
     "deliverable": "Contrôles de pièces, analyses et modifications de clauses contractuelles, traitement des situations de gestion dans des cadres réglementés.",
     "result": "Mobilisation de connaissances juridiques acquises en formation, dans les opérations contractuelles et de souscription réalisées chez Groupama et MAIF VIE.",
-    "nuance": "Il s’agit d’une expérience d’application pratique des règles de l’assurance, pas de consultation juridique indépendante. Les fiches Groupama et MAIF VIE en détaillent les contextes.",
-    "contribution": "Une connaissance concrète des conséquences des règles juridiques sur la vie du contrat d'assurance.",
+    "nuance": "Une application des règles dans des opérations de gestion, distincte du conseil juridique. Les fiches Groupama et MAIF VIE en détaillent les contextes.",
+    "contribution": "Une connaissance concrète des conséquences des règles juridiques sur la vie du contrat d’assurance.",
     "behaviorHighlights": [
       {
         "label": "Rigueur",
@@ -574,7 +575,7 @@ export const EXPERIENCES = [
     "id": "rotaract",
     "tag": "Engagement associatif · Rotaract Niort (2021–2023)",
     "title": "Coordonner 11 bénévoles et contribuer à six actions associatives",
-    "context": "En tant que vice-président du Rotaract de Niort, j’ai participé à l’organisation d’actions associatives et à la coordination d’une équipe de bénévoles.",
+    "context": "En tant que vice-président du Rotaract de Niort, j’ai coordonné une équipe de bénévoles et contribué à l’organisation d’actions associatives.",
     "kpis": [
       {
         "value": "11",
@@ -590,13 +591,13 @@ export const EXPERIENCES = [
       }
     ],
     "method": [
-      "Participer à la préparation d’actions avec une équipe de onze bénévoles.",
-      "Contribuer à la répartition et à la coordination des interventions bénévoles.",
-      "Prendre part à l’organisation de six actions associatives sur deux années."
+      "Préparer les actions avec une équipe de onze bénévoles.",
+      "Répartir et coordonner les interventions des bénévoles.",
+      "Organiser en équipe six actions associatives sur deux années."
     ],
-    "deliverable": "Participation à l’organisation de six actions associatives avec une équipe de onze bénévoles.",
-    "result": "Six actions réalisées avec ma contribution à leur organisation et à la coordination des bénévoles.",
-    "nuance": "Il s’agit d’un engagement associatif, sans responsabilité hiérarchique salariée ni résultat financier chiffré.",
+    "deliverable": "Six actions associatives organisées avec une équipe de onze bénévoles.",
+    "result": "Six actions réalisées, avec ma contribution à leur organisation et à la coordination des bénévoles.",
+    "nuance": "Un engagement bénévole, sans lien hiérarchique ni enjeu financier.",
     "contribution": "Pouvoir coopérer, mobiliser des contributions volontaires et structurer une action collective.",
     "behaviorHighlights": [
       {
@@ -605,11 +606,11 @@ export const EXPERIENCES = [
       },
       {
         "label": "Capacité à fédérer",
-        "evidence": "Mon rôle de vice-président m’a amené à participer à la coordination d’une équipe de onze bénévoles, dans un cadre non hiérarchique."
+        "evidence": "Mon rôle de vice-président m’a amené à coordonner une équipe de onze bénévoles, dans un cadre non hiérarchique."
       }
     ],
     "shortTitle": "Coordonner 11 bénévoles et contribuer à six actions associatives",
     "category": "Engagement collectif",
-    "preview": "Comme vice-président, j’ai participé à l’organisation de six actions associatives et à la coordination de onze bénévoles, dans un cadre collectif non hiérarchique."
+    "preview": "Comme vice-président, j’ai coordonné onze bénévoles et contribué à l’organisation de six actions associatives, dans un cadre collectif non hiérarchique."
   }
 ];

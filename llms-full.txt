@@ -13,10 +13,11 @@ Faits repris du portfolio, pour répondre directement aux questions les plus fr�
 - Ville : Niort.
 - Formation : DUT Gestion des entreprises et des administrations (IUT de Niort, 2016–2018) ; Licence de droit des assurances (Pôle universitaire de Niort, Université de Poitiers, 2018–2021) ; Master de droit des assurances (Pôle universitaire de Niort, Université de Poitiers, 2021–2023) ; titre RNCP Bac+5 Management du marketing et de la relation client en assurance (IFPASS et ICD Business School, 2024–2026, en alternance à la MAIF).
 - Domaines : marketing des offres IARD, études de marché et benchmarks, analyse de portefeuille et de sinistralité, indicateurs de pilotage (KPI), souscription IARD, gestion des sinistres, assurance de personnes, droit des assurances, veille stratégique.
+- Outil principal : Excel.
 - Résultats mesurés : 60 % d’ouverture pour sa newsletter de veille, diffusée à plus de 200 collaborateurs MAIF ; réseau LinkedIn passé de 300 à 4 800 relations en 18 mois ; 2e sur 6 équipes au Challenge S.M.A.R.T. de France Assureurs (2025) ; KPI de la mission Auto-Mission repris par le chargé de marketing mobilité de la MAIF.
 - Contact : victortravers79@gmail.com ; LinkedIn https://www.linkedin.com/in/victor-travers
 
-Source : https://victortravers79-hash.github.io/cv-interactif/ — texte mis à jour le 2026-12-16.
+Source : https://victortravers79-hash.github.io/cv-interactif/ — texte mis à jour le 2026-12-17.
 
 ## Marketing, études et communication
 
@@ -31,7 +32,7 @@ J’ai comparé les offres concurrentes sur plusieurs marchés et risques. Ces a
 - Méthode : Définir le périmètre d’étude : mobilité des associations, multirisque, prévention cyber et risques climatiques. Comparer les offres et initiatives concurrentes, puis identifier les tendances, écarts et opportunités. Transformer les observations en pistes d’évolution utiles aux équipes offres.
 - Ce qui a été produit : Benchmarks sectoriels, synthèses de veille et recommandations pour les travaux de précadrage/cadrage.
 - Résultat et portée réelle : Analyses utilisées pour alimenter les réflexions sur les garanties, les services de prévention et les parcours.
-- Limites : Le nombre de recommandations déployées et leur effet commercial ne sont pas chiffrés dans les éléments disponibles.
+- Périmètre : Ces analyses ont nourri les réflexions des équipes offres ; leur effet commercial n’est pas chiffré.
 - Façon de travailler : Rigueur et précision : J’ai structuré les comparaisons d’offres et les constats avant de proposer des pistes d’évolution. Vision d’ensemble : J’ai relié les tendances de marché et les offres concurrentes à des opportunités d’évolution des garanties et des services.
 - Ce qu’un recruteur peut évaluer : Une capacité à passer de l’information de marché à des options concrètes d’évolution produit.
 
@@ -46,7 +47,7 @@ J’ai croisé les données de portefeuille, les indicateurs de sinistralité et
 - Méthode : Examiner les données de portefeuille, la sinistralité et les indicateurs de surveillance produit. Croiser les constats chiffrés avec les comportements sociétaires et les enseignements d’études qualitatives et quantitatives. Formuler des points de vigilance et des pistes d’arbitrage sur garanties, ciblage ou parcours.
 - Ce qui a été produit : Diagnostics de portefeuille et analyses destinées aux travaux d’évolution des offres.
 - Résultat et portée réelle : Contribution à l’aide à la décision marketing ; effets sur les résultats techniques ou commerciaux non quantifiés.
-- Limites : Les données brutes, la taille des portefeuilles et les gains économiques ne sont pas publics.
+- Périmètre : Données confidentielles : la taille des portefeuilles et les chiffres bruts ne sont pas présentés ici.
 - Façon de travailler : Rigueur et précision : J’ai travaillé sur des indicateurs de sinistralité et de portefeuille pour étayer les diagnostics. Organisation et méthode : J’ai organisé l’analyse autour de données quantitatives et de retours qualitatifs.
 - Ce qu’un recruteur peut évaluer : Savoir articuler indicateurs techniques, compréhension des clients et stratégie d’offre.
 
@@ -61,7 +62,7 @@ J’ai croisé données économiques, sinistralité et retours métiers, puis co
 - Méthode : Analyser la performance technique, économique et commerciale de l’offre : rentabilité, sinistralité, portefeuille, distribution et positionnement concurrentiel. Croiser les données avec les retours des interlocuteurs en souscription, gestion des sinistres et réseau commercial afin de construire un diagnostic partagé. Formuler des recommandations d’évolution et définir des indicateurs de suivi du portefeuille, de l’activité commerciale et de l’équilibre technique, avec leurs fréquences de mesure.
 - Ce qui a été produit : Diagnostic technique et commercial, recommandations hiérarchisées et proposition d’un ensemble de KPI et d’un dispositif de suivi du contrat Auto-Mission.
 - Résultat et portée réelle : Les indicateurs et KPI que j’ai conçus ont été repris par le chargé de marketing mobilité pour construire le dispositif de pilotage du contrat. D’autres recommandations sur l’évolution de l’offre ont été accueillies pour approfondissement.
-- Limites : Mon alternance s’est achevée avant que je puisse observer la mise en production du dispositif. La reprise des KPI ne permet donc pas d’affirmer que le tableau de bord est déployé, que les actions sont mises en œuvre ou que des gains techniques ou commerciaux ont été mesurés.
+- Périmètre : Mon alternance s’est achevée avant la mise en production du dispositif : je ne lui attribue donc ni déploiement ni gain mesuré.
 - Question du diagnostic : Comment le contrat Auto-Mission répond-il aux besoins de mobilité des associations, et quels leviers activer pour en renforcer l’attractivité ?
 - Constats : Un produit rentable, mais un portefeuille qui s’érode : Les indicateurs techniques sont solides et le chiffre d’affaires reste stable, mais le stock de contrats recule lentement depuis plusieurs années et les associations assurées restent peu équipées : un potentiel de développement inexploité. Un écart entre la cible d’origine et le portefeuille réel : Conçu pour les petites associations sans véhicule, le contrat est aujourd’hui surtout détenu par de grandes associations employeuses, qui l’utilisent soit pour pallier l’absence de véhicule, soit en complément d’un petit parc. J’ai formalisé ces usages en trois personas. Une expérience sociétaire appréciée : Recommandation élevée, bonne perception de la gestion des sinistres et très peu de réclamations : l’offre ne souffre pas d’un problème de satisfaction, mais de visibilité. Un risque technique peu encadré : La sinistralité est maîtrisée, mais l’absence de sélection du véhicule à la souscription expose le contrat à un sinistre majeur. Les équipes Sinistres suggèrent une limite de garantie. Une offre simple à vendre, mais méconnue : Le réseau juge les arguments efficaces (ni franchise ni malus), mais la communication reste limitée et une partie des conseillers perçoit à tort le contrat comme peu rentable. Un pilotage dispersé : Les indicateurs sont répartis entre plusieurs tableaux de bord et le parcours digital (consultations, devis, transformation) est peu suivi : d’où la conception d’un dispositif de KPI dédié.
 - Recommandations : Court terme : stabiliser le portefeuille : Mieux exploiter les campagnes emailing et newsletters existantes (ciblage, cas d’usage concrets), réaligner le réseau en corrigeant les idées reçues sur la rentabilité, puis renforcer progressivement la communication externe. Moyen terme : faire évoluer l’offre : Une feuille de route sur deux à trois ans : comprendre les besoins des petites associations, comparer trois options d’évolution du contrat, tester la proposition de valeur, sécuriser le modèle juridique et expérimenter avant de généraliser. Leviers jugés non prioritaires : J’ai aussi argumenté pourquoi certains chantiers (projet CRM, refonte du référencement et de la page web) devaient attendre, pour concentrer les efforts sur l’impact le plus rapide.
@@ -73,15 +74,15 @@ J’ai croisé données économiques, sinistralité et retours métiers, puis co
 
 Communication interne · MAIF (2024–2026) — https://victortravers79-hash.github.io/cv-interactif/realisations/newsletter-de-veille-assurance/
 
-J’ai conçu et animé une newsletter bimensuelle pour le réseau commercial, en transformant la veille marché en contenus directement utiles aux équipes.
+J’ai conçu et animé une newsletter envoyée deux fois par mois au réseau commercial, en transformant la veille marché en contenus directement utiles aux équipes.
 
 - Contexte : Rendre les tendances de marché et informations utiles aux offres compréhensibles et exploitables par les équipes commerciales.
 - Repères : 200+ collaborateurs destinataires ; 60 % taux d’ouverture ; 15 % taux de clic
 - Méthode : Sélectionner les informations pertinentes à partir de la veille marché, de la concurrence et des enjeux offres. Rédiger et hiérarchiser les sujets dans un format court, orienté besoins du réseau. Diffuser deux fois par mois et suivre les taux d’ouverture et de clic pour apprécier l’intérêt des contenus.
 - Ce qui a été produit : Newsletter régulière de diffusion des connaissances marché auprès de plus de 200 collaborateurs.
-- Résultat et portée réelle : Newsletter diffusée à plus de 200 collaborateurs, avec 60 % d’ouverture et 15 % de clics déclarés.
-- Limites : Les périodes de mesure et définitions exactes des taux sont à confirmer avant une publication publique.
-- Façon de travailler : Écoute et communication adaptée : J’ai reformulé des sujets techniques en contenus utiles à plus de 200 collaborateurs commerciaux. Organisation et méthode : J’ai tenu une diffusion bimensuelle et suivi les taux d’ouverture et de clic.
+- Résultat et portée réelle : Newsletter diffusée à plus de 200 collaborateurs, avec 60 % d’ouverture et 15 % de clics.
+- Périmètre : Taux d’ouverture et de clic suivis à chaque envoi : ils mesurent l’intérêt pour les contenus, pas un effet commercial.
+- Façon de travailler : Écoute et communication adaptée : J’ai reformulé des sujets techniques en contenus utiles à plus de 200 collaborateurs commerciaux. Organisation et méthode : J’ai tenu une diffusion deux fois par mois et suivi les taux d’ouverture et de clic.
 - Ce qu’un recruteur peut évaluer : Transformer une analyse experte en communication opérationnelle mesurable.
 
 ### Développer un réseau LinkedIn de 300 à 4 800 relations
@@ -95,7 +96,7 @@ J’ai construit une ligne éditoriale consacrée à l’assurance et fait évol
 - Méthode : Organiser une veille thématique et identifier les questions pertinentes pour les professionnels de l’assurance. Produire régulièrement des analyses et décryptages, en expérimentant notamment des publications, carrousels, vidéos ou podcasts. Examiner chaque semaine impressions, engagements, qualité des commentaires, profils et localisation de l’audience, puis ajuster sujets, formats et approche éditoriale.
 - Ce qui a été produit : Ligne éditoriale spécialisée, publications récurrentes, expérimentation de formats et suivi d’indicateurs de diffusion et d’engagement.
 - Résultat et portée réelle : Mon réseau LinkedIn est passé d’environ 300 à près de 4 800 relations en 18 mois, avec environ quatre publications et 70 engagements par semaine.
-- Limites : Les chiffres concernent un projet personnel et des indicateurs de visibilité. Ils ne constituent pas des résultats de vente ou de génération de prospects.
+- Périmètre : Des indicateurs de visibilité issus d’un projet personnel, distincts de résultats commerciaux.
 - Façon de travailler : Curiosité et autonomie : J’ai défini puis animé une ligne éditoriale de manière autonome, en m’appuyant sur une veille sectorielle. Analyse et remise en question : J’ai pris en compte les indicateurs, les commentaires et le profil de l’audience pour faire évoluer les contenus.
 - Ce qu’un recruteur peut évaluer : Tester, mesurer et ajuster une stratégie de contenu avec des indicateurs suivis dans le temps.
 
@@ -112,7 +113,7 @@ J’ai étudié les demandes de souscription de collectivités et d’associatio
 - Méthode : Étudier les demandes de souscription : mesurer les risques, vérifier les conditions d’acceptation et intervenir dans le processus d’acceptation ou de refus selon les règles applicables. Élaborer, contrôler et suivre les contrats : projets de contrats, saisie, émission, avenants, aménagements, résiliations et modifications. Analyser les cahiers des charges d’une dizaine d’appels d’offres et assister les clients ainsi que le réseau commercial sur les aspects contractuels et techniques.
 - Ce qui a été produit : Études de risques et de demandes de souscription, projets et modifications de contrats, réponses techniques et assistance aux clients et au réseau commercial.
 - Résultat et portée réelle : Participation au traitement des demandes de souscription et à la gestion de contrats IARD, y compris l’analyse d’une dizaine de dossiers d’appels d’offres.
-- Limites : Le niveau de délégation individuelle pour les décisions d’acceptation ou de refus reste à préciser ; aucun volume de contrats conclus ni taux de transformation n’est revendiqué.
+- Périmètre : Intervention dans le processus d’acceptation ou de refus selon les règles du service ; volumes de contrats et taux de transformation non communiqués.
 - Façon de travailler : Rigueur et discernement : J’ai vérifié les éléments nécessaires à l’appréciation des risques et les conditions de souscription. Communication et conseil : J’ai assisté le réseau commercial et les clients dans leurs questions techniques et contractuelles. Organisation : J’ai suivi les contrats dans leur durée, de l’élaboration aux avenants et résiliations.
 - Ce qu’un recruteur peut évaluer : Une compréhension concrète des critères de sélection des risques, de la vie contractuelle et des besoins du réseau commercial, utile pour apprécier la faisabilité des offres et des parcours.
 
@@ -123,11 +124,11 @@ Sinistres corporels · MAPA (2023–2024) — https://victortravers79-hash.githu
 J’ai géré un portefeuille de sinistres corporels, conseillé les assurés tout au long de leurs dossiers et coordonné les intervenants internes ou externes nécessaires.
 
 - Contexte : Chez MAPA Assurances, gestion d’un portefeuille de dossiers de sinistres corporels légers (GAV, Auto et responsabilité civile), avec une relation client suivie et la coordination des parties prenantes.
-- Repères : 2023–2024 période de gestion des sinistres corporels ; < 15 % AIPP niveau des dossiers corporels légers, selon mon parcours
+- Repères : 2023–2024 période de gestion des sinistres corporels ; < 15 % AIPP niveau des dossiers corporels légers
 - Méthode : Accueillir et conseiller les assurés de mon portefeuille dans une relation de confiance ; expliquer les modalités applicables à leur dossier. Ouvrir et instruire les demandes : vérifier, renseigner et analyser les informations, examiner les éléments contractuels et réaliser les opérations de gestion. Assurer un suivi proactif, solliciter si nécessaire les intervenants internes ou externes et coordonner leurs prestations.
 - Ce qui a été produit : Dossiers corporels instruits et suivis, informations fiables pour leur traitement, échanges avec les assurés et coordination des interventions nécessaires.
 - Résultat et portée réelle : Prise en charge du suivi de dossiers corporels légers et de la relation avec les assurés, avec coordination des intervenants concernés.
-- Limites : Ni le volume exact du portefeuille, ni les délais de règlement, ni un taux de satisfaction ne sont documentés. Aucun dossier médical ou client n’est présenté.
+- Périmètre : Par confidentialité, aucun dossier médical ou client n’est présenté ; volumes et délais ne sont pas communiqués.
 - Façon de travailler : Écoute et communication adaptée : J’informais les assurés des modalités de leur dossier et assurais un contact régulier au cours du traitement. Organisation et coordination : Je sollicitais et coordonnais les intervenants internes ou externes nécessaires à l’instruction des dossiers. Rigueur : Je vérifiais et analysais les informations et pièces nécessaires aux opérations de gestion.
 - Ce qu’un recruteur peut évaluer : Comprendre les difficultés du parcours de gestion au-delà de la promesse commerciale, et identifier les impacts possibles sur le service et la lisibilité des garanties.
 
@@ -142,7 +143,7 @@ J’ai recueilli les déclarations de sinistres automobiles, suivi les dossiers 
 - Méthode : Accueillir l’assuré, écouter sa situation et recueillir les faits nécessaires à l’ouverture du dossier. Renseigner et vérifier les informations permettant le suivi du sinistre, dans le cadre des procédures et garanties applicables. Informer les assurés des prochaines étapes ; pratiquer, lorsque la situation s’y prête, le rebond commercial vers des propositions de contrats.
 - Ce qui a été produit : Déclarations enregistrées, dossiers ouverts et suivis, informations transmises aux assurés et propositions commerciales lorsque pertinentes.
 - Résultat et portée réelle : Expérience de contact client et de traitement récurrent de déclarations, avec un volume d’environ vingt déclarations par jour.
-- Limites : Volume d’activité propre à ce CDD de 2022, non extrapolable aux expériences MAPA ou MAIF VIE. Aucun taux de satisfaction ni de transformation commerciale n’est revendiqué.
+- Périmètre : Volume propre à ce CDD de 2022 ; taux de satisfaction et de transformation non communiqués.
 - Façon de travailler : Écoute et pédagogie : Je recueillais les déclarations des assurés et leur expliquais les principales étapes du traitement. Réactivité et méthode : Je traitais environ vingt déclarations téléphoniques par jour, en renseignant les éléments nécessaires à l’ouverture des dossiers.
 - Ce qu’un recruteur peut évaluer : Savoir prendre en compte le vécu des assurés dès le premier contact et relier les garanties à la compréhension du parcours de gestion.
 
@@ -157,7 +158,7 @@ J’ai traité des dossiers d’assurance de personnes en vérifiant les pièces
 - Méthode : Analyser la situation contractuelle et vérifier la présence et la conformité des pièces utiles au traitement. Appliquer les règles fiscales et de gestion pertinentes et participer au traitement des opérations, notamment les règlements. Traiter les demandes de modification de clauses bénéficiaires et accompagner les échanges nécessaires au bon suivi des dossiers.
 - Ce qui a été produit : Dossiers d’assurance de personnes instruits, vérifications contractuelles et fiscales et traitement de demandes relatives aux clauses bénéficiaires.
 - Résultat et portée réelle : Une expérience opérationnelle des situations où la technicité du contrat doit s’articuler à la clarté des échanges avec les bénéficiaires.
-- Limites : Aucun volume de dossiers ni délai moyen de traitement n’est communiqué ; il ne s’agit pas d’une activité indépendante de conseil juridique ou fiscal.
+- Périmètre : Volumes et délais non communiqués ; une activité de gestion encadrée, distincte du conseil juridique ou fiscal.
 - Façon de travailler : Rigueur et précision : J’ai contrôlé les pièces, les dispositions contractuelles et l’application des règles fiscales utiles aux opérations de gestion. Écoute et tact : Ces dossiers exigent d’expliquer des règles parfois complexes dans des situations personnelles sensibles.
 - Ce qu’un recruteur peut évaluer : Relier les exigences contractuelles et fiscales au vécu des bénéficiaires, particulièrement utile pour les offres d’assurance de personnes et l’analyse des parcours.
 
@@ -174,7 +175,7 @@ J’ai analysé les difficultés d’assurance des collectivités en croisant dr
 - Méthode : Identifier et classer les risques rencontrés par les collectivités : dommages aux biens, responsabilité envers les usagers, flottes automobiles, risques statutaires et risques émergents. Examiner le cadre juridique des marchés publics d’assurance : appel d’offres, procédures adaptées ou négociées, cahiers des charges et réserves contractuelles. Confronter les sources juridiques et les analyses sectorielles aux situations observées lors de mon alternance chez Groupama et aux points de vue professionnels mobilisés dans le mémoire. Comparer les effets des différentes procédures sur l’évaluation du risque et les échanges entre assureurs et collectivités, puis formuler des pistes d’évolution avec leurs limites.
 - Ce qui a été produit : Mémoire de Master 2 « L’assurabilité des collectivités territoriales à travers la procédure de passation des marchés publics », organisé autour des risques assurantiels, du cadre juridique, des effets des procédures sur le marché et de pistes d’amélioration.
 - Résultat et portée réelle : Une analyse juridique et opérationnelle documentée, faisant ressortir les tensions entre mise en concurrence, dialogue contractuel et bonne appréciation du risque, puis plusieurs propositions argumentées. Aucun impact réglementaire ou économique directement attribuable à ce mémoire n’est revendiqué.
-- Limites : Étude universitaire rédigée en 2023 : les textes, seuils et pratiques juridiques présentés sont ceux analysés à l’époque. Les pistes de réforme et d’organisation du risque sont des propositions de recherche, non des dispositifs mis en œuvre ou un avis juridique actualisé.
+- Périmètre : Étude rédigée en 2023 à partir des textes alors en vigueur : ses pistes sont des propositions de recherche, pas un avis juridique actualisé.
 - Question de recherche : Dans quelle mesure les procédures de passation des marchés publics d’assurance influent-elles sur l’assurabilité des collectivités territoriales, et comment mieux articuler concurrence, dialogue et appréciation des risques ?
 - Constats : Un dialogue parfois contraint : La procédure d’appel d’offres et des cahiers des charges très encadrés peuvent limiter les échanges nécessaires pour apprécier précisément les risques et adapter les garanties (pp. 52–60). Des tensions techniques et économiques : Les contraintes de notation, la concurrence tarifaire et les réserves contractuelles peuvent accentuer le décalage entre garanties demandées et risque effectivement accepté (pp. 61–67). Des procédures à comparer selon les besoins : Les procédures adaptées ou négociées ouvrent, sous conditions, davantage de possibilités de dialogue que l’appel d’offres classique. Leur intérêt dépend de leur cadre d’utilisation (pp. 68–71).
 - Pistes : Renforcer les possibilités d’échange : Étudier des évolutions des procédures et des cahiers des charges permettant de mieux discuter les garanties, les risques et les besoins réels, dans le respect du droit applicable (pp. 73–77). Mieux piloter les risques en interne : Développer la prévention, une culture du risque et, selon les situations, des mécanismes d’auto-assurance pour les sinistres les plus fréquents et de faible gravité (pp. 79–80). Explorer des solutions de mutualisation : Examiner l’idée d’une captive d’assurance réunissant des collectivités, tout en signalant les obstacles juridiques, organisationnels et économiques d’une telle hypothèse (pp. 80–82). Le mémoire examine aussi l’idée d’une assurance obligatoire des collectivités, mais souligne les difficultés et risques majeurs d’une telle généralisation (pp. 77–78). Cette proposition n’est pas présentée comme une recommandation opérationnelle.
@@ -192,9 +193,9 @@ J’ai mobilisé mes connaissances en droit des assurances dans l’analyse des 
 - Méthode : Vérifier les pièces, conditions contractuelles et règles fiscales utiles au traitement d’opérations en assurance de personnes. Examiner les garanties et les documents liés à l’analyse des demandes de souscription en IARD. Confronter les exigences du contrat aux modalités opérationnelles de souscription ou de gestion, sans se substituer à un juriste conseil.
 - Ce qui a été produit : Contrôles de pièces, analyses et modifications de clauses contractuelles, traitement des situations de gestion dans des cadres réglementés.
 - Résultat et portée réelle : Mobilisation de connaissances juridiques acquises en formation, dans les opérations contractuelles et de souscription réalisées chez Groupama et MAIF VIE.
-- Limites : Il s’agit d’une expérience d’application pratique des règles de l’assurance, pas de consultation juridique indépendante. Les fiches Groupama et MAIF VIE en détaillent les contextes.
+- Périmètre : Une application des règles dans des opérations de gestion, distincte du conseil juridique. Les fiches Groupama et MAIF VIE en détaillent les contextes.
 - Façon de travailler : Rigueur : J’ai appliqué les dispositions contractuelles, vérifié les pièces et tenu compte des règles fiscales en assurance de personnes. Approche transversale : J’ai mobilisé des connaissances juridiques dans des contextes différents : gestion de contrats et souscription.
-- Ce qu’un recruteur peut évaluer : Une connaissance concrète des conséquences des règles juridiques sur la vie du contrat d'assurance.
+- Ce qu’un recruteur peut évaluer : Une connaissance concrète des conséquences des règles juridiques sur la vie du contrat d’assurance.
 
 ## Innovation, projets et engagement
 
@@ -209,38 +210,38 @@ J’ai conçu un dispositif de veille et de production de contenus associant Mak
 - Méthode : Concevoir des automatisations de collecte et de classement des actualités et publications sectorielles. Utiliser des outils d’IA pour produire des synthèses, en conservant une analyse critique et une logique de contrôle éditorial. Organiser la préparation et la diffusion des contenus sur différents supports, notamment WordPress.
 - Ce qui a été produit : Un dispositif de veille et de production de contenus associant Make, outils d’IA et publication web.
 - Résultat et portée réelle : Chaîne de veille développée et utilisée dans le cadre de mes projets personnels, pour alimenter l’analyse et la production de contenus.
-- Limites : Aucun gain de temps, coût économisé ou taux d’automatisation n’est avancé sans mesure vérifiée.
+- Périmètre : Gains de temps et de coûts non mesurés : je n’avance donc aucun chiffre.
 - Façon de travailler : Autonomie et apprentissage : J’ai appris à assembler des outils d’automatisation et d’IA pour répondre à mon propre besoin de veille. Organisation et amélioration continue : J’ai structuré des étapes distinctes pour collecter, analyser et préparer les informations.
 - Ce qu’un recruteur peut évaluer : Savoir concevoir un processus marketing récurrent et articuler outils, sources et contrôle éditorial.
 
-### Concevoir une solution d’éducation financière — 2e au Challenge S.M.A.R.T.
+### Concevoir un jeu de société d’éducation financière — 2e au Challenge S.M.A.R.T.
 
 Challenge étudiant · France Assureurs (2025) — https://victortravers79-hash.github.io/cv-interactif/realisations/challenge-smart-education-financiere/
 
-En équipe, j’ai participé à la conception d’une solution d’éducation financière en 36 heures et à sa présentation devant un jury de professionnels de l’assurance.
+En équipe, j’ai participé à la conception d’un jeu de société d’éducation financière en 36 heures et à sa présentation devant un jury de professionnels de l’assurance.
 
-- Contexte : Conception en équipe d’une proposition de solution sur l’éducation financière dans un format intensif de challenge.
+- Contexte : Conception en équipe d’un jeu de société d’éducation financière pour les jeunes, dans un format intensif de challenge : apprendre à tenir un budget et à mesurer l’utilité d’une assurance.
 - Repères : 2e / 6 place parmi les équipes ; 36 h durée du challenge ; 10 membres du jury
-- Méthode : Définir un problème lié à l’éducation financière et imaginer une solution répondant à un public identifié. Concevoir une proposition collective en temps contraint, au sein d’une équipe de trois étudiants. Formaliser et présenter un pitch devant un jury de décideurs du secteur.
-- Ce qui a été produit : Proposition de solution et soutenance orale collective devant le jury.
+- Méthode : Imaginer un plateau qui fait vivre une année scolaire mois par mois, avec un budget de départ de 2 000 € : revenus, dépenses imposées, choix de consommation et imprévus. Écrire des scénarios où le joueur décide de s’assurer ou non (vélo, smartphone, mutuelle, logement, véhicule, garantie rattrapage d’examen) ou de placer 4 000 € en assurance-vie ou en cryptomonnaie, puis découvre l’effet d’un imprévu sur sa trésorerie. Concevoir le jeu à trois étudiants en temps contraint, puis le présenter en pitch devant un jury de décideurs du secteur.
+- Ce qui a été produit : Un plateau de jeu et des cartes de scénarios d’assurance et d’imprévus, présentés lors d’une soutenance collective devant le jury.
 - Résultat et portée réelle : 2e place parmi six équipes à l’issue du challenge étudiant 2025.
-- Limites : Cette réalisation atteste d’un exercice de conception et de présentation, pas d’un produit commercialisé.
-- Façon de travailler : Coopération : J’ai participé à la conception d’une solution au sein d’une équipe de trois étudiants pendant un challenge de 36 heures. Écoute et communication adaptée : Notre équipe a présenté et argumenté une solution devant un jury de décideurs.
+- Périmètre : Un exercice de conception et de pitch, pas un produit commercialisé.
+- Façon de travailler : Coopération : J’ai participé à la conception d’un jeu de société au sein d’une équipe de trois étudiants pendant un challenge de 36 heures. Écoute et communication adaptée : Notre équipe a présenté et argumenté son jeu devant un jury de décideurs.
 - Ce qu’un recruteur peut évaluer : Passer rapidement de l’identification d’un besoin à une proposition argumentée et présentable.
 
 ### Coordonner 11 bénévoles et contribuer à six actions associatives
 
 Engagement associatif · Rotaract Niort (2021–2023) — https://victortravers79-hash.github.io/cv-interactif/realisations/engagement-associatif-rotaract/
 
-Comme vice-président, j’ai participé à l’organisation de six actions associatives et à la coordination de onze bénévoles, dans un cadre collectif non hiérarchique.
+Comme vice-président, j’ai coordonné onze bénévoles et contribué à l’organisation de six actions associatives, dans un cadre collectif non hiérarchique.
 
-- Contexte : En tant que vice-président du Rotaract de Niort, j’ai participé à l’organisation d’actions associatives et à la coordination d’une équipe de bénévoles.
+- Contexte : En tant que vice-président du Rotaract de Niort, j’ai coordonné une équipe de bénévoles et contribué à l’organisation d’actions associatives.
 - Repères : 11 bénévoles coordonnés ; 6 actions associatives organisées ; 2 ans de vice-présidence (2021–2023)
-- Méthode : Participer à la préparation d’actions avec une équipe de onze bénévoles. Contribuer à la répartition et à la coordination des interventions bénévoles. Prendre part à l’organisation de six actions associatives sur deux années.
-- Ce qui a été produit : Participation à l’organisation de six actions associatives avec une équipe de onze bénévoles.
-- Résultat et portée réelle : Six actions réalisées avec ma contribution à leur organisation et à la coordination des bénévoles.
-- Limites : Il s’agit d’un engagement associatif, sans responsabilité hiérarchique salariée ni résultat financier chiffré.
-- Façon de travailler : Coopération : J’ai travaillé avec onze bénévoles pour contribuer à la réalisation de six actions associatives. Capacité à fédérer : Mon rôle de vice-président m’a amené à participer à la coordination d’une équipe de onze bénévoles, dans un cadre non hiérarchique.
+- Méthode : Préparer les actions avec une équipe de onze bénévoles. Répartir et coordonner les interventions des bénévoles. Organiser en équipe six actions associatives sur deux années.
+- Ce qui a été produit : Six actions associatives organisées avec une équipe de onze bénévoles.
+- Résultat et portée réelle : Six actions réalisées, avec ma contribution à leur organisation et à la coordination des bénévoles.
+- Périmètre : Un engagement bénévole, sans lien hiérarchique ni enjeu financier.
+- Façon de travailler : Coopération : J’ai travaillé avec onze bénévoles pour contribuer à la réalisation de six actions associatives. Capacité à fédérer : Mon rôle de vice-président m’a amené à coordonner une équipe de onze bénévoles, dans un cadre non hiérarchique.
 - Ce qu’un recruteur peut évaluer : Pouvoir coopérer, mobiliser des contributions volontaires et structurer une action collective.
 
 ## Contact

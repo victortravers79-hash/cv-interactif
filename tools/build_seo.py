@@ -407,6 +407,7 @@ Faits repris du portfolio, pour répondre directement aux questions les plus fr�
 - Ville : Niort.
 - Formation : DUT Gestion des entreprises et des administrations (IUT de Niort, 2016–2018) ; Licence de droit des assurances (Pôle universitaire de Niort, Université de Poitiers, 2018–2021) ; Master de droit des assurances (Pôle universitaire de Niort, Université de Poitiers, 2021–2023) ; titre RNCP Bac+5 Management du marketing et de la relation client en assurance (IFPASS et ICD Business School, 2024–2026, en alternance à la MAIF).
 - Domaines : marketing des offres IARD, études de marché et benchmarks, analyse de portefeuille et de sinistralité, indicateurs de pilotage (KPI), souscription IARD, gestion des sinistres, assurance de personnes, droit des assurances, veille stratégique.
+- Outil principal : Excel.
 - Résultats mesurés : 60 % d’ouverture pour sa newsletter de veille, diffusée à plus de 200 collaborateurs MAIF ; réseau LinkedIn passé de 300 à 4 800 relations en 18 mois ; 2e sur 6 équipes au Challenge S.M.A.R.T. de France Assureurs (2025) ; KPI de la mission Auto-Mission repris par le chargé de marketing mobilité de la MAIF.
 - Contact : victortravers79@gmail.com ; LinkedIn https://www.linkedin.com/in/victor-travers
 """
@@ -440,7 +441,7 @@ def llms_full(proofs, groups):
             if p.get("kpis"):
                 out.append("- Repères : " + " ; ".join(f"{k['value']} {k['label']}" for k in p["kpis"]) + "\n")
             out.append("- Méthode : " + " ".join(p["method"]) + "\n")
-            out.append(f"- Ce qui a été produit : {p['deliverable']}\n- Résultat et portée réelle : {p['result']}\n- Limites : {p['nuance']}\n")
+            out.append(f"- Ce qui a été produit : {p['deliverable']}\n- Résultat et portée réelle : {p['result']}\n- Périmètre : {p['nuance']}\n")
             if p.get("diagnostic"):
                 d = p["diagnostic"]
                 out.append(f"- Question du diagnostic : {d['question']}\n")

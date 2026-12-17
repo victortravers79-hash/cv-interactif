@@ -335,7 +335,7 @@
   /* ---------- 7. Apparitions en cascade ---------- */
   function reveals(){
     revealGroup($$('.timeline-intro,.timeline-nav,.timeline-foot'));
-    revealGroup($$('.about>p,.about-more'));
+    revealGroup($$('.about>p,.about-points>li'));
     revealGroup($$('.journey-card'));
     revealGroup($$('.contact-text>*:not(h2)'));
     var photo=$('.contact-photo'),fig=$('#contactFigure');

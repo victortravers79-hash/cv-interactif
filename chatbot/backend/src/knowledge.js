@@ -422,7 +422,7 @@ export const EXPERIENCES = [
     "id": "smart",
     "tag": "Challenge étudiant · France Assureurs (2025)",
     "title": "Concevoir un jeu de société d’éducation financière — 2e au Challenge S.M.A.R.T.",
-    "context": "Conception en équipe d’un jeu de société d’éducation financière pour les jeunes, dans un format intensif de challenge : apprendre à tenir un budget et à mesurer l’utilité d’une assurance.",
+    "context": "Les jeunes perçoivent souvent l’assurance comme opaque et complexe. En équipe, nous avons conçu en format intensif un jeu de société d’éducation financière pour les lycéens : apprendre à tenir un budget et à comprendre l’utilité d’une assurance avant leurs premières responsabilités.",
     "kpis": [
       {
         "value": "2e / 6",

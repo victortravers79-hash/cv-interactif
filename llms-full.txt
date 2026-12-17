@@ -220,7 +220,7 @@ Challenge étudiant · France Assureurs (2025) — https://victortravers79-hash.
 
 En équipe, j’ai participé à la conception d’un jeu de société d’éducation financière en 36 heures et à sa présentation devant un jury de professionnels de l’assurance.
 
-- Contexte : Conception en équipe d’un jeu de société d’éducation financière pour les jeunes, dans un format intensif de challenge : apprendre à tenir un budget et à mesurer l’utilité d’une assurance.
+- Contexte : Les jeunes perçoivent souvent l’assurance comme opaque et complexe. En équipe, nous avons conçu en format intensif un jeu de société d’éducation financière pour les lycéens : apprendre à tenir un budget et à comprendre l’utilité d’une assurance avant leurs premières responsabilités.
 - Repères : 2e / 6 place parmi les équipes ; 36 h durée du challenge ; 10 membres du jury
 - Méthode : Imaginer un plateau qui fait vivre une année scolaire mois par mois, avec un budget de départ de 2 000 € : revenus, dépenses imposées, choix de consommation et imprévus. Écrire des scénarios où le joueur décide de s’assurer ou non (vélo, smartphone, mutuelle, logement, véhicule, garantie rattrapage d’examen) ou de placer 4 000 € en assurance-vie ou en cryptomonnaie, puis découvre l’effet d’un imprévu sur sa trésorerie. Concevoir le jeu à trois étudiants en temps contraint, puis le présenter en pitch devant un jury de décideurs du secteur.
 - Ce qui a été produit : Un plateau de jeu et des cartes de scénarios d’assurance et d’imprévus, présentés lors d’une soutenance collective devant le jury.

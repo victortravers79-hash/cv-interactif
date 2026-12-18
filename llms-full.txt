@@ -17,7 +17,7 @@ Faits repris du portfolio, pour répondre directement aux questions les plus fr�
 - Résultats mesurés : 60 % d’ouverture pour sa newsletter de veille, diffusée à plus de 200 collaborateurs MAIF ; réseau LinkedIn passé de 300 à 4 800 relations en 18 mois ; 2e sur 6 équipes au Challenge S.M.A.R.T. de France Assureurs (2025) ; KPI de la mission Auto-Mission repris par le chargé de marketing mobilité de la MAIF.
 - Contact : victortravers79@gmail.com ; LinkedIn https://www.linkedin.com/in/victor-travers
 
-Source : https://victortravers79-hash.github.io/cv-interactif/ — texte mis à jour le 2026-12-17.
+Source : https://victortravers79-hash.github.io/cv-interactif/ — texte mis à jour le 2026-12-18.
 
 ## Marketing, études et communication
 
@@ -218,15 +218,15 @@ J’ai conçu un dispositif de veille et de production de contenus associant Mak
 
 Challenge étudiant · France Assureurs (2025) — https://victortravers79-hash.github.io/cv-interactif/realisations/challenge-smart-education-financiere/
 
-En équipe, j’ai participé à la conception d’un jeu de société d’éducation financière en 36 heures et à sa présentation devant un jury de professionnels de l’assurance.
+En équipe, j’ai participé à la conception d’un jeu de société d’éducation financière en 36 heures et à sa présentation devant un jury de professionnels de l’assurance, puis je l’ai testé en atelier avec des lycéens à la MAIF.
 
 - Contexte : Les jeunes perçoivent souvent l’assurance comme opaque et complexe. En équipe, nous avons conçu en format intensif un jeu de société d’éducation financière pour les lycéens : apprendre à tenir un budget et à comprendre l’utilité d’une assurance avant leurs premières responsabilités.
 - Repères : 2e / 6 place parmi les équipes ; 36 h durée du challenge ; 10 membres du jury
-- Méthode : Imaginer un plateau qui fait vivre une année scolaire mois par mois, avec un budget de départ de 2 000 € : revenus, dépenses imposées, choix de consommation et imprévus. Écrire des scénarios où le joueur décide de s’assurer ou non (vélo, smartphone, mutuelle, logement, véhicule, garantie rattrapage d’examen) ou de placer 4 000 € en assurance-vie ou en cryptomonnaie, puis découvre l’effet d’un imprévu sur sa trésorerie. Concevoir le jeu à trois étudiants en temps contraint, puis le présenter en pitch devant un jury de décideurs du secteur.
+- Méthode : Imaginer un plateau qui fait vivre une année scolaire mois par mois, avec un budget de départ de 2 000 € : revenus, dépenses imposées, choix de consommation et imprévus. Écrire des scénarios où le joueur décide de s’assurer ou non (vélo, smartphone, mutuelle, logement, véhicule, garantie rattrapage d’examen) ou de placer 4 000 € en assurance-vie ou en cryptomonnaie, puis découvre l’effet d’un imprévu sur sa trésorerie. Concevoir le jeu à trois étudiants en temps contraint, puis le présenter en pitch devant un jury de décideurs du secteur. Le transformer ensuite en atelier : faire jouer des lycéens, puis échanger avec eux sur la gestion d’un budget étudiant, les bons choix et le rôle de l’assurance.
 - Ce qui a été produit : Un plateau de jeu et des cartes de scénarios d’assurance et d’imprévus, présentés lors d’une soutenance collective devant le jury.
-- Résultat et portée réelle : 2e place parmi six équipes à l’issue du challenge étudiant 2025.
-- Périmètre : Un exercice de conception et de pitch, pas un produit commercialisé.
-- Façon de travailler : Coopération : J’ai participé à la conception d’un jeu de société au sein d’une équipe de trois étudiants pendant un challenge de 36 heures. Écoute et communication adaptée : Notre équipe a présenté et argumenté son jeu devant un jury de décideurs.
+- Résultat et portée réelle : 2e place parmi six équipes à l’issue du challenge étudiant 2025. Le jeu a ensuite été testé lors d’un atelier à la MAIF, avec cinq lycéens de seconde en stage à la Direction financière : ils ont souligné sa simplicité et le moment amusant qu’il leur a offert.
+- Périmètre : Un jeu testé en atelier auprès de lycéens, pas un produit commercialisé.
+- Façon de travailler : Coopération : J’ai participé à la conception d’un jeu de société au sein d’une équipe de trois étudiants pendant un challenge de 36 heures. Écoute et communication adaptée : Notre équipe a présenté et argumenté son jeu devant un jury de décideurs. Persévérance : Après le challenge, j’ai poursuivi le projet jusqu’à l’animer en atelier auprès de cinq lycéens à la MAIF.
 - Ce qu’un recruteur peut évaluer : Passer rapidement de l’identification d’un besoin à une proposition argumentée et présentable.
 
 ### Coordonner 11 bénévoles et contribuer à six actions associatives

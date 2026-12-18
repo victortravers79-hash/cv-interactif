@@ -440,11 +440,12 @@ export const EXPERIENCES = [
     "method": [
       "Imaginer un plateau qui fait vivre une année scolaire mois par mois, avec un budget de départ de 2 000 € : revenus, dépenses imposées, choix de consommation et imprévus.",
       "Écrire des scénarios où le joueur décide de s’assurer ou non (vélo, smartphone, mutuelle, logement, véhicule, garantie rattrapage d’examen) ou de placer 4 000 € en assurance-vie ou en cryptomonnaie, puis découvre l’effet d’un imprévu sur sa trésorerie.",
-      "Concevoir le jeu à trois étudiants en temps contraint, puis le présenter en pitch devant un jury de décideurs du secteur."
+      "Concevoir le jeu à trois étudiants en temps contraint, puis le présenter en pitch devant un jury de décideurs du secteur.",
+      "Le transformer ensuite en atelier : faire jouer des lycéens, puis échanger avec eux sur la gestion d’un budget étudiant, les bons choix et le rôle de l’assurance."
     ],
     "deliverable": "Un plateau de jeu et des cartes de scénarios d’assurance et d’imprévus, présentés lors d’une soutenance collective devant le jury.",
-    "result": "2e place parmi six équipes à l’issue du challenge étudiant 2025.",
-    "nuance": "Un exercice de conception et de pitch, pas un produit commercialisé.",
+    "result": "2e place parmi six équipes à l’issue du challenge étudiant 2025. Le jeu a ensuite été testé lors d’un atelier à la MAIF, avec cinq lycéens de seconde en stage à la Direction financière : ils ont souligné sa simplicité et le moment amusant qu’il leur a offert.",
+    "nuance": "Un jeu testé en atelier auprès de lycéens, pas un produit commercialisé.",
     "contribution": "Passer rapidement de l’identification d’un besoin à une proposition argumentée et présentable.",
     "behaviorHighlights": [
       {
@@ -454,11 +455,15 @@ export const EXPERIENCES = [
       {
         "label": "Écoute et communication adaptée",
         "evidence": "Notre équipe a présenté et argumenté son jeu devant un jury de décideurs."
+      },
+      {
+        "label": "Persévérance",
+        "evidence": "Après le challenge, j’ai poursuivi le projet jusqu’à l’animer en atelier auprès de cinq lycéens à la MAIF."
       }
     ],
     "shortTitle": "Concevoir un jeu de société d’éducation financière — 2e au Challenge S.M.A.R.T.",
     "category": "Projet collectif",
-    "preview": "En équipe, j’ai participé à la conception d’un jeu de société d’éducation financière en 36 heures et à sa présentation devant un jury de professionnels de l’assurance."
+    "preview": "En équipe, j’ai participé à la conception d’un jeu de société d’éducation financière en 36 heures et à sa présentation devant un jury de professionnels de l’assurance, puis je l’ai testé en atelier avec des lycéens à la MAIF."
   },
   {
     "id": "memoire",

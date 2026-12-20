@@ -4,6 +4,15 @@
 
 Version **V10.9**, destinée à permettre aux recruteurs de découvrir les expériences professionnelles de Victor Travers (marketing, droit des assurances, souscription, sinistres, veille et IA).
 
+## Accueil dynamique (décembre 2026)
+
+Le site a désormais deux entrées :
+
+- **`index.html` — l’accueil dynamique.** Page de présentation animée : titre à mots tournants, bandeau défilant (compétences en grand, entreprises du parcours en petit), cinq réalisations phares en cartes qui s’empilent au défilement, expertises dépliables menant aux 14 pages, frise du parcours en trois bandes (la même que celle du portfolio interactif), puis contact et chatbot. Défilement fluide avec Lenis (`assets/vendor/lenis/`, licence MIT) ; animations GSAP et ScrollTrigger déjà présents dans `assets/vendor/gsap/`. Sous « réduire les animations », tout reste immobile et lisible.
+- **`interactif.html` — le portfolio interactif (ancien accueil).** Sélection par critères, vue Formation, catalogue et fiches `#projet-…`. Son contenu est inchangé ; seuls l’adresse canonique et le titre de l’onglet ont changé. Les liens « Voir dans le portfolio interactif » des pages de réalisations, le lien « Formation » de leur menu et les liens du chatbot y mènent.
+
+`tools/build_seo.py` lit maintenant les réalisations dans `interactif.html` (tableaux `proofs` et `catalogueGroups`), y met à jour les blocs `pages-statiques`, et écrit les données structurées de l’accueil (`ld-home`) dans `index.html`. Le sitemap compte une adresse de plus (`interactif.html`).
+
 ## Expérience recruteur
 
 - La page d'accueil annonce explicitement la recherche d'un poste en **marketing dans l'assurance dès le 1er janvier 2027**, avec accès direct à l'email et au téléphone.
@@ -35,8 +44,8 @@ Les quatre cartes de thématiques listent les réalisations qu’elles contienne
 
 - Chaque réalisation a sa propre page statique dans `realisations/<adresse>/`, avec titre court, description, adresse canonique, balises de partage (Open Graph) et données structurées (`CreativeWork`, fil d’Ariane). Une page d’ensemble, `realisations/`, les regroupe par thématique.
 - L’accueil déclare un `ProfilePage` relié à la fiche `Person` (formations, diplômes, domaines de compétence, LinkedIn) et à la liste des réalisations ; un index des 14 pages, lisible sans JavaScript, figure dans le pied de page (bloc dépliable « Les 14 réalisations, une page chacune »), et chaque fiche interactive propose un lien « Page dédiée à partager ».
-- `sitemap.xml` liste les 17 adresses ; `llms.txt` résume le profil pour les assistants IA et `llms-full.txt` contient le texte intégral des réalisations.
-- **Après toute modification d’une réalisation dans `index.html`, relancer** `python3 tools/build_seo.py` : le script régénère les pages, le sitemap, les fichiers `llms*.txt` et les blocs de l’accueil situés entre les repères `pages-statiques`. Ne pas changer une adresse déjà publiée.
+- `sitemap.xml` liste les 18 adresses ; `llms.txt` résume le profil pour les assistants IA et `llms-full.txt` contient le texte intégral des réalisations.
+- **Après toute modification d’une réalisation dans `interactif.html`, relancer** `python3 tools/build_seo.py` : le script régénère les pages, le sitemap, les fichiers `llms*.txt`, les blocs du portfolio interactif situés entre les repères `pages-statiques` et les données structurées de l’accueil (`index.html`). Ne pas changer une adresse déjà publiée.
 - Le script reproduit aussi l’habillage « dossier numérique » des pages (icônes, en-tête de dossier, bouclier) : sa sortie est identique aux pages publiées, aux dates près.
 - Données structurées enrichies : la fiche `Person` relie formations, diplômes (avec l’établissement qui les délivre), entreprises du parcours (MAIF, MAIF VIE, Groupama, MAPA), CV PDF et les 14 réalisations (`workExample`) ; chaque réalisation indique l’organisation concernée et sa période.
 - `llms.txt` commence par un bloc « En bref » (disponibilité, postes recherchés, ville, formations, résultats mesurés, contact) repris des textes du site.
@@ -126,7 +135,7 @@ Garde-fous : rien ne bouge si le visiteur a demandé moins d'animations dans son
 
 ## Architecture
 
-- **Site public :** GitHub Pages, branche `main`, dossier `/(root)`, fichier `index.html`.
+- **Site public :** GitHub Pages, branche `main`, dossier `/(root)`, fichier `index.html` (accueil dynamique) ; portfolio interactif dans `interactif.html`.
 - **Interface du chatbot :** fichiers `chatbot/chat.css`, `chatbot/chat.js` et `chatbot/config.js` sur GitHub Pages.
 - **Service IA :** Cloudflare Workers AI, code dans `chatbot/backend/`, hébergé séparément.
 - **Worker actuel :** https://victor-travers-cv-chatbot.izemjet29.workers.dev
@@ -143,4 +152,4 @@ Les photos et les coordonnées sont publiques. Le CV PDF est un document distinc
 
 ## Évolutions
 
-Le dossier `chatbot/backend/` est versionné sur GitHub ; une modification de son code nécessite un déploiement Cloudflare. Les changements apportés à `index.html` et à `chatbot/chat.js` passent par GitHub Pages.
+Le dossier `chatbot/backend/` est versionné sur GitHub ; une modification de son code nécessite un déploiement Cloudflare. Les changements apportés à `index.html`, `interactif.html` et `chatbot/chat.js` passent par GitHub Pages.

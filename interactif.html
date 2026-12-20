@@ -31,7 +31,7 @@
   <meta name="twitter:description" content="14 réalisations documentées, une frise interactive et un chatbot pour découvrir mon parcours.">
   <meta name="twitter:image" content="https://victortravers79-hash.github.io/cv-interactif/assets/og-portfolio-2027.jpg">
   <meta name="twitter:image:alt" content="Victor Travers — Portfolio interactif dans l’assurance">
-  <title>Portfolio interactif | Victor Travers, analyse de performance et marketing en assurance</title>
+  <title>Portfolio interactif de Victor Travers | Assurance</title>
   <link rel="preload" href="assets/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/commun.css">
@@ -893,7 +893,7 @@
           <li><a href="#projet-auto"><span class="fig-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-users-round"/></svg></span><b>≈&nbsp;10</b><span>interlocuteurs métiers croisés pour le diagnostic Auto-Mission</span></a></li>
           <li><a href="#projet-smart"><span class="fig-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg></span><b>2<sup>e</sup>&nbsp;/&nbsp;6</b><span>équipes au Challenge S.M.A.R.T., devant un jury de 10 membres</span></a></li>
         </ul>
-        <div class="hero-contact" aria-label="Disponibilité et contact">
+        <div class="hero-contact" role="group" aria-label="Disponibilité et contact">
           <a href="mailto:victortravers79@gmail.com?subject=%C3%89change%20professionnel%20-%20Assurance" class="hero-contact-mail"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>Me proposer un échange</a>
           <button type="button" class="hero-contact-chat" data-open-chat aria-haspopup="dialog" aria-controls="aiPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v3"/><rect x="4" y="6" width="16" height="14" rx="4"/><path d="M2 12h2M20 12h2M9 16h6"/><circle cx="9" cy="11" r="1"/><circle cx="15" cy="11" r="1"/></svg>Poser une question au chatbot IA</button>
           <a href="tel:+33669230303" class="hero-contact-phone"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>M’appeler</a>
@@ -903,7 +903,7 @@
         <section class="timeline" id="parcours-professionnel" aria-labelledby="careerHeading" data-reveal="steps">
           <h2 id="careerHeading">Dix ans entre droit, sinistres et marketing</h2>
           <p class="timeline-intro">Mes formations, expériences et projets, étape par étape : chaque alternance est placée sous la formation suivie en parallèle. Les liens ouvrent la fiche détaillée de chaque réalisation.</p>
-          <div class="timeline-nav"><button type="button" class="timeline-prev" aria-label="Voir les périodes précédentes de la frise">><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button><button type="button" class="timeline-next" aria-label="Voir les périodes suivantes de la frise">><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button><p>La suite de la frise est à droite : faites-la défiler.</p></div>
+          <div class="timeline-nav"><button type="button" class="timeline-prev" aria-label="Voir les périodes précédentes de la frise"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button><button type="button" class="timeline-next" aria-label="Voir les périodes suivantes de la frise"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button><p>La suite de la frise est à droite : faites-la défiler.</p></div>
           <div class="timeline-shell"><div class="timeline-scroll" role="region" tabindex="0" aria-label="Frise de mon parcours, de 2016 à 2026">
             <div class="timeline-grid">
               <div class="tl-cols" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
@@ -1000,7 +1000,7 @@
             <h2 id="catalogueHeading">Quelle thématique souhaitez-vous explorer&nbsp;?</h2>
             <p>Choisissez un domaine pour consulter uniquement les réalisations correspondantes. Chaque réalisation distingue ce que j’ai produit, ce que les équipes ont repris et ce qui reste au stade de la recommandation.</p>
           </div>
-          <div class="theme-grid" id="themeGrid" aria-label="Thématiques de mes expériences et projets"></div>
+          <div class="theme-grid" id="themeGrid" role="group" aria-label="Thématiques de mes expériences et projets"></div>
         </div>
         <div id="catalogueExplore" hidden>
           <div class="catalogue-heading">
@@ -1059,7 +1059,7 @@
   <span class="ai-launch-copy"><strong>Chatbot IA</strong><small>Posez vos questions sur mon parcours</small></span>
 </button>
 <section class="ai-panel" id="aiPanel" role="dialog" aria-modal="false" aria-labelledby="aiTitle" hidden>
-  <header class="ai-head"><div><h2 id="aiTitle" class="ai-title">Chatbot IA · Mon parcours professionnel</h2><small>Réponses générées par IA à partir de mes expériences documentées</small></div><button type="button" class="ai-close" id="aiClose" aria-label="Fermer l’assistant">×</button></header>
+  <div class="ai-head"><div><h2 id="aiTitle" class="ai-title">Chatbot IA · Mon parcours professionnel</h2><small>Réponses générées par IA à partir de mes expériences documentées</small></div><button type="button" class="ai-close" id="aiClose" aria-label="Fermer l’assistant">×</button></div>
   <div class="ai-modes" id="aiMode" role="status" aria-live="polite">Vérification du mode de conversation…</div>
   <div class="ai-thread" id="aiThread" role="log" aria-live="polite" aria-relevant="additions"></div>
   <div class="ai-suggestions" id="aiSuggestions" role="group" aria-label="Questions proposées"></div>

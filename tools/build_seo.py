@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Génère les pages statiques des réalisations et les fichiers de référencement.
 
-Source unique : le tableau `proofs` et les thématiques `catalogueGroups` d'index.html.
+Source unique : le tableau `proofs` et les thématiques `catalogueGroups` d'interactif.html
+(le portfolio interactif, ancien accueil ; l'accueil dynamique est index.html).
 À relancer après toute modification d'une réalisation :
 
     python3 tools/build_seo.py
@@ -9,8 +10,9 @@ Source unique : le tableau `proofs` et les thématiques `catalogueGroups` d'inde
 Fichiers produits ou mis à jour :
 - realisations/index.html et realisations/<slug>/index.html (une page par réalisation)
 - sitemap.xml, llms.txt, llms-full.txt
-- dans index.html : la liste des liens vers les pages (pied de page), les liens
-  « page dédiée » du portfolio interactif et les données structurées de l'accueil.
+- dans interactif.html : la liste des liens vers les pages (pied de page) et les liens
+  « page dédiée » du portfolio interactif ;
+- dans index.html (accueil dynamique) : les données structurées de l'accueil.
 """
 import datetime
 import html
@@ -19,6 +21,8 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+INTERACTIF = ROOT / "interactif.html"  # portfolio interactif : source des réalisations
+ACCUEIL = ROOT / "index.html"          # accueil dynamique : reçoit les données structurées
 BASE = "https://victortravers79-hash.github.io/cv-interactif/"
 TODAY = datetime.date.today().isoformat()
 OG_IMAGE = BASE + "assets/og-portfolio-2027.jpg"
@@ -194,7 +198,7 @@ def decorate_hub(s, slug_to_id):
 
 
 def load_source():
-    text = (ROOT / "index.html").read_text(encoding="utf-8")
+    text = INTERACTIF.read_text(encoding="utf-8")
     proofs = json.loads(re.search(r"const proofs=(\[.*?\]);\n", text, re.S).group(1))
     groups = []
     block = re.search(r"const catalogueGroups=\[(.*?)\n  \];", text, re.S).group(1)
@@ -261,7 +265,7 @@ def head(title, description, canonical, depth, og_type="article", jsonld=None):
   <header class="top">
     <nav class="topnav" aria-label="Navigation principale">
       <a class="brand" href="{up}"><span class="brand-mark" aria-hidden="true">VT</span><span>Victor Travers <span class="brand-sub">/ Portfolio</span></span></a>
-      <div class="navlinks"><a class="nav-projects" href="{up}realisations/">Réalisations</a><a class="nav-formation" href="{up}#formation">Formation</a><a class="nav-cv" href="{up}cv-victor-travers.pdf">CV PDF</a><a class="nav-cta" href="mailto:{MAIL}?subject=%C3%89change%20professionnel%20-%20Victor%20Travers">Me contacter</a></div>
+      <div class="navlinks"><a class="nav-projects" href="{up}realisations/">Réalisations</a><a class="nav-formation" href="{up}interactif.html#formation">Formation</a><a class="nav-cv" href="{up}cv-victor-travers.pdf">CV PDF</a><a class="nav-cta" href="mailto:{MAIL}?subject=%C3%89change%20professionnel%20-%20Victor%20Travers">Me contacter</a></div>
     </nav>
   </header>
 """
@@ -342,7 +346,7 @@ def proof_page(p, proofs, groups):
              + "".join(f'<li><strong>{esc(x["label"])}.</strong> {esc(x["evidence"])}</li>' for x in p["behaviorHighlights"]) + "</ul></section>\n")
     b.append(f'    <section class="eval"><h2>Ce que vous pouvez évaluer</h2><p>{esc(p["contribution"])}</p></section>\n')
     b.append(f'    <div class="actions"><a class="btn primary" href="mailto:{MAIL}?subject=%C3%89change%20professionnel%20-%20Victor%20Travers">En discuter par e-mail</a>'
-             f'<a class="btn" href="../../#projet-{pid}">Voir dans le portfolio interactif</a><a class="btn" href="../../cv-victor-travers.pdf">Consulter mon CV PDF</a></div>\n')
+             f'<a class="btn" href="../../interactif.html#projet-{pid}">Voir dans le portfolio interactif</a><a class="btn" href="../../cv-victor-travers.pdf">Consulter mon CV PDF</a></div>\n')
     related = [x for x in proofs if theme and x["id"] in theme["ids"] and x["id"] != pid]
     if len(related) < 3:
         related += [x for x in proofs if x["id"] != pid and x not in related][: 3 - len(related)]
@@ -380,14 +384,14 @@ def hub_page(proofs, groups):
             p = by_id[pid]
             b.append(f'<li><a href="{SLUGS[pid]}/"><span class="card-tag">{esc(p["contextLabel"])}</span><strong>{esc(p["title"])}</strong><span class="card-text">{esc(p["preview"])}</span></a></li>')
         b.append("</ul></section>\n")
-    b.append('    <div class="actions"><a class="btn primary" href="mailto:' + MAIL + '?subject=%C3%89change%20professionnel%20-%20Victor%20Travers">Me proposer un échange</a><a class="btn" href="../#realisations">Explorer le portfolio interactif</a></div>\n')
+    b.append('    <div class="actions"><a class="btn primary" href="mailto:' + MAIL + '?subject=%C3%89change%20professionnel%20-%20Victor%20Travers">Me proposer un échange</a><a class="btn" href="../interactif.html#realisations">Explorer le portfolio interactif</a></div>\n')
     b.append("  </main>\n")
     b.append(FOOT.format(mail=MAIL, linkedin=LINKEDIN, up="../", scripts=page_scripts("../")))
     return decorate_hub("".join(b), {v: k for k, v in SLUGS.items()})
 
 
 def sitemap(proofs):
-    urls = [(BASE, "1.0"), (BASE + "realisations/", "0.8")] + [(page_url(p["id"]), "0.7") for p in proofs] + [(BASE + "cv-victor-travers.pdf", "0.5")]
+    urls = [(BASE, "1.0"), (BASE + "interactif.html", "0.8"), (BASE + "realisations/", "0.8")] + [(page_url(p["id"]), "0.7") for p in proofs] + [(BASE + "cv-victor-travers.pdf", "0.5")]
     body = "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <priority>{pr}</priority>\n  </url>\n" for u, pr in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
 
@@ -417,6 +421,7 @@ def llms(proofs, groups):
     by_id = {p["id"]: p for p in proofs}
     out = [INTRO, "\n## Pages principales\n\n",
            f"- [Accueil du portfolio]({BASE})\n",
+           f"- [Portfolio interactif : frise, sélection par critères et fiches]({BASE}interactif.html)\n",
            f"- [Les 14 réalisations]({BASE}realisations/)\n",
            f"- [Texte intégral des réalisations, pour les assistants IA]({BASE}llms-full.txt)\n",
            f"- [CV au format PDF]({BASE}cv-victor-travers.pdf)\n"]
@@ -475,10 +480,10 @@ def home_jsonld(proofs):
     ]}
 
 
-def replace_between(text, start, end, content):
+def replace_between(text, start, end, content, fichier="interactif.html"):
     pattern = re.compile(re.escape(start) + r".*?" + re.escape(end), re.S)
     if not pattern.search(text):
-        raise SystemExit(f"Repère introuvable dans index.html : {start}")
+        raise SystemExit(f"Repère introuvable dans {fichier} : {start}")
     return pattern.sub(lambda _: start + content + end, text, count=1)
 
 
@@ -490,8 +495,11 @@ def update_home(text, proofs, groups):
             f'<li><a href="realisations/{SLUGS[pid]}/">{esc(by_id[pid]["title"])}</a></li>' for pid in g["ids"]) + "</ul></li>")
     text = replace_between(text, "<!-- pages-statiques:début -->", "<!-- pages-statiques:fin -->", "\n          <ul>" + "".join(lines) + "</ul>\n          ")
     text = replace_between(text, "/* pages-statiques:début */", "/* pages-statiques:fin */", "const proofPages=" + json.dumps(SLUGS) + ";")
-    text = replace_between(text, '<script type="application/ld+json" id="ld-home">', "</script>", "\n  " + json.dumps(home_jsonld(proofs), ensure_ascii=False) + "\n  ")
     return text
+
+
+def update_accueil(text, proofs):
+    return replace_between(text, '<script type="application/ld+json" id="ld-home">', "</script>", "\n  " + json.dumps(home_jsonld(proofs), ensure_ascii=False) + "\n  ", "index.html")
 
 
 def main():
@@ -506,7 +514,8 @@ def main():
     (ROOT / "sitemap.xml").write_text(sitemap(proofs), encoding="utf-8")
     (ROOT / "llms.txt").write_text(llms(proofs, groups), encoding="utf-8")
     (ROOT / "llms-full.txt").write_text(llms_full(proofs, groups), encoding="utf-8")
-    (ROOT / "index.html").write_text(update_home(text, proofs, groups), encoding="utf-8")
+    INTERACTIF.write_text(update_home(text, proofs, groups), encoding="utf-8")
+    ACCUEIL.write_text(update_accueil(ACCUEIL.read_text(encoding="utf-8"), proofs), encoding="utf-8")
     print(f"{len(proofs)} pages de réalisations, sitemap, llms.txt et llms-full.txt générés.")
 
 

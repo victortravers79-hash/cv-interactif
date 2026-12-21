@@ -47,7 +47,7 @@
   --rule-soft:#242c42;    /* filets légers */
   --rule-strong:#4c5672;  /* contours des boutons secondaires */
   --focus:#ff5a4e;        /* contour de focus au clavier, en corail */
-  --live:#7ee0b0;         /* pastille de disponibilité */
+  --live:#7ee0b0;         /* pastille verte animée */
   --error:#ff9b8f;--error-soft:#33202a;
   --shadow-card:none;
   --shadow-float:0 14px 36px -14px color-mix(in srgb,var(--mask) 70%,transparent); /* bouton flottant du chatbot */

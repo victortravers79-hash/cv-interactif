@@ -1,6 +1,6 @@
 /* V22 — Frise « plan de lignes ».
    Chargé après assets/salle.css. Trois lignes continues (formation, expériences, projets), des stations,
-   des correspondances pour les alternances, une tête de lecture et une arrivée en 2027.
+   des correspondances pour les alternances, une tête de lecture et une dernière colonne mise en avant (2026).
    Les éléments décoratifs (filigrane, correspondances, tête de lecture, mini-carte) sont créés par assets/frise.js ;
    sans JavaScript, la frise garde ses lignes, ses stations et ses icônes. */
 
@@ -67,7 +67,7 @@
   .tl-link::before{top:-5px}
   .tl-link::after{bottom:-9px;background:var(--amber)}
 
-  /* Arrivée : la dernière colonne, halo corail et disponibilité qui pulse. */
+  /* Arrivée : la dernière colonne, halo corail. */
   .timeline .tl-cols span:last-child{background:radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--amber) 16%,transparent),transparent 70%)}
   .timeline .tl-cols span:last-child::before{width:2px;background:repeating-linear-gradient(to bottom,color-mix(in srgb,var(--amber) 70%,transparent) 0 6px,transparent 6px 12px)}
   .timeline .tl-when small{display:flex;width:max-content;align-items:center;gap:8px;padding:4px 10px 4px 8px;margin-bottom:8px;border-radius:var(--radius-pill);

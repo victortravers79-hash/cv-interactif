@@ -8,10 +8,18 @@ Version **V10.9**, destinée à permettre aux recruteurs de découvrir les expé
 
 Le site a désormais deux entrées :
 
-- **`index.html` — l’accueil dynamique.** Page de présentation animée : titre à mots tournants, bandeau défilant (compétences en grand, entreprises du parcours en petit), cinq réalisations phares en cartes qui s’empilent au défilement, expertises dépliables menant aux 14 pages, frise du parcours en trois bandes (la même que celle du portfolio interactif), puis contact et chatbot. Défilement fluide avec Lenis (`assets/vendor/lenis/`, licence MIT) ; animations GSAP et ScrollTrigger déjà présents dans `assets/vendor/gsap/`. Sous « réduire les animations », tout reste immobile et lisible.
+- **`index.html` — l’accueil dynamique.** Page de présentation animée : titre à mots tournants, bandeau défilant (compétences en grand, entreprises du parcours en petit), quatre réalisations phares en cartes qui s’empilent au défilement, expertises dépliables menant aux 14 pages, frise du parcours en trois bandes (la même que celle du portfolio interactif), puis contact et chatbot. Défilement fluide avec Lenis (`assets/vendor/lenis/`, licence MIT) ; animations GSAP et ScrollTrigger déjà présents dans `assets/vendor/gsap/`. Sous « réduire les animations », tout reste immobile et lisible.
 - **`interactif.html` — le portfolio interactif (ancien accueil).** Sélection par critères, vue Formation, catalogue et fiches `#projet-…`. Son contenu est inchangé ; seuls l’adresse canonique et le titre de l’onglet ont changé. Les liens « Voir dans le portfolio interactif » des pages de réalisations, le lien « Formation » de leur menu et les liens du chatbot y mènent.
 
 `tools/build_seo.py` lit maintenant les réalisations dans `interactif.html` (tableaux `proofs` et `catalogueGroups`), y met à jour les blocs `pages-statiques`, et écrit les données structurées de l’accueil (`ld-home`) dans `index.html`. Le sitemap compte une adresse de plus (`interactif.html`).
+
+**Relecture « recruteur » (décembre 2026).**
+
+- 13 réalisations au lieu de 14 : la fiche « Pratique contractuelle et réglementaire » doublait les fiches Groupama et MAIF VIE ; son contenu y est repris. Son ancienne adresse renvoie vers la liste des réalisations.
+- L’étude de cas phare s’appelle partout « Audit complet d’un produit d’assurance auto de la MAIF », à l’adresse `realisations/audit-produit-assurance-auto-maif/`. Le nom du contrat n’apparaît plus, et aucun chiffre du produit n’est publié : seuls les constats et la démarche. L’ancienne adresse renvoie vers la nouvelle (`REDIRECTS` dans `tools/build_seo.py`).
+- Postes visés harmonisés partout : chargé de projets ou d’études marketing en assurance, avec le marché des associations et des collectivités comme fil rouge.
+- Fiches allégées : chiffres décoratifs retirés, qualités variées, précautions gardées seulement quand elles apportent une information. Nouveau champ facultatif `example` (titre, texte, lien vers une autre fiche) pour un exemple concret ; `nuance` et `kpis` peuvent rester vides.
+- `tools/build_seo.py` recopie désormais les réalisations dans la base du chatbot (`chatbot/backend/src/knowledge.js`). Le worker doit être redéployé pour que le chatbot en ligne en tienne compte.
 
 **Sans date de disponibilité.** Le site n’annonce plus de date de prise de poste : ni dans les deux accueils, ni dans la frise, ni dans les pages de réalisations, `llms.txt`, les données structurées, les réponses du chatbot ou l’image de partage (`assets/og-portfolio.jpg`, frise 2016 → 2026). Il n’y a donc rien à remettre à jour avec le temps. Les réponses du chatbot en ligne ne changent qu’après un nouveau déploiement du worker Cloudflare (`chatbot/backend`).
 
@@ -45,11 +53,11 @@ Les quatre cartes de thématiques listent les réalisations qu’elles contienne
 ## Référencement (SEO) et moteurs IA (GEO)
 
 - Chaque réalisation a sa propre page statique dans `realisations/<adresse>/`, avec titre court, description, adresse canonique, balises de partage (Open Graph) et données structurées (`CreativeWork`, fil d’Ariane). Une page d’ensemble, `realisations/`, les regroupe par thématique.
-- L’accueil déclare un `ProfilePage` relié à la fiche `Person` (formations, diplômes, domaines de compétence, LinkedIn) et à la liste des réalisations ; un index des 14 pages, lisible sans JavaScript, figure dans le pied de page (bloc dépliable « Les 14 réalisations, une page chacune »), et chaque fiche interactive propose un lien « Page dédiée à partager ».
+- L’accueil déclare un `ProfilePage` relié à la fiche `Person` (formations, diplômes, domaines de compétence, LinkedIn) et à la liste des réalisations ; un index des 13 pages, lisible sans JavaScript, figure dans le pied de page (bloc dépliable « Les 14 réalisations, une page chacune »), et chaque fiche interactive propose un lien « Page dédiée à partager ».
 - `sitemap.xml` liste les 18 adresses ; `llms.txt` résume le profil pour les assistants IA et `llms-full.txt` contient le texte intégral des réalisations.
 - **Après toute modification d’une réalisation dans `interactif.html`, relancer** `python3 tools/build_seo.py` : le script régénère les pages, le sitemap, les fichiers `llms*.txt`, les blocs du portfolio interactif situés entre les repères `pages-statiques` et les données structurées de l’accueil (`index.html`). Ne pas changer une adresse déjà publiée.
 - Le script reproduit aussi l’habillage « dossier numérique » des pages (icônes, en-tête de dossier, bouclier) : sa sortie est identique aux pages publiées, aux dates près.
-- Données structurées enrichies : la fiche `Person` relie formations, diplômes (avec l’établissement qui les délivre), entreprises du parcours (MAIF, MAIF VIE, Groupama, MAPA), CV PDF et les 14 réalisations (`workExample`) ; chaque réalisation indique l’organisation concernée et sa période.
+- Données structurées enrichies : la fiche `Person` relie formations, diplômes (avec l’établissement qui les délivre), entreprises du parcours (MAIF, MAIF VIE, Groupama, MAPA), CV PDF et les 13 réalisations (`workExample`) ; chaque réalisation indique l’organisation concernée et sa période.
 - `llms.txt` commence par un bloc « En bref » (postes recherchés, ville, formations, résultats mesurés, contact) repris des textes du site.
 - Balise `robots` autorisant les extraits longs et les grandes images ; page `404.html` (non indexée) qui renvoie vers l’accueil et les réalisations ; propriétés du CV PDF renseignées (titre, auteur, sujet, mots-clés, langue).
 
@@ -87,7 +95,7 @@ Objectif : une page plus calme, qui se lit d'un seul tenant, sur ordinateur comm
 - **Frise.** Le HTML est regroupé par période (`ol.tl-periods > li.tl-period > ul.tl-steps > li.tl-item`). Sur ordinateur, trois bandes alignées en haut ; sur téléphone, une liste chronologique où chaque étape porte son étiquette (Formation, Expérience professionnelle, Projet et engagement).
 - **Liens de la frise (V15.1).** Chaque réalisation liée devient un pavé blanc avec une pastille flèche aux couleurs de la bande, sous l'intitulé « À découvrir » (« Réalisations à découvrir » sur téléphone). Au survol, le pavé prend la couleur de la bande et la flèche avance. Sur téléphone, chaque pavé fait au moins 46 px de haut.
 - **Sélection par compétences.** Numéros 01/02/03 retirés des catégories.
-- **Contact et pied de page.** Bloc de contact clair, sans seconde photo. Pied de page court : rappel du nom, liens utiles et index des 14 pages statiques (conservé pour le référencement).
+- **Contact et pied de page.** Bloc de contact clair, sans seconde photo. Pied de page court : rappel du nom, liens utiles et index des 13 pages statiques (conservé pour le référencement).
 - **Téléphone.** Le menu vient en premier, puis un en-tête compact (photo, nom, ville, titre). Le bouton rond du chatbot s'efface quand on descend dans la lecture et revient dès qu'on remonte.
 
 Le code est dans le bloc CSS « V15 » de `index.html` et à la fin de `chatbot/chat.css`. `tools/build_seo.py` reste compatible : les repères `pages-statiques` sont désormais dans le pied de page.
@@ -97,7 +105,7 @@ Le code est dans le bloc CSS « V15 » de `index.html` et à la fin de `chatbot/
 Cinq effets, chacun décrit par un skill réutilisable dans `.claude/skills/` (il suffit de taper `/nom-du-skill` dans Claude Code sur ce dépôt) :
 
 - **headline-reveal** : la photo se dévoile, puis le titre de l'accueil monte ligne par ligne, suivi du texte, des chiffres et des boutons (une fois par visite, moins de 1,2 s).
-- **scroll-reveal** : l'accueil en trois temps au défilement : la frise (l'axe se trace, les cartes arrivent étape par étape), l'étude de cas Auto-Mission, puis les deux portes d'entrée du portfolio.
+- **scroll-reveal** : l'accueil en trois temps au défilement : la frise (l'axe se trace, les cartes arrivent étape par étape), l'étude de cas de l'audit auto, puis les deux portes d'entrée du portfolio.
 - **animated-gallery** : les cartes des thématiques, des réalisations et des trois résultats entrent l'une après l'autre.
 - **micro-interactions** : une seule réaction par élément (flèche qui avance, bouton qui s'enfonce, case qui rebondit, compteur qui réagit), survol d'une carte de la frise qui fait ressortir les étapes menées en parallèle, trois points pendant que le chatbot rédige.
 - **portfolio-showcase** : transitions entre les vues (la page glisse dans le sens de la navigation, le titre de la carte cliquée devient celui de la fiche), avec l'API View Transitions ; changement instantané dans les navigateurs qui ne la prennent pas en charge.
@@ -124,13 +132,13 @@ Garde-fous : rien ne bouge si le visiteur a demandé moins d'animations dans son
 
 - Polices IBM Plex Serif (titres) et IBM Plex Sans (texte), hébergées dans `assets/fonts/` (licence OFL) : rendu identique sur tous les ordinateurs.
 - Palette resserrée : encre `#13304d`, ardoise `#4d6073`, papier `#f4f6f7`, sarcelle `#0d6e78` pour les liens et actions, ambre `#9a6412` réservé aux chiffres clés. Le violet est supprimé.
-- Accueil réorganisé : titre, accroche, chiffres clés, contact, puis la frise, l'étude Auto-Mission et les deux parcours.
+- Accueil réorganisé : titre, accroche, chiffres clés, contact, puis la frise, l'étude de cas de l'audit auto et les deux parcours.
 - Nouvelle frise à l'échelle du temps (1 colonne = 1 mois, 2016–2027) en trois lignes : formation, expériences professionnelles, projets et engagement. Chaque réalisation y est un lien vers sa fiche ; sur mobile, la frise devient une liste chronologique. Les logos hébergés chez des tiers ne sont plus utilisés.
 - Moins d'éléments décoratifs : étiquettes en casse normale, plus de flèches ajoutées aux boutons, cartes sans ombre ni dégradé.
 
 ## V11
 
-- Bandeau « Quelques résultats mesurés » sur l'accueil : quatre chiffres déjà documentés dans les fiches (newsletter, LinkedIn, Auto-Mission, Challenge S.M.A.R.T.), chacun relié à sa fiche.
+- Bandeau « Quelques résultats mesurés » sur l'accueil : quatre chiffres déjà documentés dans les fiches (newsletter, LinkedIn, audit auto, Challenge S.M.A.R.T.), chacun relié à sa fiche.
 - Bouton du chatbot placé en bas à droite sur ordinateur (il ne recouvre plus les liens du haut de page) et compact dès l'arrivée sur mobile et tablette.
 - Sur mobile, le résumé du profil est masqué (le même message figure dans l'accroche) pour que le titre principal apparaisse plus tôt.
 - Données structurées schema.org `Person` (JSON-LD) pour les moteurs de recherche ; logo MAIF chargé en SVG plutôt qu'en PNG de 3 840 px.

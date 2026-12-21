@@ -9,14 +9,14 @@ const limiter={limit:async()=>({success:true})};
 const env={AI:ai,CHAT_LIMITER:limiter,GLOBAL_LIMITER:limiter};
 const req=(question,settings={})=>new Request(`${base}/api/chat`,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({question,...settings})});
 const expected=[
-  ['Auto-Mission','auto'],['marchés publics et mémoire','memoire'],['souscription chez Groupama','underwriting'],
+  ['Auto-Mission','auto'],['audit du produit auto','auto'],['marchés publics et mémoire','memoire'],['souscription chez Groupama','underwriting'],
   ['sinistres corporels chez MAPA','claims_mapa'],['MAIF VIE et clauses bénéficiaires','claims_life'],
   ['newsletter commerciale','newsletter'],['LinkedIn croissance réseau','social'],
   ['Make et veille automatisée','automation'],['challenge S.M.A.R.T.','smart'],
   ['Rotaract et bénévoles','rotaract']
 ];
 for(const [q,id] of expected) test(`Recherche de faits: ${id}`,()=>assert.ok(retrieve(q).some(p=>p.id===id),`Manque ${id} dans ${retrieve(q).map(x=>x.id)}`));
-test('Contexte de recherche : sources nominatives présentes', async()=>{calls=[];const r=await handle(req('Qu’avez-vous réalisé sur Auto-Mission ?'),env);assert.equal(r.status,200);const x=await r.json();assert.ok(x.sources.some(p=>p.id==='auto'));assert.equal(r.headers.get('access-control-allow-origin'),origin);assert.ok(calls[0].payload.messages[0].content.includes('recommandations ont été entendues'));});
+test('Contexte de recherche : sources nominatives présentes', async()=>{calls=[];const r=await handle(req('Qu’avez-vous réalisé sur Auto-Mission ?'),env);assert.equal(r.status,200);const x=await r.json();assert.ok(x.sources.some(p=>p.id==='auto'));assert.equal(r.headers.get('access-control-allow-origin'),origin);assert.ok(calls[0].payload.messages[0].content.includes('approuvées par le comité de direction'));});
 test('Le mémoire enrichi figure dans la base',async()=>{calls=[];await handle(req('Quel est le contenu de votre mémoire sur l’assurabilité des collectivités territoriales ?'),env);assert.ok(calls[0].payload.messages[0].content.includes('captive d’assurance'));assert.ok(calls[0].payload.messages[0].content.includes('2023'));});
 test('Refus CORS d’un domaine tiers',async()=>{const r=await handle(new Request(`${base}/api/chat`,{method:'POST',headers:{Origin:'https://adversaire.example','Content-Type':'application/json'},body:'{"question":"Sinistres Auto"}'}),env);assert.equal(r.status,403)});
 test('Preflight autorisé pour GitHub Pages',async()=>{const r=await handle(new Request(`${base}/api/chat`,{method:'OPTIONS',headers:{Origin:origin}}),env);assert.equal(r.status,204)});

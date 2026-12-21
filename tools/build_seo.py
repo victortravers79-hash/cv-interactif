@@ -33,7 +33,7 @@ LINKEDIN = "https://www.linkedin.com/in/victor-travers"
 SLUGS = {
     "studies": "benchmarks-etudes-de-marche-assurance",
     "portfolio": "analyse-de-portefeuille-sinistralite",
-    "auto": "mission-conseil-auto-mission-maif",
+    "auto": "audit-produit-assurance-auto-maif",
     "newsletter": "newsletter-de-veille-assurance",
     "social": "reseau-linkedin-assurance",
     "automation": "veille-strategique-ia-make",
@@ -43,15 +43,21 @@ SLUGS = {
     "claims_life": "assurance-de-personnes-clauses-beneficiaires",
     "smart": "challenge-smart-education-financiere",
     "memoire": "memoire-assurabilite-collectivites",
-    "regulation": "pratique-contractuelle-reglementaire",
     "rotaract": "engagement-associatif-rotaract",
+}
+
+# Anciennes adresses, remplacées par une page de redirection (pour ne pas casser les liens déjà partagés).
+# Valeur : identifiant de la réalisation qui prend le relais, ou None pour renvoyer vers la liste des réalisations.
+REDIRECTS = {
+    "mission-conseil-auto-mission-maif": "auto",
+    "pratique-contractuelle-reglementaire": None,
 }
 
 # Titre court affiché dans l'onglet et les résultats de recherche (moins de 50 caractères avant « | Victor Travers »).
 SEO_TITLES = {
     "studies": "Benchmarks et études de marché en assurance",
     "portfolio": "Analyse de portefeuille et sinistralité",
-    "auto": "Auto-Mission : diagnostic et KPI de pilotage",
+    "auto": "Audit d’un produit d’assurance auto de la MAIF",
     "newsletter": "Newsletter de veille assurance à la MAIF",
     "social": "Réseau LinkedIn de l’assurance : 300 à 4 800",
     "automation": "Veille stratégique automatisée avec l’IA",
@@ -61,7 +67,6 @@ SEO_TITLES = {
     "claims_life": "Assurance de personnes et clauses bénéficiaires",
     "smart": "Challenge S.M.A.R.T. 2025 : 2e place",
     "memoire": "Mémoire : assurabilité des collectivités",
-    "regulation": "Pratique contractuelle et réglementaire",
     "rotaract": "Engagement associatif au Rotaract Niort",
 }
 
@@ -139,7 +144,7 @@ esc = lambda s: html.escape(str(s), quote=True)
 PROJ_ICONS = {
     "studies": "scan-search", "portfolio": "chart-spline", "auto": "gauge", "newsletter": "newspaper",
     "social": "network", "underwriting": "file-pen-line", "claims_mapa": "heart-pulse", "claims_groupama": "car-front",
-    "claims_life": "heart-handshake", "memoire": "landmark", "regulation": "scale", "automation": "bot",
+    "claims_life": "heart-handshake", "memoire": "landmark", "automation": "bot",
     "smart": "trophy", "rotaract": "hand-heart",
 }
 H2_ICONS = {
@@ -178,10 +183,10 @@ def decorate_buttons(s, up):
     return re.sub(r'(<a class="btn(?: primary)?" href="([^"]*)"[^>]*>)', btn, s)
 
 
-def decorate_proof(s, pid, number, slug_to_id):
+def decorate_proof(s, pid, number, slug_to_id, total):
     up = "../../"
     s = s.replace('<p class="tag">', f'<div class="dossier-head" aria-hidden="true"><span class="dossier-ico">{ico(PROJ_ICONS[pid], up)}</span>'
-                  f'<span class="dossier-ref">N° {number:02d} / 14</span><span class="dossier-line"></span></div>{SHIELD}<p class="tag">', 1)
+                  f'<span class="dossier-ref">N° {number:02d} / {total}</span><span class="dossier-line"></span></div>{SHIELD}<p class="tag">', 1)
     for t, i in H2_ICONS.items():
         s = s.replace(f"<h2>{t}</h2>", f'<h2>{ico(i, up, "h-ico")}{t}</h2>')
     s = s.replace('<section class="more"><h2>', '<section class="more"><h2>' + ico("layers", up, "h-ico"))
@@ -288,6 +293,10 @@ def items_block(title, items):
     return "".join(out)
 
 
+def by_title(proofs, pid):
+    return next(x["title"] for x in proofs if x["id"] == pid)
+
+
 def proof_page(p, proofs, groups):
     pid = p["id"]
     url = page_url(pid)
@@ -319,7 +328,12 @@ def proof_page(p, proofs, groups):
     b.append(f'    <section><h2>Contexte</h2><p>{esc(p["context"])}</p></section>\n')
     b.append('    <section><h2>Ma méthode de travail</h2><ol class="steps">' + "".join(f"<li>{esc(m)}</li>" for m in p["method"]) + "</ol></section>\n")
     b.append(f'    <section><h2>Ce que j’ai produit</h2><p>{esc(p["deliverable"])}</p></section>\n')
-    b.append(f'    <section><h2>Résultat et portée réelle</h2><p>{esc(p["result"])}</p><p class="note">{esc(p["nuance"])}</p></section>\n')
+    note = f'<p class="note">{esc(p["nuance"])}</p>' if p.get("nuance") else ""
+    b.append(f'    <section><h2>Résultat et portée réelle</h2><p>{esc(p["result"])}</p>{note}</section>\n')
+    if p.get("example"):
+        ex = p["example"]
+        lien = (f'<p><a href="../{SLUGS[ex["link"]]}/">Voir la fiche : {esc(by_title(proofs, ex["link"]))}</a></p>' if ex.get("link") else "")
+        b.append(f'    <section><h2>{ico("lightbulb", "../../", "h-ico")}{esc(ex["title"])}</h2><p>{esc(ex["text"])}</p>{lien}</section>\n')
     if p.get("diagnostic"):
         d = p["diagnostic"]
         b.append('    <section class="case"><h2>Ce que mon diagnostic a mis en évidence</h2>'
@@ -352,18 +366,18 @@ def proof_page(p, proofs, groups):
         related += [x for x in proofs if x["id"] != pid and x not in related][: 3 - len(related)]
     b.append('    <section class="more"><h2>Autres réalisations' + (f' : {esc(theme["name"].lower())}' if theme else "") + '</h2><ul>'
              + "".join(f'<li><a href="../{SLUGS[x["id"]]}/">{esc(x["title"])}</a><span>{esc(x["contextLabel"])}</span></li>' for x in related[:4])
-             + '</ul><p><a href="../">Voir les 14 réalisations</a></p></section>\n')
+             + f'</ul><p><a href="../">Voir les {len(proofs)} réalisations</a></p></section>\n')
     b.append("  </main>\n")
     b.append(FOOT.format(mail=MAIL, linkedin=LINKEDIN, up="../../", scripts=page_scripts("../../")))
     order = [i for g in groups for i in g["ids"]]
-    return decorate_proof("".join(b), pid, order.index(pid) + 1, {v: k for k, v in SLUGS.items()})
+    return decorate_proof("".join(b), pid, order.index(pid) + 1, {v: k for k, v in SLUGS.items()}, len(order))
 
 
 def hub_page(proofs, groups):
     url = BASE + "realisations/"
     by_id = {p["id"]: p for p in proofs}
     title = "Réalisations en marketing et assurance | Victor Travers"
-    desc = "Études de marché, analyse de portefeuille, mission-conseil, souscription, sinistres et droit des assurances : les 14 réalisations documentées de Victor Travers."
+    desc = f"Études de marché, analyse de portefeuille, audit d’offre, souscription, sinistres et droit des assurances : les {len(proofs)} réalisations documentées de Victor Travers."
     jsonld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "@id": url, "url": url, "name": "Réalisations de Victor Travers", "description": desc,
          "inLanguage": "fr-FR", "isPartOf": {"@id": BASE + "#website"}, "about": {"@id": BASE + "#person"},
@@ -376,7 +390,7 @@ def hub_page(proofs, groups):
     b = [head(title, desc, url, 1, og_type="website", jsonld=jsonld)]
     b.append('  <main id="contenu" class="page">\n')
     b.append('    <nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="../">Portfolio</a></li><li aria-current="page">Réalisations</li></ol></nav>\n')
-    b.append('    <h1>Mes 14 réalisations en assurance</h1>\n')
+    b.append(f'    <h1>Mes {len(proofs)} réalisations en assurance</h1>\n')
     b.append('    <p class="lede">Chaque fiche distingue ce que j’ai produit, ce que les équipes ont repris et ce qui reste au stade de la recommandation. Les données internes des entreprises ne sont pas publiées.</p>\n')
     for g in groups:
         b.append(f'    <section class="theme" id="{esc(g["slug"])}"><img class="theme-art" src="../assets/themes/{esc(g["slug"])}.svg" alt="" width="800" height="260" loading="lazy" decoding="async"><h2>{esc(g["name"])}</h2><p>{esc(g["description"])}</p><ul class="cards">')
@@ -398,7 +412,7 @@ def sitemap(proofs):
 
 INTRO = """# Victor Travers — Analyse de performance et marketing des offres en assurance
 
-> Portfolio de Victor Travers, diplômé en droit des assurances (Master) et en marketing et relation client en assurance (titre RNCP Bac+5). Il recherche un poste en analyse de performance, marketing des offres, études ou pilotage transverse dans l’assurance. Il est basé à Niort.
+> Portfolio de Victor Travers, diplômé en droit des assurances (Master) et en marketing et relation client en assurance (titre RNCP Bac+5). Il recherche un poste de chargé de projets marketing ou de chargé d’études marketing dans l’assurance. Il est basé à Niort.
 
 Parcours : CDD en gestion des sinistres auto chez Groupama (été 2022), alternance en souscription des collectivités et associations chez Groupama (2022–2023), CDD en sinistres corporels chez MAPA (2023–2024), deux ans d’alternance au marketing des offres IARD de la MAIF (2024–2026), puis CDD en assurance de personnes chez MAIF VIE (septembre–décembre 2026). Chaque réalisation distingue ce qui a été produit, ce qui a été repris par les équipes et ce qui reste au stade de la recommandation.
 ## En bref
@@ -406,12 +420,13 @@ Parcours : CDD en gestion des sinistres auto chez Groupama (été 2022), alterna
 Faits repris du portfolio, pour répondre directement aux questions les plus fréquentes.
 
 - Nom : Victor Travers.
-- Postes recherchés : études, marketing des offres, analyse de performance ou pilotage transverse en assurance.
+- Postes recherchés : chargé de projets marketing ou chargé d’études marketing en assurance.
+- Marché de prédilection : les associations et les collectivités (souscription chez Groupama, mémoire de Master, audit d’un contrat auto destiné aux associations à la MAIF).
 - Ville : Niort.
 - Formation : DUT Gestion des entreprises et des administrations (IUT de Niort, 2016–2018) ; Licence de droit des assurances (Pôle universitaire de Niort, Université de Poitiers, 2018–2021) ; Master de droit des assurances (Pôle universitaire de Niort, Université de Poitiers, 2021–2023) ; titre RNCP Bac+5 Management du marketing et de la relation client en assurance (IFPASS et ICD Business School, 2024–2026, en alternance à la MAIF).
 - Domaines : marketing des offres IARD, études de marché et benchmarks, analyse de portefeuille et de sinistralité, indicateurs de pilotage (KPI), souscription IARD, gestion des sinistres, assurance de personnes, droit des assurances, veille stratégique.
 - Outil principal : Excel.
-- Résultats mesurés : 60 % d’ouverture pour sa newsletter de veille, diffusée à plus de 200 collaborateurs MAIF ; réseau LinkedIn passé de 300 à 4 800 relations en 18 mois ; 2e sur 6 équipes au Challenge S.M.A.R.T. de France Assureurs (2025) ; KPI de la mission Auto-Mission repris par le chargé de marketing mobilité de la MAIF.
+- Résultats mesurés : 60 % d’ouverture pour sa newsletter de veille, diffusée à plus de 200 collaborateurs MAIF ; réseau LinkedIn passé de 300 à 4 800 relations en 18 mois ; 2e sur 6 équipes au Challenge S.M.A.R.T. de France Assureurs (2025)  ; recommandations de son audit d’un produit d’assurance auto de la MAIF approuvées par le comité de direction.
 - Contact : victortravers79@gmail.com ; LinkedIn https://www.linkedin.com/in/victor-travers
 """
 
@@ -421,7 +436,7 @@ def llms(proofs, groups):
     out = [INTRO, "\n## Pages principales\n\n",
            f"- [Accueil du portfolio]({BASE})\n",
            f"- [Portfolio interactif : frise, sélection par critères et fiches]({BASE}interactif.html)\n",
-           f"- [Les 14 réalisations]({BASE}realisations/)\n",
+           f"- [Les {len(proofs)} réalisations]({BASE}realisations/)\n",
            f"- [Texte intégral des réalisations, pour les assistants IA]({BASE}llms-full.txt)\n",
            f"- [CV au format PDF]({BASE}cv-victor-travers.pdf)\n"]
     for g in groups:
@@ -445,7 +460,11 @@ def llms_full(proofs, groups):
             if p.get("kpis"):
                 out.append("- Repères : " + " ; ".join(f"{k['value']} {k['label']}" for k in p["kpis"]) + "\n")
             out.append("- Méthode : " + " ".join(p["method"]) + "\n")
-            out.append(f"- Ce qui a été produit : {p['deliverable']}\n- Résultat et portée réelle : {p['result']}\n- Périmètre : {p['nuance']}\n")
+            out.append(f"- Ce qui a été produit : {p['deliverable']}\n- Résultat et portée réelle : {p['result']}\n")
+            if p.get("nuance"):
+                out.append(f"- Périmètre : {p['nuance']}\n")
+            if p.get("example"):
+                out.append(f"- {p['example']['title']} : {p['example']['text']}\n")
             if p.get("diagnostic"):
                 d = p["diagnostic"]
                 out.append(f"- Question du diagnostic : {d['question']}\n")
@@ -501,6 +520,43 @@ def update_accueil(text, proofs):
     return replace_between(text, '<script type="application/ld+json" id="ld-home">', "</script>", "\n  " + json.dumps(home_jsonld(proofs), ensure_ascii=False) + "\n  ", "index.html")
 
 
+REDIRECT_PAGE = """<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Page déplacée | Victor Travers</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="{cible}">
+  <meta http-equiv="refresh" content="0; url={cible}">
+</head>
+<body>
+  <p>Cette page a changé d’adresse : <a href="{cible}">continuer vers la nouvelle page</a>.</p>
+</body>
+</html>
+"""
+
+
+def redirects():
+    for ancien, pid in REDIRECTS.items():
+        cible = page_url(pid) if pid else BASE + "realisations/"
+        d = ROOT / "realisations" / ancien
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(REDIRECT_PAGE.format(cible=cible), encoding="utf-8")
+
+
+KNOWLEDGE = ROOT / "chatbot" / "backend" / "src" / "knowledge.js"
+
+
+def update_knowledge(proofs):
+    """Recopie les réalisations dans la base du chatbot (sans les champs propres à l'affichage du site)."""
+    text = KNOWLEDGE.read_text(encoding="utf-8")
+    exp = [{k: v for k, v in p.items() if k not in ("contextLabel", "cardMetric", "skillWeights")} for p in proofs]
+    new = re.sub(r"export const EXPERIENCES = \[.*?\n\];", lambda _: "export const EXPERIENCES = " + json.dumps(exp, ensure_ascii=False, indent=2) + ";", text, count=1, flags=re.S)
+    if new == text and "EXPERIENCES" not in text:
+        raise SystemExit("Bloc EXPERIENCES introuvable dans knowledge.js")
+    KNOWLEDGE.write_text(new, encoding="utf-8")
+
+
 def main():
     text, proofs, groups = load_source()
     out = ROOT / "realisations"
@@ -515,6 +571,8 @@ def main():
     (ROOT / "llms-full.txt").write_text(llms_full(proofs, groups), encoding="utf-8")
     INTERACTIF.write_text(update_home(text, proofs, groups), encoding="utf-8")
     ACCUEIL.write_text(update_accueil(ACCUEIL.read_text(encoding="utf-8"), proofs), encoding="utf-8")
+    redirects()
+    update_knowledge(proofs)
     print(f"{len(proofs)} pages de réalisations, sitemap, llms.txt et llms-full.txt générés.")
 
 

@@ -105,7 +105,7 @@ Le code est dans le bloc CSS « V15 » de `index.html` et à la fin de `chatbot/
 Cinq effets, chacun décrit par un skill réutilisable dans `.claude/skills/` (il suffit de taper `/nom-du-skill` dans Claude Code sur ce dépôt) :
 
 - **headline-reveal** : la photo se dévoile, puis le titre de l'accueil monte ligne par ligne, suivi du texte, des chiffres et des boutons (une fois par visite, moins de 1,2 s).
-- **scroll-reveal** : l'accueil en trois temps au défilement : la frise (l'axe se trace, les cartes arrivent étape par étape), l'étude de cas Auto-Mission, puis les deux portes d'entrée du portfolio.
+- **scroll-reveal** : l'accueil en trois temps au défilement : la frise (l'axe se trace, les cartes arrivent étape par étape), l'étude de cas de l'audit auto, puis les deux portes d'entrée du portfolio.
 - **animated-gallery** : les cartes des thématiques, des réalisations et des trois résultats entrent l'une après l'autre.
 - **micro-interactions** : une seule réaction par élément (flèche qui avance, bouton qui s'enfonce, case qui rebondit, compteur qui réagit), survol d'une carte de la frise qui fait ressortir les étapes menées en parallèle, trois points pendant que le chatbot rédige.
 - **portfolio-showcase** : transitions entre les vues (la page glisse dans le sens de la navigation, le titre de la carte cliquée devient celui de la fiche), avec l'API View Transitions ; changement instantané dans les navigateurs qui ne la prennent pas en charge.
@@ -132,13 +132,13 @@ Garde-fous : rien ne bouge si le visiteur a demandé moins d'animations dans son
 
 - Polices IBM Plex Serif (titres) et IBM Plex Sans (texte), hébergées dans `assets/fonts/` (licence OFL) : rendu identique sur tous les ordinateurs.
 - Palette resserrée : encre `#13304d`, ardoise `#4d6073`, papier `#f4f6f7`, sarcelle `#0d6e78` pour les liens et actions, ambre `#9a6412` réservé aux chiffres clés. Le violet est supprimé.
-- Accueil réorganisé : titre, accroche, chiffres clés, contact, puis la frise, l'étude Auto-Mission et les deux parcours.
+- Accueil réorganisé : titre, accroche, chiffres clés, contact, puis la frise, l'étude de cas de l'audit auto et les deux parcours.
 - Nouvelle frise à l'échelle du temps (1 colonne = 1 mois, 2016–2027) en trois lignes : formation, expériences professionnelles, projets et engagement. Chaque réalisation y est un lien vers sa fiche ; sur mobile, la frise devient une liste chronologique. Les logos hébergés chez des tiers ne sont plus utilisés.
 - Moins d'éléments décoratifs : étiquettes en casse normale, plus de flèches ajoutées aux boutons, cartes sans ombre ni dégradé.
 
 ## V11
 
-- Bandeau « Quelques résultats mesurés » sur l'accueil : quatre chiffres déjà documentés dans les fiches (newsletter, LinkedIn, Auto-Mission, Challenge S.M.A.R.T.), chacun relié à sa fiche.
+- Bandeau « Quelques résultats mesurés » sur l'accueil : quatre chiffres déjà documentés dans les fiches (newsletter, LinkedIn, audit auto, Challenge S.M.A.R.T.), chacun relié à sa fiche.
 - Bouton du chatbot placé en bas à droite sur ordinateur (il ne recouvre plus les liens du haut de page) et compact dès l'arrivée sur mobile et tablette.
 - Sur mobile, le résumé du profil est masqué (le même message figure dans l'accroche) pour que le titre principal apparaisse plus tôt.
 - Données structurées schema.org `Person` (JSON-LD) pour les moteurs de recherche ; logo MAIF chargé en SVG plutôt qu'en PNG de 3 840 px.

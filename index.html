@@ -191,13 +191,15 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .portrait::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(244,241,234,.12);background:linear-gradient(180deg,transparent 55%,rgba(20,27,45,.75))}
 .frame{position:absolute;inset:18px -18px -18px 18px;z-index:-1;border:1.5px solid var(--amber);border-radius:26px;transform:translate(calc(var(--px)*10px),calc(var(--py)*10px));transition:transform .5s var(--ease-out)}
 .portrait-tag{position:absolute;left:18px;right:18px;bottom:16px;z-index:1;display:flex;align-items:center;gap:8px;color:var(--ink);font:500 var(--fs-13)/1.3 var(--mono)}
-.chip{position:absolute;z-index:2;transform:translate(calc(var(--px)*var(--d)*1px),calc(var(--py)*var(--d)*1px));transition:transform .5s var(--ease-out)}
-.chip-in{display:block;min-width:150px;padding:12px 16px;border:1px solid rgba(76,86,114,.7);border-radius:16px;background:rgba(27,35,56,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 18px 40px -18px rgba(0,0,0,.8)}
-.chip b{display:block;color:var(--amber);font:700 26px/1.05 var(--display);white-space:nowrap}
-.chip small{display:block;margin-top:2px;color:var(--slate);font-size:var(--fs-12);line-height:1.35}
-.chip-a{--d:-26;top:8%;left:-17%}
-.chip-b{--d:30;top:44%;right:-12%}
-.chip-c{--d:-18;bottom:-5%;left:-14%}
+.pf{position:relative;perspective:900px}
+.chip{position:absolute;z-index:2;display:block;color:var(--ink);text-decoration:none;transform:translate(calc(var(--px)*var(--d)*1px),calc(var(--py)*var(--d)*1px));transition:transform .5s var(--ease-out)}
+.chip-in{display:block;width:clamp(200px,17vw,236px);padding:13px 16px 14px;border:1px solid rgba(76,86,114,.7);border-radius:16px;background:rgba(20,27,45,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 18px 40px -18px rgba(0,0,0,.8);transition:border-color var(--dur-fast) var(--ease-out)}
+.chip:hover .chip-in{border-color:var(--amber)}
+.chip-tag{display:block;margin-bottom:6px;color:var(--teal);font:500 var(--fs-12)/1.2 var(--mono);letter-spacing:.04em}
+.chip-txt{display:block;font:600 var(--fs-14)/1.4 var(--sans);text-wrap:pretty}
+.chip-a{--d:-26;top:5%;left:-26%}
+.chip-b{--d:30;top:62%;right:-14%}
+.chip-c{--d:-18;bottom:-8%;left:-27%}
 .motion .chip-in{animation:float 6s ease-in-out infinite}
 .motion .chip-b .chip-in{animation-delay:-2s}.motion .chip-c .chip-in{animation-delay:-4s}
 @keyframes float{50%{transform:translateY(-8px)}}
@@ -227,13 +229,22 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .motion .hero-curve .c-line{stroke-dasharray:1;animation:draw 2.4s var(--ease-in-out) .3s both}
 .motion .hero-curve .c-area{animation:fadeIn 1.6s var(--ease-out) 1.2s both}
 
+/* Écrans moyens et téléphones : les trois réalisations passent sous le portrait. */
+@media(max-width:1199px){
+  .chip{position:static;transform:none;margin-top:10px}
+  .chip-in{width:auto}
+  .motion .chip-in{animation:none}
+  .pf{margin-bottom:30px}
+}
 @media(max-width:520px){.rot{font-size:.74em}}
 @media(max-width:900px){
   .hero{min-height:auto}
   .hero-grid{grid-template-columns:1fr}
   .hero-visual{width:min(300px,72%);margin:30px auto 10px}
-  .chip-a{left:-30%}.chip-b{right:-30%}.chip-c{left:-22%}
-  .chip-in{min-width:0;padding:9px 12px}.chip b{font-size:21px}.chip small{font-size:11px;max-width:16ch}
+  .hero-visual{width:min(420px,100%)}
+  .pf{width:min(300px,78%);margin:0 auto 34px}
+  .chip{position:static;transform:none;margin-top:10px}
+  .chip-in{width:auto}
   .scroll-cue{display:none}
 }
 
@@ -413,7 +424,7 @@ html:not(.motion) .mq-track ul{flex-wrap:wrap;row-gap:8px}
 .value span svg{transition:transform var(--dur-mid) var(--ease-out)}
 .value:hover span svg{transform:translateX(4px)}
 .about-photo{position:relative;margin:0;border-radius:24px;overflow:hidden;aspect-ratio:3/4}
-.about-photo img{width:100%;height:118%;object-fit:cover;object-position:50% 20%}
+.about-photo img{width:100%;height:118%;object-fit:cover;object-position:45% 15%}
 .about-photo figcaption{position:absolute;left:14px;bottom:14px;padding:8px 12px;border-radius:999px;background:rgba(20,27,45,.8);color:var(--ink);font:500 var(--fs-12)/1 var(--mono);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 @media(max-width:900px){.about-grid{grid-template-columns:1fr}.about-photo{max-width:420px;aspect-ratio:4/5}.values{grid-template-columns:1fr}}
 
@@ -610,13 +621,15 @@ footer a:hover{color:var(--teal)}
     </div>
 
     <div class="hero-visual">
-      <span class="frame" aria-hidden="true"></span>
-      <figure class="portrait">
-        <img src="assets/portrait-accueil.webp" alt="Portrait de Victor Travers" width="850" height="567" fetchpriority="high">
-      </figure>
-      <div class="chip chip-a"><span class="chip-in"><b><span data-count="60">60</span>&nbsp;%</b><small>d’ouverture pour ma newsletter de veille</small></span></div>
-      <div class="chip chip-b"><span class="chip-in"><b>300 → <span data-count="4800" data-from="300">4&nbsp;800</span></b><small>relations LinkedIn en 18 mois</small></span></div>
-      <div class="chip chip-c"><span class="chip-in"><b>2<sup>e</sup> / 6</b><small>Challenge S.M.A.R.T., France Assureurs</small></span></div>
+      <div class="pf">
+        <span class="frame" aria-hidden="true"></span>
+        <figure class="portrait">
+          <img src="assets/portrait-accueil.webp" alt="Portrait de Victor Travers" width="850" height="567" fetchpriority="high">
+        </figure>
+      </div>
+      <a class="chip chip-a" href="realisations/mission-conseil-auto-mission-maif/"><span class="chip-in"><span class="chip-tag">MAIF · 2026</span><span class="chip-txt">J’ai mené l’audit complet d’un produit d’assurance auto de la MAIF : diagnostic, analyse et recommandations.</span></span></a>
+      <a class="chip chip-b" href="realisations/veille-strategique-ia-make/"><span class="chip-in"><span class="chip-tag">Projet personnel · 2026</span><span class="chip-txt">J’ai conçu un dispositif de veille stratégique automatisé avec Make et l’IA.</span></span></a>
+      <a class="chip chip-c" href="realisations/challenge-smart-education-financiere/"><span class="chip-in"><span class="chip-tag">France Assureurs · 2025</span><span class="chip-txt">2<sup>e</sup> place au Challenge S.M.A.R.T. avec un jeu d’éducation financière conçu en équipe.</span></span></a>
     </div>
   </div>
   <a class="scroll-cue" href="#bandeau" aria-label="Défiler vers la suite"><span aria-hidden="true">Défiler</span><i aria-hidden="true"></i></a>
@@ -655,18 +668,18 @@ footer a:hover{color:var(--teal)}
 
     <div class="stack">
       <article class="card c-coral" style="--i:0" aria-labelledby="w1">
-        <span class="card-num" aria-hidden="true">01 / 05</span>
+        <span class="card-num" aria-hidden="true">01 / 04</span>
         <div class="card-inner">
           <div class="card-copy">
-            <p class="card-meta">MAIF · Performance de l’offre · 2026</p>
-            <h3 id="w1">Auto-Mission : diagnostiquer la performance et concevoir des indicateurs de pilotage</h3>
-            <p class="desc">J’ai croisé données économiques, sinistralité et retours métiers, puis conçu des KPI repris par le chargé de marketing mobilité pour préparer le pilotage d’Auto-Mission.</p>
-            <ul class="facts"><li>≈ 10 interlocuteurs métiers</li><li>KPI repris</li></ul>
+            <p class="card-meta">MAIF · Mission conseil · 2026</p>
+            <h3 id="w1">L’audit complet d’un produit d’assurance auto de la MAIF</h3>
+            <p class="desc">Du diagnostic aux recommandations : j’ai analysé la rentabilité, la sinistralité, le portefeuille, la distribution et le parcours de souscription du produit, croisé ces données avec les retours des équipes, puis formulé des recommandations hiérarchisées et un dispositif d’indicateurs, repris pour préparer son pilotage.</p>
+            <ul class="facts"><li>Diagnostic technique et commercial</li><li>Recommandations hiérarchisées</li><li>≈ 10 interlocuteurs métiers</li></ul>
             <a class="btn btn-light" href="realisations/mission-conseil-auto-mission-maif/"><span class="btn-ic" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>Voir la réalisation</a>
           </div>
           <div class="viz" aria-hidden="true">
             <div class="panel dash">
-              <div class="dash-top"><i></i><i></i><i></i><span>Pilotage de l’offre</span></div>
+              <div class="dash-top"><i></i><i></i><i></i><span>Audit de l’offre</span></div>
               <div class="kpis">
                 <div class="kpi"><span>Parcours de souscription</span><i style="--v:.74"></i></div>
                 <div class="kpi"><span>Sinistralité</span><i style="--v:.46"></i></div>
@@ -684,49 +697,8 @@ footer a:hover{color:var(--teal)}
         </div>
       </article>
 
-      <article class="card c-blue" style="--i:1" aria-labelledby="w2">
-        <span class="card-num" aria-hidden="true">02 / 05</span>
-        <div class="card-inner">
-          <div class="card-copy">
-            <p class="card-meta">MAIF · Communication interne · 2024–2026</p>
-            <h3 id="w2">Concevoir et diffuser une newsletter de veille à plus de 200 collaborateurs</h3>
-            <p class="desc">J’ai conçu et animé une newsletter envoyée deux fois par mois au réseau commercial, en transformant la veille marché en contenus directement utiles aux équipes.</p>
-            <a class="btn btn-light" href="realisations/newsletter-de-veille-assurance/"><span class="btn-ic" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>Voir la réalisation</a>
-          </div>
-          <div class="viz" aria-hidden="true">
-            <div class="panel gauge-wrap">
-              <div class="gauge">
-                <svg viewBox="0 0 160 160"><circle class="tr" cx="80" cy="80" r="66"/><circle class="vl" cx="80" cy="80" r="66" pathLength="100"/></svg>
-                <div class="gauge-val"><b><span data-count="60">60</span>&nbsp;%</b><small>taux d’ouverture</small></div>
-              </div>
-              <div class="mails">
-                <div class="mail"><svg><use href="#i-users"/></svg><div><b>200+</b><small>collaborateurs destinataires</small></div></div>
-                <div class="mail"><svg><use href="#i-mail"/></svg><div><b>2 envois</b><small>par mois, au réseau commercial</small></div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="card c-sand" style="--i:2" aria-labelledby="w3">
-        <span class="card-num" aria-hidden="true">03 / 05</span>
-        <div class="card-inner">
-          <div class="card-copy">
-            <p class="card-meta">France Assureurs · Challenge S.M.A.R.T. · 2025</p>
-            <h3 id="w3">Concevoir un jeu de société d’éducation financière</h3>
-            <p class="desc">En équipe, j’ai participé à la conception d’un jeu de société d’éducation financière en 36 heures et à sa présentation devant un jury de professionnels de l’assurance, puis je l’ai testé en atelier avec des lycéens à la MAIF.</p>
-            <ul class="facts"><li>36 heures</li><li>Jury de 10 membres</li></ul>
-            <a class="btn btn-light" href="realisations/challenge-smart-education-financiere/"><span class="btn-ic" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>Voir la réalisation</a>
-          </div>
-          <div class="viz">
-            <figure class="photo"><img src="assets/challenge-smart-action.webp" alt="Victor Travers pendant le Challenge S.M.A.R.T. de France Assureurs" width="1000" height="667" loading="lazy"></figure>
-            <div class="panel podium" aria-hidden="true"><b>2<sup>e</sup></b><span>sur 6 équipes<small>Challenge S.M.A.R.T. 2025</small></span></div>
-          </div>
-        </div>
-      </article>
-
-      <article class="card c-mint" style="--i:3" aria-labelledby="w4">
-        <span class="card-num" aria-hidden="true">04 / 05</span>
+      <article class="card c-mint" style="--i:1" aria-labelledby="w4">
+        <span class="card-num" aria-hidden="true">02 / 04</span>
         <div class="card-inner">
           <div class="card-copy">
             <p class="card-meta">Projet personnel · Veille stratégique et IA</p>
@@ -748,8 +720,26 @@ footer a:hover{color:var(--teal)}
         </div>
       </article>
 
-      <article class="card c-rose" style="--i:4" aria-labelledby="w5">
-        <span class="card-num" aria-hidden="true">05 / 05</span>
+      <article class="card c-sand" style="--i:2" aria-labelledby="w3">
+        <span class="card-num" aria-hidden="true">03 / 04</span>
+        <div class="card-inner">
+          <div class="card-copy">
+            <p class="card-meta">France Assureurs · Challenge S.M.A.R.T. · 2025</p>
+            <h3 id="w3">Concevoir un jeu de société d’éducation financière</h3>
+            <p class="desc">En équipe, j’ai participé à la conception d’un jeu de société d’éducation financière en 36 heures et à sa présentation devant un jury de professionnels de l’assurance, puis je l’ai testé en atelier avec des lycéens à la MAIF.</p>
+            <ul class="facts"><li>36 heures</li><li>Jury de 10 membres</li></ul>
+            <a class="btn btn-light" href="realisations/challenge-smart-education-financiere/"><span class="btn-ic" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>Voir la réalisation</a>
+          </div>
+          <div class="viz">
+            <figure class="photo"><img src="assets/challenge-smart-pitch.webp" alt="Victor Travers présente le projet de son équipe, ordinateur en main, pendant le Challenge S.M.A.R.T. de France Assureurs" width="1000" height="750" loading="lazy"></figure>
+            <div class="panel podium" aria-hidden="true"><b>2<sup>e</sup></b><span>sur 6 équipes<small>Challenge S.M.A.R.T. 2025</small></span></div>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="card c-rose" style="--i:3" aria-labelledby="w5">
+        <span class="card-num" aria-hidden="true">04 / 04</span>
         <div class="card-inner">
           <div class="card-copy">
             <p class="card-meta">Projet personnel · Marketing de contenu</p>
@@ -799,7 +789,7 @@ footer a:hover{color:var(--teal)}
           <ul>
             <li><a href="realisations/benchmarks-etudes-de-marche-assurance/">Benchmarks pour éclairer l’évolution des offres<small>MAIF · 2024–2026</small></a></li>
             <li><a href="realisations/analyse-de-portefeuille-sinistralite/">Analyse de portefeuille, sinistralité et usages clients<small>MAIF · 2024–2026</small></a></li>
-            <li><a href="realisations/mission-conseil-auto-mission-maif/">Auto-Mission : diagnostic de performance et KPI de pilotage<small>MAIF · 2026</small></a></li>
+            <li><a href="realisations/mission-conseil-auto-mission-maif/">Audit complet d’un produit d’assurance auto de la MAIF<small>MAIF · 2026</small></a></li>
             <li><a href="realisations/newsletter-de-veille-assurance/">Newsletter de veille à plus de 200 collaborateurs<small>MAIF · 2024–2026</small></a></li>
             <li><a href="realisations/reseau-linkedin-assurance/">Réseau LinkedIn de 300 à 4 800 relations<small>Projet personnel</small></a></li>
           </ul>
@@ -877,7 +867,7 @@ footer a:hover{color:var(--teal)}
                   <li class="tl-item tl-pro" style="--s:5;--e:6"><span class="tl-ico" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-heart-pulse"/></svg></span><span class="tl-kind">Expérience professionnelle</span><span class="tl-dates">2023–2024</span><strong>MAPA</strong><span class="tl-place">CDD, sinistres corporels</span><span class="tl-desc">Portefeuille de sinistres corporels légers : GAV, auto et responsabilité civile.</span><ul class="tl-proofs"><li><a href="realisations/sinistres-corporels-mapa/">Suivi des dossiers corporels</a></li></ul></li>
                 </ul></li>
                 <li class="tl-period" style="--c:6"><h3 class="tl-when">2024–2026</h3><ul class="tl-steps">
-                  <li class="tl-item tl-formation" style="--s:6;--e:7"><span class="tl-ico" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-target"/></svg></span><span class="tl-kind">Formation</span><span class="tl-dates">2024–2026</span><strong>Titre RNCP Bac+5, marketing et relation client en assurance</strong><span class="tl-place">IFPASS et ICD Business School</span><span class="tl-desc">En alternance à la MAIF : segmentation, CRM, data marketing et mission conseil.</span><ul class="tl-proofs"><li><a href="realisations/mission-conseil-auto-mission-maif/">Mission-conseil Auto-Mission</a></li><li><a href="realisations/challenge-smart-education-financiere/">Challenge S.M.A.R.T., 2e place</a></li></ul></li>
+                  <li class="tl-item tl-formation" style="--s:6;--e:7"><span class="tl-ico" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-target"/></svg></span><span class="tl-kind">Formation</span><span class="tl-dates">2024–2026</span><strong>Titre RNCP Bac+5, marketing et relation client en assurance</strong><span class="tl-place">IFPASS et ICD Business School</span><span class="tl-desc">En alternance à la MAIF : segmentation, CRM, data marketing et mission conseil.</span><ul class="tl-proofs"><li><a href="realisations/mission-conseil-auto-mission-maif/">Audit d’un produit d’assurance auto</a></li><li><a href="realisations/challenge-smart-education-financiere/">Challenge S.M.A.R.T., 2e place</a></li></ul></li>
                   <li class="tl-item tl-pro" style="--s:6;--e:7"><span class="tl-ico" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chart-spline"/></svg></span><span class="tl-kind">Expérience professionnelle</span><span class="tl-dates">2024–2026</span><strong>MAIF</strong><span class="tl-place">Alternance, marketing des offres IARD</span><span class="tl-desc">Analyse de portefeuille, études de marché et veille pour faire évoluer les offres.</span><ul class="tl-proofs"><li><a href="realisations/benchmarks-etudes-de-marche-assurance/">Benchmarks des offres</a></li><li><a href="realisations/analyse-de-portefeuille-sinistralite/">Analyse de portefeuille</a></li><li><a href="realisations/newsletter-de-veille-assurance/">Newsletter de veille</a></li></ul></li>
                   <li class="tl-item tl-perso is-open" style="--s:6;--e:7"><span class="tl-ico" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-network"/></svg></span><span class="tl-kind">Projet et engagement</span><span class="tl-dates">Depuis 2025</span><strong>Communauté LinkedIn de l’assurance</strong><span class="tl-place">Projet personnel</span><span class="tl-desc">Ligne éditoriale sur les risques, la réglementation et le marketing.</span><ul class="tl-proofs"><li><a href="realisations/reseau-linkedin-assurance/">De 300 à 4 800 relations</a></li></ul></li>
                 </ul></li>
@@ -900,12 +890,12 @@ footer a:hover{color:var(--teal)}
       <p class="kicker" id="aboutTitle">Ce que je peux apporter à votre équipe</p>
       <p class="scrub">Diplômé en <mark>marketing</mark> et en <mark>droit des assurances</mark>, j’ai passé deux ans au marketing des offres de la MAIF, après des expériences en gestion des sinistres, en souscription et en assurance de personnes. Je souhaite mettre ce double regard au service de missions d’analyse de performance, de marketing des offres, d’études ou de pilotage transverse.</p>
       <div class="values">
-        <a class="value" href="realisations/mission-conseil-auto-mission-maif/"><b>Analyser la performance d’une offre</b>en croisant rentabilité, sinistralité, portefeuille et retours des métiers.<span>L’étude de cas Auto-Mission <svg class="i"><use href="#i-arrow"/></svg></span></a>
-        <a class="value" href="realisations/newsletter-de-veille-assurance/"><b>Transformer une veille en contenus utiles</b>comme ma newsletter diffusée à plus de 200 collaborateurs.<span>La newsletter de veille <svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <a class="value" href="realisations/mission-conseil-auto-mission-maif/"><b>Analyser la performance d’une offre</b>en croisant rentabilité, sinistralité, portefeuille et retours des métiers.<span>L’audit d’un produit d’assurance auto <svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <a class="value" href="realisations/veille-strategique-ia-make/"><b>Transformer la veille en matière exploitable</b>grâce au dispositif que j’ai conçu avec Make et l’IA, de la collecte des sources aux synthèses.<span>Le dispositif de veille IA <svg class="i"><use href="#i-arrow"/></svg></span></a>
       </div>
     </div>
     <figure class="about-photo">
-      <img src="assets/portrait-contact.webp" alt="Victor Travers en extérieur, devant un immeuble de bureaux" width="650" height="975" loading="lazy">
+      <img src="assets/portrait-reflexion.webp" alt="Portrait de Victor Travers, attentif, pendant un échange au Challenge S.M.A.R.T. de France Assureurs" width="800" height="1200" loading="lazy">
       <figcaption>Niort · disponible janvier 2027</figcaption>
     </figure>
   </div>
@@ -1103,8 +1093,6 @@ footer a:hover{color:var(--teal)}
     $$('[data-count]', el).forEach(countUp);
   }), { rootMargin: '0px 0px -18% 0px' });
   $$('[data-reveal], [data-split], .card').forEach(el => io.observe(el));
-  // Chiffres de l'accueil : comptés pendant l'arrivée des pastilles.
-  setTimeout(() => $$('.hero [data-count]').forEach(countUp), 900);
 
   /* Accueil : le portrait et les pastilles suivent légèrement la souris */
   const hero = $('.hero'), vis = $('.hero-visual');

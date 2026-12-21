@@ -13,9 +13,11 @@ Le site a désormais deux entrées :
 
 `tools/build_seo.py` lit maintenant les réalisations dans `interactif.html` (tableaux `proofs` et `catalogueGroups`), y met à jour les blocs `pages-statiques`, et écrit les données structurées de l’accueil (`ld-home`) dans `index.html`. Le sitemap compte une adresse de plus (`interactif.html`).
 
+**Sans date de disponibilité.** Le site n’annonce plus de date de prise de poste : ni dans les deux accueils, ni dans la frise, ni dans les pages de réalisations, `llms.txt`, les données structurées, les réponses du chatbot ou l’image de partage (`assets/og-portfolio.jpg`, frise 2016 → 2026). Il n’y a donc rien à remettre à jour avec le temps. Les réponses du chatbot en ligne ne changent qu’après un nouveau déploiement du worker Cloudflare (`chatbot/backend`).
+
 ## Expérience recruteur
 
-- La page d'accueil annonce explicitement la recherche d'un poste en **marketing dans l'assurance dès le 1er janvier 2027**, avec accès direct à l'email et au téléphone.
+- La page d'accueil annonce explicitement la recherche d'un poste en **marketing dans l'assurance**, sans date, avec accès direct à l'email et au téléphone.
 - Le bouton du chatbot est une pastille en bas à droite sur ordinateur et une icône ronde sur téléphone ; les réponses proposent des liens vers les réalisations associées lorsque le backend les fournit.
 - Navigation au clavier améliorée : lien d'évitement, repères de focus et accès direct aux fiches par le fragment `#projet-ID`.
 
@@ -38,7 +40,7 @@ Les quatre cartes de thématiques listent les réalisations qu’elles contienne
 - Présentation chronologique de **4 formations** avec leurs noms officiels, établissements et années : DUT GEA (IUT de Niort, 2016–2018), Licence de droit des assurances (Pôle Universitaire de Niort, 2018–2021), Master de droit des assurances (Pôle Universitaire de Niort, 2021–2023) et titre RNCP Bac+5 « Management du Marketing et de la Relation Client en Assurance » (IFPASS & ICD Business School, 2024–2026).
 - Accès direct à l'étude de cas du mémoire de Master depuis la formation (fragment `#memoire`), avec retour vers la thématique droit. Le titre RNCP est distingué des diplômes universitaires.
 
-- **Aperçu LinkedIn :** métadonnées Open Graph et image JPEG 1200 × 630 hébergée dans `assets/og-portfolio-2027.jpg`. Un rafraîchissement LinkedIn Post Inspector peut être nécessaire lors du premier partage.
+- **Aperçu LinkedIn :** métadonnées Open Graph et image JPEG 1200 × 630 hébergée dans `assets/og-portfolio.jpg`. Un rafraîchissement LinkedIn Post Inspector peut être nécessaire lors du premier partage.
 
 ## Référencement (SEO) et moteurs IA (GEO)
 
@@ -48,7 +50,7 @@ Les quatre cartes de thématiques listent les réalisations qu’elles contienne
 - **Après toute modification d’une réalisation dans `interactif.html`, relancer** `python3 tools/build_seo.py` : le script régénère les pages, le sitemap, les fichiers `llms*.txt`, les blocs du portfolio interactif situés entre les repères `pages-statiques` et les données structurées de l’accueil (`index.html`). Ne pas changer une adresse déjà publiée.
 - Le script reproduit aussi l’habillage « dossier numérique » des pages (icônes, en-tête de dossier, bouclier) : sa sortie est identique aux pages publiées, aux dates près.
 - Données structurées enrichies : la fiche `Person` relie formations, diplômes (avec l’établissement qui les délivre), entreprises du parcours (MAIF, MAIF VIE, Groupama, MAPA), CV PDF et les 14 réalisations (`workExample`) ; chaque réalisation indique l’organisation concernée et sa période.
-- `llms.txt` commence par un bloc « En bref » (disponibilité, postes recherchés, ville, formations, résultats mesurés, contact) repris des textes du site.
+- `llms.txt` commence par un bloc « En bref » (postes recherchés, ville, formations, résultats mesurés, contact) repris des textes du site.
 - Balise `robots` autorisant les extraits longs et les grandes images ; page `404.html` (non indexée) qui renvoie vers l’accueil et les réalisations ; propriétés du CV PDF renseignées (titre, auteur, sujet, mots-clés, langue).
 
 ## V16 — audit design (Impeccable et transitions.dev)
@@ -77,7 +79,7 @@ Commit séparé, pour pouvoir revenir au choix de la V15 (thématiques sans illu
 
 Objectif : une page plus calme, qui se lit d'un seul tenant, sur ordinateur comme sur téléphone.
 
-- **Une seule colonne.** La colonne sombre de droite est supprimée. La photo (pull noir), le nom et la disponibilité passent dans l'en-tête de l'accueil ; le texte de présentation devient la section « Ce que je peux apporter à votre équipe », avec un dépliant « En savoir plus sur mon parcours et ma méthode ».
+- **Une seule colonne.** La colonne sombre de droite est supprimée. La photo (pull noir), le nom et la ville passent dans l'en-tête de l'accueil ; le texte de présentation devient la section « Ce que je peux apporter à votre équipe », avec un dépliant « En savoir plus sur mon parcours et ma méthode ».
 - **Accueil.** Titre raccourci (« Analyse de performance et marketing des offres en assurance. ») ; la vision transversale passe dans le texte d'introduction. Un bouton principal, le bouton du chatbot, puis des liens.
 - **Navigation.** Un fil d'Ariane remplace les boutons « ← » empilés (`renderBreadcrumb`). Chaque changement de vue ramène en haut, menu et fil visibles. Sur téléphone, le fil se réduit au niveau parent.
 - **Boutons.** Trois styles seulement : principal (plein), secondaire (contour), lien (souligné). La flèche « ↗ » est réservée aux liens externes ou qui s'ouvrent dans un nouvel onglet.
@@ -86,7 +88,7 @@ Objectif : une page plus calme, qui se lit d'un seul tenant, sur ordinateur comm
 - **Liens de la frise (V15.1).** Chaque réalisation liée devient un pavé blanc avec une pastille flèche aux couleurs de la bande, sous l'intitulé « À découvrir » (« Réalisations à découvrir » sur téléphone). Au survol, le pavé prend la couleur de la bande et la flèche avance. Sur téléphone, chaque pavé fait au moins 46 px de haut.
 - **Sélection par compétences.** Numéros 01/02/03 retirés des catégories.
 - **Contact et pied de page.** Bloc de contact clair, sans seconde photo. Pied de page court : rappel du nom, liens utiles et index des 14 pages statiques (conservé pour le référencement).
-- **Téléphone.** Le menu vient en premier, puis un en-tête compact (photo, nom, disponibilité, titre). Le bouton rond du chatbot s'efface quand on descend dans la lecture et revient dès qu'on remonte.
+- **Téléphone.** Le menu vient en premier, puis un en-tête compact (photo, nom, ville, titre). Le bouton rond du chatbot s'efface quand on descend dans la lecture et revient dès qu'on remonte.
 
 Le code est dans le bloc CSS « V15 » de `index.html` et à la fin de `chatbot/chat.css`. `tools/build_seo.py` reste compatible : les repères `pages-statiques` sont désormais dans le pied de page.
 

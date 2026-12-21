@@ -1,7 +1,6 @@
 export const PROFILE = {
   "nom": "Victor Travers",
   "positionnement": "Profil spécialisé en assurance, double formation marketing et droit des assurances, ouvert aux études marketing, analyse des offres, fonctions à dominante juridique et activités transversales.",
-  "disponibilite": "À partir de janvier 2027",
   "formation": "Master en droit des assurances (2023) ; Bac+5 management du marketing et de la relation client en assurance (2026).",
   "parcours": "Souscription des collectivités et associations chez Groupama (2022–2023) ; sinistres Auto chez Groupama (2022), sinistres corporels chez MAPA (2023–2024) ; marketing des offres IARD et services MAIF (2024–2026) ; assurance de personnes MAIF VIE (2026).",
   "outils": "Excel, outil principal pour les analyses ; Make, outils d’IA et WordPress pour la veille.",

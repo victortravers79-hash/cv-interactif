@@ -179,7 +179,7 @@
     });
   }
 
-  /* ---------- 4. Frise 2016-2027 : sur grand écran, elle défile à l'horizontale pendant qu'on descend ---------- */
+  /* ---------- 4. Frise 2016-2026 : sur grand écran, elle défile à l'horizontale pendant qu'on descend ---------- */
   function timelineReveal(){
     var section=$('.timeline');if(!section)return;
     var items=$$('.tl-when,.tl-item',section),axis=$('.tl-axis-line',section);

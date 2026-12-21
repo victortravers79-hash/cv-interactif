@@ -25,7 +25,7 @@ INTERACTIF = ROOT / "interactif.html"  # portfolio interactif : source des réal
 ACCUEIL = ROOT / "index.html"          # accueil dynamique : reçoit les données structurées
 BASE = "https://victortravers79-hash.github.io/cv-interactif/"
 TODAY = datetime.date.today().isoformat()
-OG_IMAGE = BASE + "assets/og-portfolio-2027.jpg"
+OG_IMAGE = BASE + "assets/og-portfolio.jpg"
 MAIL = "victortravers79@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/victor-travers"
 
@@ -88,7 +88,7 @@ PERSON = {
     "givenName": "Victor",
     "familyName": "Travers",
     "jobTitle": "Analyse de performance et marketing des offres en assurance",
-    "description": "Diplômé en droit des assurances (Master) et en marketing et relation client en assurance (titre RNCP Bac+5), avec deux ans au marketing des offres IARD de la MAIF. Disponible à partir de janvier 2027.",
+    "description": "Diplômé en droit des assurances (Master) et en marketing et relation client en assurance (titre RNCP Bac+5), avec deux ans au marketing des offres IARD de la MAIF.",
     "url": BASE,
     "mainEntityOfPage": {"@id": BASE + "#profile"},
     "image": {"@type": "ImageObject", "url": BASE + "assets/portrait-accueil.webp", "width": 850, "height": 567, "caption": "Portrait de Victor Travers"},
@@ -272,7 +272,7 @@ def head(title, description, canonical, depth, og_type="article", jsonld=None):
 
 
 FOOT = """  <footer class="foot">
-    <p><strong>Victor Travers</strong>, analyse de performance et marketing des offres en assurance. Niort, disponible à partir de janvier 2027.</p>
+    <p><strong>Victor Travers</strong>, analyse de performance et marketing des offres en assurance. Niort.</p>
     <p><a href="mailto:{mail}">{mail}</a> · <a href="{linkedin}" rel="noopener">LinkedIn</a> · <a href="{up}cv-victor-travers.pdf">CV PDF</a></p>
   </footer>
 {scripts}</body>
@@ -398,7 +398,7 @@ def sitemap(proofs):
 
 INTRO = """# Victor Travers — Analyse de performance et marketing des offres en assurance
 
-> Portfolio de Victor Travers, diplômé en droit des assurances (Master) et en marketing et relation client en assurance (titre RNCP Bac+5). Il recherche, à partir du 1er janvier 2027, un poste en analyse de performance, marketing des offres, études ou pilotage transverse dans l’assurance. Il est basé à Niort.
+> Portfolio de Victor Travers, diplômé en droit des assurances (Master) et en marketing et relation client en assurance (titre RNCP Bac+5). Il recherche un poste en analyse de performance, marketing des offres, études ou pilotage transverse dans l’assurance. Il est basé à Niort.
 
 Parcours : CDD en gestion des sinistres auto chez Groupama (été 2022), alternance en souscription des collectivités et associations chez Groupama (2022–2023), CDD en sinistres corporels chez MAPA (2023–2024), deux ans d’alternance au marketing des offres IARD de la MAIF (2024–2026), puis CDD en assurance de personnes chez MAIF VIE (septembre–décembre 2026). Chaque réalisation distingue ce qui a été produit, ce qui a été repris par les équipes et ce qui reste au stade de la recommandation.
 ## En bref
@@ -406,7 +406,6 @@ Parcours : CDD en gestion des sinistres auto chez Groupama (été 2022), alterna
 Faits repris du portfolio, pour répondre directement aux questions les plus fréquentes.
 
 - Nom : Victor Travers.
-- Disponibilité : à partir du 1er janvier 2027.
 - Postes recherchés : études, marketing des offres, analyse de performance ou pilotage transverse en assurance.
 - Ville : Niort.
 - Formation : DUT Gestion des entreprises et des administrations (IUT de Niort, 2016–2018) ; Licence de droit des assurances (Pôle universitaire de Niort, Université de Poitiers, 2018–2021) ; Master de droit des assurances (Pôle universitaire de Niort, Université de Poitiers, 2021–2023) ; titre RNCP Bac+5 Management du marketing et de la relation client en assurance (IFPASS et ICD Business School, 2024–2026, en alternance à la MAIF).

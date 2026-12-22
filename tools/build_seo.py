@@ -92,7 +92,7 @@ PERSON = {
     "name": "Victor Travers",
     "givenName": "Victor",
     "familyName": "Travers",
-    "jobTitle": "Analyse de performance et marketing des offres en assurance",
+    "jobTitle": "Droit et marketing des offres d’assurance",
     "description": "Diplômé en droit des assurances (Master) et en marketing et relation client en assurance (titre RNCP Bac+5), avec deux ans au marketing des offres IARD de la MAIF.",
     "url": BASE,
     "mainEntityOfPage": {"@id": BASE + "#profile"},
@@ -253,7 +253,7 @@ def head(title, description, canonical, depth, og_type="article", jsonld=None):
   <meta property="og:image" content="{OG_IMAGE}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Portfolio de Victor Travers, analyse de performance et marketing en assurance">
+  <meta property="og:image:alt" content="Portfolio de Victor Travers, droit et marketing des offres d’assurance">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
@@ -277,7 +277,7 @@ def head(title, description, canonical, depth, og_type="article", jsonld=None):
 
 
 FOOT = """  <footer class="foot">
-    <p><strong>Victor Travers</strong>, analyse de performance et marketing des offres en assurance. Niort.</p>
+    <p><strong>Victor Travers</strong>, droit et marketing des offres d’assurance. Niort.</p>
     <p><a href="mailto:{mail}">{mail}</a> · <a href="{linkedin}" rel="noopener">LinkedIn</a> · <a href="{up}cv-victor-travers.pdf">CV PDF</a></p>
   </footer>
 {scripts}</body>
@@ -376,7 +376,7 @@ def proof_page(p, proofs, groups):
 def hub_page(proofs, groups):
     url = BASE + "realisations/"
     by_id = {p["id"]: p for p in proofs}
-    title = "Réalisations en marketing et assurance | Victor Travers"
+    title = "Réalisations en droit et marketing de l’assurance | Victor Travers"
     desc = f"Études de marché, analyse de portefeuille, audit d’offre, souscription, sinistres et droit des assurances : les {len(proofs)} réalisations documentées de Victor Travers."
     jsonld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "@id": url, "url": url, "name": "Réalisations de Victor Travers", "description": desc,
@@ -410,7 +410,7 @@ def sitemap(proofs):
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
 
 
-INTRO = """# Victor Travers — Analyse de performance et marketing des offres en assurance
+INTRO = """# Victor Travers — Droit et marketing des offres d’assurance
 
 > Portfolio de Victor Travers, diplômé en droit des assurances (Master) et en marketing et relation client en assurance (titre RNCP Bac+5). Il recherche un poste de chargé de projets marketing ou de chargé d’études marketing dans l’assurance. Il est basé à Niort.
 
@@ -488,7 +488,7 @@ def home_jsonld(proofs):
         {"@type": "WebSite", "@id": BASE + "#website", "url": BASE, "name": "Portfolio de Victor Travers",
          "inLanguage": "fr-FR", "publisher": {"@id": BASE + "#person"}, "about": {"@id": BASE + "#person"}},
         {"@type": "ProfilePage", "@id": BASE + "#profile", "url": BASE,
-         "name": "Victor Travers — Analyse de performance et marketing en assurance",
+         "name": "Victor Travers — Droit et marketing des offres d’assurance",
          "inLanguage": "fr-FR", "isPartOf": {"@id": BASE + "#website"}, "mainEntity": {"@id": BASE + "#person"},
          "dateModified": TODAY,
          "hasPart": {"@type": "ItemList", "name": "Réalisations", "itemListElement": [

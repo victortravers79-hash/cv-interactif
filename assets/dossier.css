@@ -98,7 +98,18 @@ body{isolation:isolate}
 .page .case{position:relative;padding:28px;background:color-mix(in srgb,var(--surface) 88%,transparent);border-color:var(--rule);overflow:hidden}
 .page .case::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;
   background:radial-gradient(circle,color-mix(in srgb,var(--amber) 16%,transparent),transparent 70%);pointer-events:none}
-.page .case>h3{margin:22px 0 10px;font-size:var(--fs-13);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+.page .themes .theme-block{margin:22px 0 0;padding:2px 0 2px 18px;border-left:3px solid var(--c)}
+.page .themes .theme-block h3{margin:0 0 6px;font-size:var(--fs-19);color:var(--ink)}
+.page .themes .theme-block h3 span{margin-left:8px;font:500 var(--fs-13)/1 var(--mono);color:var(--c)}
+.page .themes .theme-block p{margin:0 0 10px;color:var(--slate)}
+.page .themes ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.page .themes li{padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,transparent);font-size:var(--fs-14);line-height:1.35;color:var(--ink-2)}
+.page .methods-used>p{color:var(--slate)}
+.page .methods-used ul{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px 28px}
+.page .methods-used li{display:flex;align-items:center;gap:10px;font-size:var(--fs-15)}
+.page .mu-name{flex:1;color:var(--ink-2)}
+.page .mu-bar{width:calc(64px * var(--v) / var(--max));min-width:6px;height:8px;border-radius:4px;background:var(--amber)}
+.page .mu-n{min-width:2ch;font-weight:700;color:var(--amber);text-align:right}
 .page .axis{background:color-mix(in srgb,var(--paper) 70%,transparent);border-top-color:var(--amber);border-radius:0 0 var(--radius) var(--radius)}
 .page .axis li span{font-family:var(--mono);font-size:var(--fs-13)}
 .page .eval{position:relative;border:1px solid color-mix(in srgb,var(--amber) 35%,transparent);background:color-mix(in srgb,var(--amber) 8%,var(--surface))}

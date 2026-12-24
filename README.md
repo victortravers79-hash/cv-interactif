@@ -15,7 +15,7 @@ Le site a désormais deux entrées :
 
 **Relecture « recruteur » (décembre 2026).**
 
-- 13 réalisations au lieu de 14 : la fiche « Pratique contractuelle et réglementaire » doublait les fiches Groupama et MAIF VIE ; son contenu y est repris. Son ancienne adresse renvoie vers la liste des réalisations.
+- 12 réalisations au lieu de 14 : la fiche « Pratique contractuelle et réglementaire » doublait les fiches Groupama et MAIF VIE ; son contenu y est repris. Son ancienne adresse renvoie vers la liste des réalisations.
 - L’étude de cas phare s’appelle partout « Audit complet d’un produit d’assurance auto de la MAIF », à l’adresse `realisations/audit-produit-assurance-auto-maif/`. Le nom du contrat n’apparaît plus, et aucun chiffre du produit n’est publié : seuls les constats et la démarche. L’ancienne adresse renvoie vers la nouvelle (`REDIRECTS` dans `tools/build_seo.py`).
 - Postes visés harmonisés partout : chargé de projets ou d’études marketing en assurance, avec le marché des associations et des collectivités comme fil rouge.
 - Fiches allégées : chiffres décoratifs retirés, qualités variées, précautions gardées seulement quand elles apportent une information. Nouveau champ facultatif `example` (titre, texte, lien vers une autre fiche) pour un exemple concret ; `nuance` et `kpis` peuvent rester vides.
@@ -53,11 +53,11 @@ Les quatre cartes de thématiques listent les réalisations qu’elles contienne
 ## Référencement (SEO) et moteurs IA (GEO)
 
 - Chaque réalisation a sa propre page statique dans `realisations/<adresse>/`, avec titre court, description, adresse canonique, balises de partage (Open Graph) et données structurées (`CreativeWork`, fil d’Ariane). Une page d’ensemble, `realisations/`, les regroupe par thématique.
-- L’accueil déclare un `ProfilePage` relié à la fiche `Person` (formations, diplômes, domaines de compétence, LinkedIn) et à la liste des réalisations ; un index des 13 pages, lisible sans JavaScript, figure dans le pied de page (bloc dépliable « Les 14 réalisations, une page chacune »), et chaque fiche interactive propose un lien « Page dédiée à partager ».
+- L’accueil déclare un `ProfilePage` relié à la fiche `Person` (formations, diplômes, domaines de compétence, LinkedIn) et à la liste des réalisations ; un index des 12 pages, lisible sans JavaScript, figure dans le pied de page (bloc dépliable « Les 14 réalisations, une page chacune »), et chaque fiche interactive propose un lien « Page dédiée à partager ».
 - `sitemap.xml` liste les 18 adresses ; `llms.txt` résume le profil pour les assistants IA et `llms-full.txt` contient le texte intégral des réalisations.
 - **Après toute modification d’une réalisation dans `interactif.html`, relancer** `python3 tools/build_seo.py` : le script régénère les pages, le sitemap, les fichiers `llms*.txt`, les blocs du portfolio interactif situés entre les repères `pages-statiques` et les données structurées de l’accueil (`index.html`). Ne pas changer une adresse déjà publiée.
 - Le script reproduit aussi l’habillage « dossier numérique » des pages (icônes, en-tête de dossier, bouclier) : sa sortie est identique aux pages publiées, aux dates près.
-- Données structurées enrichies : la fiche `Person` relie formations, diplômes (avec l’établissement qui les délivre), entreprises du parcours (MAIF, MAIF VIE, Groupama, MAPA), CV PDF et les 13 réalisations (`workExample`) ; chaque réalisation indique l’organisation concernée et sa période.
+- Données structurées enrichies : la fiche `Person` relie formations, diplômes (avec l’établissement qui les délivre), entreprises du parcours (MAIF, MAIF VIE, Groupama, MAPA), CV PDF et les 12 réalisations (`workExample`) ; chaque réalisation indique l’organisation concernée et sa période.
 - `llms.txt` commence par un bloc « En bref » (postes recherchés, ville, formations, résultats mesurés, contact) repris des textes du site.
 - Balise `robots` autorisant les extraits longs et les grandes images ; page `404.html` (non indexée) qui renvoie vers l’accueil et les réalisations ; propriétés du CV PDF renseignées (titre, auteur, sujet, mots-clés, langue).
 
@@ -95,7 +95,7 @@ Objectif : une page plus calme, qui se lit d'un seul tenant, sur ordinateur comm
 - **Frise.** Le HTML est regroupé par période (`ol.tl-periods > li.tl-period > ul.tl-steps > li.tl-item`). Sur ordinateur, trois bandes alignées en haut ; sur téléphone, une liste chronologique où chaque étape porte son étiquette (Formation, Expérience professionnelle, Projet et engagement).
 - **Liens de la frise (V15.1).** Chaque réalisation liée devient un pavé blanc avec une pastille flèche aux couleurs de la bande, sous l'intitulé « À découvrir » (« Réalisations à découvrir » sur téléphone). Au survol, le pavé prend la couleur de la bande et la flèche avance. Sur téléphone, chaque pavé fait au moins 46 px de haut.
 - **Sélection par compétences.** Numéros 01/02/03 retirés des catégories.
-- **Contact et pied de page.** Bloc de contact clair, sans seconde photo. Pied de page court : rappel du nom, liens utiles et index des 13 pages statiques (conservé pour le référencement).
+- **Contact et pied de page.** Bloc de contact clair, sans seconde photo. Pied de page court : rappel du nom, liens utiles et index des 12 pages statiques (conservé pour le référencement).
 - **Téléphone.** Le menu vient en premier, puis un en-tête compact (photo, nom, ville, titre). Le bouton rond du chatbot s'efface quand on descend dans la lecture et revient dès qu'on remonte.
 
 Le code est dans le bloc CSS « V15 » de `index.html` et à la fin de `chatbot/chat.css`. `tools/build_seo.py` reste compatible : les repères `pages-statiques` sont désormais dans le pied de page.

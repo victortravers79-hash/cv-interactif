@@ -31,8 +31,7 @@ LINKEDIN = "https://www.linkedin.com/in/victor-travers"
 
 # Adresse lisible de chaque réalisation (ne pas modifier une fois publiée : ce sont des URL indexées).
 SLUGS = {
-    "studies": "benchmarks-etudes-de-marche-assurance",
-    "portfolio": "analyse-de-portefeuille-sinistralite",
+    "studies": "etudes-marketing-offres-maif",
     "auto": "audit-produit-assurance-auto-maif",
     "newsletter": "newsletter-de-veille-assurance",
     "social": "reseau-linkedin-assurance",
@@ -51,12 +50,13 @@ SLUGS = {
 REDIRECTS = {
     "mission-conseil-auto-mission-maif": "auto",
     "pratique-contractuelle-reglementaire": None,
+    "benchmarks-etudes-de-marche-assurance": "studies",
+    "analyse-de-portefeuille-sinistralite": "studies",
 }
 
 # Titre court affiché dans l'onglet et les résultats de recherche (moins de 50 caractères avant « | Victor Travers »).
 SEO_TITLES = {
-    "studies": "Benchmarks et études de marché en assurance",
-    "portfolio": "Analyse de portefeuille et sinistralité",
+    "studies": "Études au marketing des offres de la MAIF",
     "auto": "Audit d’un produit d’assurance auto de la MAIF",
     "newsletter": "Newsletter de veille assurance à la MAIF",
     "social": "Réseau LinkedIn de l’assurance : 300 à 4 800",
@@ -142,7 +142,7 @@ esc = lambda s: html.escape(str(s), quote=True)
 # --- Habillage « dossier numérique » (icônes Lucide de assets/icones.svg, en-tête de dossier, bouclier) ---
 # Éléments décoratifs uniquement (aria-hidden) : aucun texte n'est ajouté ni modifié.
 PROJ_ICONS = {
-    "studies": "scan-search", "portfolio": "chart-spline", "auto": "gauge", "newsletter": "newspaper",
+    "studies": "scan-search", "auto": "gauge", "newsletter": "newspaper",
     "social": "network", "underwriting": "file-pen-line", "claims_mapa": "heart-pulse", "claims_groupama": "car-front",
     "claims_life": "heart-handshake", "memoire": "landmark", "automation": "bot",
     "smart": "trophy", "rotaract": "hand-heart",
@@ -336,7 +336,17 @@ def proof_page(p, proofs, groups):
     if p.get("kpis"):
         b.append('    <dl class="metrics">' + "".join(f'<div><dt>{esc(k["label"])}</dt><dd>{esc(k["value"])}</dd></div>' for k in p["kpis"]) + "</dl>\n")
     b.append(f'    <section><h2>Contexte</h2><p>{esc(p["context"])}</p></section>\n')
+    if p.get("themes"):
+        th = p["themes"]
+        b.append(f'    <section class="case themes"><h2>{ico("layers", "../../", "h-ico")}{esc(th["title"])}</h2>' + "".join(
+            f'<div class="theme-block" style="--c:var(--theme-{esc(x["color"])})"><h3>{esc(x["name"])} <span>{len(x["studies"])} études</span></h3>'
+            f'<p>{esc(x["presentation"])}</p><ul>' + "".join(f"<li>{esc(t)}</li>" for t in x["studies"]) + "</ul></div>" for x in th["items"]) + "</section>\n")
     b.append('    <section><h2>Ma méthode de travail</h2><ol class="steps">' + "".join(f"<li>{esc(m)}</li>" for m in p["method"]) + "</ol></section>\n")
+    if p.get("methodsUsed"):
+        mu = p["methodsUsed"]
+        mx = max(x["count"] for x in mu["items"])
+        b.append(f'    <section class="case methods-used"><h2>{ico("clipboard-check", "../../", "h-ico")}{esc(mu["title"])}</h2><p>{esc(mu["intro"])}</p><ul>' + "".join(
+            f'<li><span class="mu-name">{esc(x["name"])}</span><span class="mu-bar" style="--v:{x["count"]};--max:{mx}" aria-hidden="true"></span><span class="mu-n">{x["count"]}</span></li>' for x in mu["items"]) + "</ul></section>\n")
     b.append(f'    <section><h2>Ce que j’ai produit</h2><p>{esc(p["deliverable"])}</p></section>\n')
     note = f'<p class="note">{esc(p["nuance"])}</p>' if p.get("nuance") else ""
     b.append(f'    <section><h2>Résultat et portée réelle</h2><p>{esc(p["result"])}</p>{note}</section>\n')
@@ -346,7 +356,7 @@ def proof_page(p, proofs, groups):
         b.append(f'    <section><h2>{ico("lightbulb", "../../", "h-ico")}{esc(ex["title"])}</h2><p>{esc(ex["text"])}</p>{lien}</section>\n')
     if p.get("cases"):
         c = p["cases"]
-        b.append(f'    <section class="case"><h2>{ico("layers", "../../", "h-ico")}{esc(c["title"])}</h2>' + cases_html(c["items"]) + "</section>\n")
+        b.append(f'    <section class="case"><h2>{ico("layers", "../../", "h-ico")}{esc(c["title"])}</h2>' + cases_html(c["items"]) + (f'<p><a href="../{c["link"]["slug"]}/">{esc(c["link"]["label"])}</a></p>' if c.get("link") else "") + "</section>\n")
     if p.get("diagnostic"):
         d = p["diagnostic"]
         b.append('    <section class="case"><h2>Ce que mon diagnostic a mis en évidence</h2>'
@@ -480,6 +490,10 @@ def llms_full(proofs, groups):
                 out.append(f"- {p['example']['title']} : {p['example']['text']}\n")
             if p.get("cases"):
                 out.append(f"- {p['cases']['title']} : " + " ".join(f"{x['title']} : {x['detail']}" for x in p["cases"]["items"]) + "\n")
+            if p.get("themes"):
+                out.append("- Thématiques : " + " ".join(f"{x['name']} ({len(x['studies'])} études) : {x['presentation']} Études : " + ", ".join(x["studies"]) + "." for x in p["themes"]["items"]) + "\n")
+            if p.get("methodsUsed"):
+                out.append("- Méthodes utilisées : " + ", ".join(f"{x['name']} ({x['count']})" for x in p["methodsUsed"]["items"]) + "\n")
             if p.get("diagnostic"):
                 d = p["diagnostic"]
                 out.append(f"- Question du diagnostic : {d['question']}\n")
@@ -572,6 +586,22 @@ def update_knowledge(proofs):
     KNOWLEDGE.write_text(new, encoding="utf-8")
 
 
+def etudes_panorama(proofs):
+    p = next(x for x in proofs if x["id"] == "studies")
+    n = sum(len(x["studies"]) for x in p["themes"]["items"])
+    mots = {12: "Douze", 13: "Treize", 14: "Quatorze", 15: "Quinze", 16: "Seize", 17: "Dix-sept", 18: "Dix-huit"}
+    cols = "".join(
+        f'<div class="pano-col" style="--c:var(--theme-{esc(x["color"])})" data-reveal><h3><span class="pano-n">{len(x["studies"])}</span>{esc(x["name"])}</h3><p>{esc(x["presentation"])}</p></div>'
+        for x in p["themes"]["items"])
+    return ('\n<section class="section panorama" id="etudes" aria-labelledby="etudesTitle">\n  <div class="wrap">\n'
+            '    <div class="sec-head">\n      <div>\n        <p class="kicker">Alternance MAIF · 2024–2026</p>\n'
+            f'        <h2 class="h2" id="etudesTitle" data-split>{mots.get(n, n)} études <em>en deux ans</em></h2>\n      </div>\n'
+            '      <p class="lead" data-reveal>Au marketing des offres IARD de la MAIF : études de marché, benchmarks, analyses juridiques et données clients, surtout pour les associations et les TPE/PME.</p>\n    </div>\n'
+            '    <div class="pano-grid">' + cols + '</div>\n'
+            f'    <div class="pano-more"><a class="btn btn-ghost" href="realisations/{SLUGS["studies"]}/"><span class="btn-ic" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>Découvrir mes études et mes méthodes</a></div>\n'
+            '  </div>\n</section>\n')
+
+
 def main():
     text, proofs, groups = load_source()
     out = ROOT / "realisations"
@@ -585,7 +615,9 @@ def main():
     (ROOT / "llms.txt").write_text(llms(proofs, groups), encoding="utf-8")
     (ROOT / "llms-full.txt").write_text(llms_full(proofs, groups), encoding="utf-8")
     INTERACTIF.write_text(update_home(text, proofs, groups), encoding="utf-8")
-    ACCUEIL.write_text(update_accueil(ACCUEIL.read_text(encoding="utf-8"), proofs), encoding="utf-8")
+    accueil = update_accueil(ACCUEIL.read_text(encoding="utf-8"), proofs)
+    accueil = replace_between(accueil, "<!-- etudes-maif:debut -->", "<!-- etudes-maif:fin -->", etudes_panorama(proofs), "index.html")
+    ACCUEIL.write_text(accueil, encoding="utf-8")
     redirects()
     update_knowledge(proofs)
     print(f"{len(proofs)} pages de réalisations, sitemap, llms.txt et llms-full.txt générés.")

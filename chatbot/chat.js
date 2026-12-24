@@ -11,7 +11,7 @@
   const API_BASE=(typeof window.CV_CHAT_API==='string'?window.CV_CHAT_API.trim().replace(/\/$/,''):'');
   const $=id=>document.getElementById(id), panel=$('aiPanel'),launcher=$('aiLauncher'),thread=$('aiThread');
   let mode='demo',history=[],busy=false;
-  const knownExperienceIds=new Set(['studies','portfolio','auto','newsletter','social','underwriting','claims_mapa','claims_groupama','claims_life','memoire','automation','smart','rotaract']);
+  const knownExperienceIds=new Set(['studies','auto','newsletter','social','underwriting','claims_mapa','claims_groupama','claims_life','memoire','automation','smart','rotaract']);
   const msg=(content,type,sources=[])=>{
     const b=document.createElement('div');b.className='ai-bubble'+(type==='me'?' me':type==='error'?' error':'');b.textContent=content;
     const associated=sources.filter(s=>s&&knownExperienceIds.has(s.id)&&typeof s.title==='string').slice(0,3);

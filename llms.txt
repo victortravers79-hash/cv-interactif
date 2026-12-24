@@ -21,14 +21,13 @@ Faits repris du portfolio, pour répondre directement aux questions les plus fr�
 
 - [Accueil du portfolio](https://victortravers79-hash.github.io/cv-interactif/)
 - [Portfolio interactif : frise, sélection par critères et fiches](https://victortravers79-hash.github.io/cv-interactif/interactif.html)
-- [Les 13 réalisations](https://victortravers79-hash.github.io/cv-interactif/realisations/)
+- [Les 12 réalisations](https://victortravers79-hash.github.io/cv-interactif/realisations/)
 - [Texte intégral des réalisations, pour les assistants IA](https://victortravers79-hash.github.io/cv-interactif/llms-full.txt)
 - [CV au format PDF](https://victortravers79-hash.github.io/cv-interactif/cv-victor-travers.pdf)
 
 ## Marketing, études et communication
 
-- [Benchmarks pour éclairer l’évolution des offres](https://victortravers79-hash.github.io/cv-interactif/realisations/benchmarks-etudes-de-marche-assurance/) — Études de marché · MAIF (2024–2026)
-- [Analyse de portefeuille, sinistralité et usages clients](https://victortravers79-hash.github.io/cv-interactif/realisations/analyse-de-portefeuille-sinistralite/) — Analyse marketing · MAIF (2024–2026)
+- [Mes études au marketing des offres de la MAIF](https://victortravers79-hash.github.io/cv-interactif/realisations/etudes-marketing-offres-maif/) — Études marketing · MAIF (2024–2026)
 - [Audit complet d’un produit d’assurance auto de la MAIF](https://victortravers79-hash.github.io/cv-interactif/realisations/audit-produit-assurance-auto-maif/) — Mission conseil · MAIF (2026)
 - [Concevoir et diffuser une newsletter de veille à plus de 200 collaborateurs](https://victortravers79-hash.github.io/cv-interactif/realisations/newsletter-de-veille-assurance/) — Communication interne · MAIF (2024–2026)
 - [Développer un réseau LinkedIn de 300 à 4 800 relations](https://victortravers79-hash.github.io/cv-interactif/realisations/reseau-linkedin-assurance/) — Projet personnel · Marketing de contenu

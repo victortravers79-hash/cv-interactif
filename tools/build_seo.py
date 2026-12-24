@@ -31,8 +31,7 @@ LINKEDIN = "https://www.linkedin.com/in/victor-travers"
 
 # Adresse lisible de chaque réalisation (ne pas modifier une fois publiée : ce sont des URL indexées).
 SLUGS = {
-    "studies": "benchmarks-etudes-de-marche-assurance",
-    "portfolio": "analyse-de-portefeuille-sinistralite",
+    "studies": "etudes-marketing-offres-maif",
     "auto": "audit-produit-assurance-auto-maif",
     "newsletter": "newsletter-de-veille-assurance",
     "social": "reseau-linkedin-assurance",
@@ -51,12 +50,13 @@ SLUGS = {
 REDIRECTS = {
     "mission-conseil-auto-mission-maif": "auto",
     "pratique-contractuelle-reglementaire": None,
+    "benchmarks-etudes-de-marche-assurance": "studies",
+    "analyse-de-portefeuille-sinistralite": "studies",
 }
 
 # Titre court affiché dans l'onglet et les résultats de recherche (moins de 50 caractères avant « | Victor Travers »).
 SEO_TITLES = {
-    "studies": "Benchmarks et études de marché en assurance",
-    "portfolio": "Analyse de portefeuille et sinistralité",
+    "studies": "Études au marketing des offres de la MAIF",
     "auto": "Audit d’un produit d’assurance auto de la MAIF",
     "newsletter": "Newsletter de veille assurance à la MAIF",
     "social": "Réseau LinkedIn de l’assurance : 300 à 4 800",
@@ -142,7 +142,7 @@ esc = lambda s: html.escape(str(s), quote=True)
 # --- Habillage « dossier numérique » (icônes Lucide de assets/icones.svg, en-tête de dossier, bouclier) ---
 # Éléments décoratifs uniquement (aria-hidden) : aucun texte n'est ajouté ni modifié.
 PROJ_ICONS = {
-    "studies": "scan-search", "portfolio": "chart-spline", "auto": "gauge", "newsletter": "newspaper",
+    "studies": "scan-search", "auto": "gauge", "newsletter": "newspaper",
     "social": "network", "underwriting": "file-pen-line", "claims_mapa": "heart-pulse", "claims_groupama": "car-front",
     "claims_life": "heart-handshake", "memoire": "landmark", "automation": "bot",
     "smart": "trophy", "rotaract": "hand-heart",
@@ -336,7 +336,17 @@ def proof_page(p, proofs, groups):
     if p.get("kpis"):
         b.append('    <dl class="metrics">' + "".join(f'<div><dt>{esc(k["label"])}</dt><dd>{esc(k["value"])}</dd></div>' for k in p["kpis"]) + "</dl>\n")
     b.append(f'    <section><h2>Contexte</h2><p>{esc(p["context"])}</p></section>\n')
+    if p.get("themes"):
+        th = p["themes"]
+        b.append(f'    <section class="case themes"><h2>{ico("layers", "../../", "h-ico")}{esc(th["title"])}</h2>' + "".join(
+            f'<div class="theme-block" style="--c:var(--theme-{esc(x["color"])})"><h3>{esc(x["name"])} <span>{len(x["studies"])} études</span></h3>'
+            f'<p>{esc(x["presentation"])}</p><ul>' + "".join(f"<li>{esc(t)}</li>" for t in x["studies"]) + "</ul></div>" for x in th["items"]) + "</section>\n")
     b.append('    <section><h2>Ma méthode de travail</h2><ol class="steps">' + "".join(f"<li>{esc(m)}</li>" for m in p["method"]) + "</ol></section>\n")
+    if p.get("methodsUsed"):
+        mu = p["methodsUsed"]
+        mx = max(x["count"] for x in mu["items"])
+        b.append(f'    <section class="case methods-used"><h2>{ico("clipboard-check", "../../", "h-ico")}{esc(mu["title"])}</h2><p>{esc(mu["intro"])}</p><ul>' + "".join(
+            f'<li><span class="mu-name">{esc(x["name"])}</span><span class="mu-bar" style="--v:{x["count"]};--max:{mx}" aria-hidden="true"></span><span class="mu-n">{x["count"]}</span></li>' for x in mu["items"]) + "</ul></section>\n")
     b.append(f'    <section><h2>Ce que j’ai produit</h2><p>{esc(p["deliverable"])}</p></section>\n')
     note = f'<p class="note">{esc(p["nuance"])}</p>' if p.get("nuance") else ""
     b.append(f'    <section><h2>Résultat et portée réelle</h2><p>{esc(p["result"])}</p>{note}</section>\n')
@@ -405,7 +415,6 @@ def hub_page(proofs, groups):
     b.append('    <nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="../">Portfolio</a></li><li aria-current="page">Réalisations</li></ol></nav>\n')
     b.append(f'    <h1>Mes {len(proofs)} réalisations en assurance</h1>\n')
     b.append('    <p class="lede">Chaque fiche distingue ce que j’ai produit, ce que les équipes ont repris et ce qui reste au stade de la recommandation. Les données internes des entreprises ne sont pas publiées.</p>\n')
-    b.append(f'    <p class="lede"><a href="{ETUDES_SLUG}/">Voir aussi les {len(ETUDES["etudes"])} études menées au marketing des offres de la MAIF, classées par famille et par méthode.</a></p>\n')
     for g in groups:
         b.append(f'    <section class="theme" id="{esc(g["slug"])}"><img class="theme-art" src="../assets/themes/{esc(g["slug"])}.svg" alt="" width="800" height="260" loading="lazy" decoding="async"><h2>{esc(g["name"])}</h2><p>{esc(g["description"])}</p><ul class="cards">')
         for pid in g["ids"]:
@@ -419,7 +428,7 @@ def hub_page(proofs, groups):
 
 
 def sitemap(proofs):
-    urls = [(BASE, "1.0"), (BASE + "interactif.html", "0.8"), (BASE + "realisations/", "0.8"), (ETUDES_URL, "0.8")] + [(page_url(p["id"]), "0.7") for p in proofs] + [(BASE + "cv-victor-travers.pdf", "0.5")]
+    urls = [(BASE, "1.0"), (BASE + "interactif.html", "0.8"), (BASE + "realisations/", "0.8")] + [(page_url(p["id"]), "0.7") for p in proofs] + [(BASE + "cv-victor-travers.pdf", "0.5")]
     body = "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <priority>{pr}</priority>\n  </url>\n" for u, pr in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
 
@@ -451,7 +460,6 @@ def llms(proofs, groups):
            f"- [Accueil du portfolio]({BASE})\n",
            f"- [Portfolio interactif : frise, sélection par critères et fiches]({BASE}interactif.html)\n",
            f"- [Les {len(proofs)} réalisations]({BASE}realisations/)\n",
-           f"- [Les {len(ETUDES['etudes'])} études menées au marketing des offres de la MAIF]({ETUDES_URL})\n",
            f"- [Texte intégral des réalisations, pour les assistants IA]({BASE}llms-full.txt)\n",
            f"- [CV au format PDF]({BASE}cv-victor-travers.pdf)\n"]
     for g in groups:
@@ -482,6 +490,10 @@ def llms_full(proofs, groups):
                 out.append(f"- {p['example']['title']} : {p['example']['text']}\n")
             if p.get("cases"):
                 out.append(f"- {p['cases']['title']} : " + " ".join(f"{x['title']} : {x['detail']}" for x in p["cases"]["items"]) + "\n")
+            if p.get("themes"):
+                out.append("- Thématiques : " + " ".join(f"{x['name']} ({len(x['studies'])} études) : {x['presentation']} Études : " + ", ".join(x["studies"]) + "." for x in p["themes"]["items"]) + "\n")
+            if p.get("methodsUsed"):
+                out.append("- Méthodes utilisées : " + ", ".join(f"{x['name']} ({x['count']})" for x in p["methodsUsed"]["items"]) + "\n")
             if p.get("diagnostic"):
                 d = p["diagnostic"]
                 out.append(f"- Question du diagnostic : {d['question']}\n")
@@ -496,7 +508,6 @@ def llms_full(proofs, groups):
                 out.append("- Pistes : " + " ".join(f"{x['title']} : {x['detail']}" for x in p["researchProposals"]) + f" {p['researchCriticalNote']}\n")
             out.append("- Façon de travailler : " + " ".join(f"{x['label']} : {x['evidence']}" for x in p["behaviorHighlights"]) + "\n")
             out.append(f"- Ce qu’un recruteur peut évaluer : {p['contribution']}\n")
-    out.append(etudes_llms())
     out.append(f"\n## Contact\n\n- LinkedIn : {LINKEDIN}\n- E-mail : {MAIL}\n")
     return "".join(out)
 
@@ -575,119 +586,20 @@ def update_knowledge(proofs):
     KNOWLEDGE.write_text(new, encoding="utf-8")
 
 
-# ---------- Études menées au marketing des offres MAIF (page dédiée + panorama de l'accueil) ----------
-ETUDES = json.loads((ROOT / "tools" / "etudes_maif.json").read_text(encoding="utf-8"))
-ETUDES_SLUG = "etudes-maif"
-ETUDES_URL = BASE + "realisations/" + ETUDES_SLUG + "/"
-NOMBRES = {2: "deux", 3: "trois", 4: "quatre", 13: "treize", 14: "quatorze", 15: "quinze", 16: "seize", 17: "dix-sept", 18: "dix-huit"}
-
-
-def etudes_par_famille():
-    return [(fam, [e for e in ETUDES["etudes"] if e["famille"] == fam["id"]]) for fam in ETUDES["familles"]]
-
-
-def methodes_comptees():
-    noms = {m["id"]: m["nom"] for m in ETUDES["methodes"]}
-    rows = []
-    for m in ETUDES["methodes"]:
-        es = [e for e in ETUDES["etudes"] if m["id"] in e["methodes"]]
-        if es:
-            rows.append((m["id"], noms[m["id"]], es))
-    rows.sort(key=lambda r: (-len(r[2]), r[1]))
-    return rows
-
-
-def etudes_page():
-    etudes, fams = ETUDES["etudes"], etudes_par_famille()
-    n = len(etudes)
-    noms_m = {m["id"]: m["nom"] for m in ETUDES["methodes"]}
-    rows = methodes_comptees()
-    title = f"{n} études au marketing des offres de la MAIF | Victor Travers"
-    desc = (f"Les {n} études menées par Victor Travers en alternance au marketing des offres IARD de la MAIF : "
-            "études de marché, benchmarks, analyses juridiques et données clients, pour les associations et les TPE/PME.")
-    jsonld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "CollectionPage", "@id": ETUDES_URL, "url": ETUDES_URL, "name": f"Études au marketing des offres de la MAIF ({n})",
-         "description": desc, "inLanguage": "fr-FR", "isPartOf": {"@id": BASE + "#website"}, "about": {"@id": BASE + "#person"},
-         "mainEntity": {"@type": "ItemList", "numberOfItems": n, "itemListElement": [
-             {"@type": "ListItem", "position": i + 1, "url": ETUDES_URL + "#etude-" + e["id"], "name": e["titre"]} for i, e in enumerate(etudes)]}},
-        {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Portfolio", "item": BASE},
-            {"@type": "ListItem", "position": 2, "name": "Réalisations", "item": BASE + "realisations/"},
-            {"@type": "ListItem", "position": 3, "name": "Études MAIF", "item": ETUDES_URL}]},
-    ]}
-    h = head(title, desc, ETUDES_URL, 2, og_type="website", jsonld=jsonld)
-    h = h.replace("</head>", '  <link rel="stylesheet" href="../../assets/etudes.css">\n</head>', 1)
-    b = [h, '  <main id="contenu" class="page etudes">\n']
-    b.append('    <nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="../../">Portfolio</a></li><li><a href="../">Réalisations</a></li><li aria-current="page">Études MAIF</li></ol></nav>\n')
-    b.append('    <p class="tag">MAIF · Marketing des offres IARD · 2024–2026</p>\n')
-    b.append(f'    <h1>Mes {NOMBRES.get(n, n)} études au marketing des offres de la MAIF</h1>\n')
-    b.append('    <p class="lede">En deux ans d’alternance, j’ai étudié des marchés, des offres concurrentes, des cadres juridiques et des données clients, '
-             'surtout pour les associations et les TPE/PME. Chaque carte résume l’objectif, ce que j’ai fait et les méthodes utilisées.</p>\n')
-    b.append('    <dl class="metrics">'
-             f'<div><dt>études menées en deux ans</dt><dd>{n}</dd></div>'
-             f'<div><dt>familles de sujets</dt><dd>{len(fams)}</dd></div>'
-             f'<div><dt>méthodes d’analyse mobilisées</dt><dd>{len(rows)}</dd></div></dl>\n')
-    # Méthodes × études
-    b.append('    <section class="case methodes" id="methodes"><h2>Les méthodes, étude par étude</h2>'
-             '<p class="mt-intro">Combien de fois j’ai mobilisé chaque méthode, et dans quelles études.</p>'
-             '<table class="mt"><thead><tr><th scope="col">Méthode</th><th scope="col">Études</th><th scope="col">Lesquelles</th></tr></thead><tbody>')
-    mx = max(len(r[2]) for r in rows)
-    for mid, nom, es in rows:
-        liens = ", ".join(f'<a href="#etude-{e["id"]}">{esc(e["titre"])}</a>' for e in es)
-        b.append(f'<tr data-methode="{mid}"><th scope="row"><span class="mt-nom">{esc(nom)}</span></th>'
-                 f'<td class="mt-n"><span class="mt-bar" style="--v:{len(es)};--max:{mx}" aria-hidden="true"></span><span>{len(es)}</span></td>'
-                 f'<td class="mt-list">{liens}</td></tr>')
-    b.append('</tbody></table></section>\n')
-    # Les études
-    b.append(f'    <section class="liste" id="liste"><h2>Les {NOMBRES.get(n, n)} études</h2>\n')
-    b.append('      <div class="filtres" role="group" aria-label="Filtrer les études par famille" hidden>'
-             f'<button type="button" data-famille="" aria-pressed="true">Toutes <span>{n}</span></button>'
-             + "".join(f'<button type="button" data-famille="{fam["id"]}" aria-pressed="false" style="--c:var(--theme-{fam["couleur"]})">{esc(fam["nom"])} <span>{len(es)}</span></button>' for fam, es in fams)
-             + '</div>\n      <p class="filtre-etat" aria-live="polite"></p>\n')
-    for fam, es in fams:
-        b.append(f'      <div class="famille" data-famille="{fam["id"]}" style="--c:var(--theme-{fam["couleur"]})"><h3>{esc(fam["nom"])}</h3><div class="etudes-grid">\n')
-        for e in es:
-            tags = "".join(f'<li data-methode="{m}">{esc(noms_m[m])}</li>' for m in e["methodes"])
-            acts = "".join(f"<li>{esc(a)}</li>" for a in e["actions"])
-            b.append(f'        <article class="etude" id="etude-{e["id"]}" data-methodes="{" ".join(e["methodes"])}">'
-                     f'<h4>{esc(e["titre"])}</h4><p class="etude-obj">{esc(e["objectif"])}</p><ul class="etude-actions">{acts}</ul>'
-                     f'<ul class="etude-tags" aria-label="Méthodes utilisées">{tags}</ul>'
-                     f'<p class="etude-comp"><strong>Compétences :</strong> {esc(e["competences"])}.</p></article>\n')
-        b.append('      </div></div>\n')
-    b.append('      <p class="note">Les données internes, les volumes, les noms de partenaires et les orientations stratégiques non publiques ne sont pas présentés ici. '
-             'Les analyses juridiques datent de l’alternance et ne constituent pas un état du droit actualisé. Ce sont des études et des recommandations, pas des offres lancées.</p>\n')
-    b.append('    </section>\n')
-    b.append(f'    <div class="actions"><a class="btn primary" href="mailto:{MAIL}?subject=%C3%89change%20professionnel%20-%20Victor%20Travers">Me proposer un échange</a>'
-             f'<a class="btn" href="../{SLUGS["studies"]}/">La fiche Benchmarks et études de marché</a><a class="btn" href="../">Toutes les réalisations</a></div>\n')
-    b.append("  </main>\n")
-    b.append(FOOT.format(mail=MAIL, linkedin=LINKEDIN, up="../../", scripts=page_scripts("../../") + '<script src="../../assets/etudes.js" defer></script>\n'))
-    return "".join(b)
-
-
-def etudes_panorama():
-    n = len(ETUDES["etudes"])
-    cols = []
-    for fam, es in etudes_par_famille():
-        items = "".join(f'<li><a href="realisations/{ETUDES_SLUG}/#etude-{e["id"]}">{esc(e["titre"])}</a></li>' for e in es)
-        cols.append(f'<div class="pano-col" style="--c:var(--theme-{fam["couleur"]})" data-reveal><h3><span class="pano-n">{len(es)}</span>{esc(fam["nom"])}</h3><ul>{items}</ul></div>')
-    nb = NOMBRES.get(n, str(n))
+def etudes_panorama(proofs):
+    p = next(x for x in proofs if x["id"] == "studies")
+    n = sum(len(x["studies"]) for x in p["themes"]["items"])
+    mots = {12: "Douze", 13: "Treize", 14: "Quatorze", 15: "Quinze", 16: "Seize", 17: "Dix-sept", 18: "Dix-huit"}
+    cols = "".join(
+        f'<div class="pano-col" style="--c:var(--theme-{esc(x["color"])})" data-reveal><h3><span class="pano-n">{len(x["studies"])}</span>{esc(x["name"])}</h3><p>{esc(x["presentation"])}</p></div>'
+        for x in p["themes"]["items"])
     return ('\n<section class="section panorama" id="etudes" aria-labelledby="etudesTitle">\n  <div class="wrap">\n'
             '    <div class="sec-head">\n      <div>\n        <p class="kicker">Alternance MAIF · 2024–2026</p>\n'
-            f'        <h2 class="h2" id="etudesTitle" data-split>{nb[0].upper() + nb[1:]} études <em>en deux ans</em></h2>\n      </div>\n'
+            f'        <h2 class="h2" id="etudesTitle" data-split>{mots.get(n, n)} études <em>en deux ans</em></h2>\n      </div>\n'
             '      <p class="lead" data-reveal>Au marketing des offres IARD de la MAIF : études de marché, benchmarks, analyses juridiques et données clients, surtout pour les associations et les TPE/PME.</p>\n    </div>\n'
-            '    <div class="pano-grid">' + "".join(cols) + '</div>\n'
-            f'    <div class="pano-more"><a class="btn btn-ghost" href="realisations/{ETUDES_SLUG}/"><span class="btn-ic" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>Voir les {n} études et leurs méthodes</a></div>\n'
+            '    <div class="pano-grid">' + cols + '</div>\n'
+            f'    <div class="pano-more"><a class="btn btn-ghost" href="realisations/{SLUGS["studies"]}/"><span class="btn-ic" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>Découvrir mes études et mes méthodes</a></div>\n'
             '  </div>\n</section>\n')
-
-
-def etudes_llms():
-    out = [f"\n## Études menées au marketing des offres de la MAIF ({len(ETUDES['etudes'])})\n\nPage : {ETUDES_URL}\n"]
-    noms_m = {m["id"]: m["nom"] for m in ETUDES["methodes"]}
-    for fam, es in etudes_par_famille():
-        out.append(f"\n### {fam['nom']}\n\n")
-        for e in es:
-            out.append(f"- {e['titre']} : {e['objectif']} " + " ".join(e["actions"]) + " Méthodes : " + ", ".join(noms_m[m] for m in e["methodes"]) + ".\n")
-    return "".join(out)
 
 
 def main():
@@ -699,14 +611,12 @@ def main():
         d = out / SLUGS[p["id"]]
         d.mkdir(exist_ok=True)
         (d / "index.html").write_text(proof_page(p, proofs, groups), encoding="utf-8")
-    (out / ETUDES_SLUG).mkdir(exist_ok=True)
-    (out / ETUDES_SLUG / "index.html").write_text(etudes_page(), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(sitemap(proofs), encoding="utf-8")
     (ROOT / "llms.txt").write_text(llms(proofs, groups), encoding="utf-8")
     (ROOT / "llms-full.txt").write_text(llms_full(proofs, groups), encoding="utf-8")
     INTERACTIF.write_text(update_home(text, proofs, groups), encoding="utf-8")
     accueil = update_accueil(ACCUEIL.read_text(encoding="utf-8"), proofs)
-    accueil = replace_between(accueil, "<!-- etudes-maif:debut -->", "<!-- etudes-maif:fin -->", etudes_panorama(), "index.html")
+    accueil = replace_between(accueil, "<!-- etudes-maif:debut -->", "<!-- etudes-maif:fin -->", etudes_panorama(proofs), "index.html")
     ACCUEIL.write_text(accueil, encoding="utf-8")
     redirects()
     update_knowledge(proofs)

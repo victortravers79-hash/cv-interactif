@@ -20,7 +20,7 @@ export const EXPERIENCES = [
     "context": "Étudier des marchés, des besoins clients, des offres concurrentes et des cadres juridiques pour faire évoluer les offres IARD et imaginer de nouveaux services, en priorité pour les associations et les TPE/PME.",
     "kpis": [
       {
-        "value": "10",
+        "value": "13",
         "label": "études de marché, benchmarks et analyses juridiques menés en deux ans"
       },
       {
@@ -29,15 +29,15 @@ export const EXPERIENCES = [
       }
     ],
     "method": [
-      "Analyser un marché et ses tendances : cyber-assurance, travailleurs indépendants, annulation d’événements culturels, risques climatiques, transition écologique, réseaux de distribution et intermédiation.",
+      "Analyser un marché et ses tendances : travailleurs indépendants, secteur associatif, cyber-assurance, annulation d’événements culturels, risques climatiques, transition écologique, distribution et intermédiation.",
       "Comparer les offres concurrentes : garanties, plafonds et exclusions, architectures contractuelles, conditions de résiliation, modèles de distribution, services de prévention et parcours de souscription.",
       "Se mettre à la place d’un client : scénario d’un micro-entrepreneur qui cherche à s’assurer, pour évaluer la lisibilité des offres, l’accès à l’information et les parcours de devis et de souscription en ligne.",
-      "Analyser le cadre juridique lorsqu’il pèse sur l’offre : résiliation des contrats des personnes morales, faute inexcusable de l’employeur, réforme de la facturation électronique.",
-      "Étudier les besoins des associations et des TPE/PME, puis formaliser forces, faiblesses et opportunités, notamment par une analyse SWOT.",
+      "Analyser le cadre juridique lorsqu’il pèse sur l’offre : résiliation des contrats des personnes morales, faute inexcusable de l’employeur, modes alternatifs de règlement des différends, accompagnement des victimes de violences, facturation électronique.",
+      "Étudier les besoins des associations et des TPE/PME, puis formaliser forces, faiblesses et opportunités, notamment par des analyses SWOT et PESTEL.",
       "Comparer des scénarios de développement d’un service (solution interne, partenariat, accompagnement) selon leurs avantages, contraintes, coûts et risques, jusqu’à conclure sur la pertinence du projet.",
       "Transformer les constats en recommandations : services de prévention, pistes d’amélioration d’une garantie, leviers de distribution, points de vigilance contractuels, proposition de valeur et indicateurs."
     ],
-    "deliverable": "Études de marché, benchmarks concurrentiels, grilles comparatives de garanties sous Excel, analyses SWOT, notes d’analyse juridique, études d’opportunité, propositions de valeur et recommandations pour les travaux de précadrage et de cadrage des offres.",
+    "deliverable": "Études de marché, benchmarks concurrentiels, grilles comparatives de garanties sous Excel, analyses SWOT et PESTEL, notes d’analyse juridique, études d’opportunité, propositions de valeur et recommandations pour les travaux de précadrage et de cadrage des offres.",
     "result": "Analyses utilisées pour alimenter les réflexions sur les garanties, les services de prévention et les parcours.",
     "nuance": "Les données internes, les volumes et les orientations stratégiques non publiques ne sont pas présentés ici. Les analyses juridiques datent de l’alternance et ne constituent pas un état du droit actualisé.",
     "contribution": "Une capacité à passer de l’information de marché à des options concrètes d’évolution produit.",
@@ -59,47 +59,72 @@ export const EXPERIENCES = [
       "text": "Je cherchais à comprendre ce que les assurés attendent face au risque cyber : une indemnisation, un accompagnement le jour de l’attaque, ou des services bien en amont. J’ai croisé une quinzaine à une vingtaine de sources de référence (instituts de sondage, presse, études sectorielles) avec deux études menées auprès des sociétaires, puis présenté à mon manager une piste centrée sur les services de prévention."
     },
     "cases": {
-      "title": "Les dix études en bref",
+      "title": "Les treize études en bref",
       "items": [
         {
-          "title": "Cyber-assurance et prévention",
-          "detail": "Tendances de la cybercriminalité, acteurs du marché (assureurs, courtiers, assurtechs), benchmark des garanties et des services, besoins des associations et des TPE/PME, analyse SWOT, puis recommandations centrées sur la prévention."
-        },
-        {
           "title": "Travailleurs indépendants et micro-entrepreneurs",
-          "detail": "Évolutions démographiques et économiques, dynamique de création, segmentation par statut et secteur, motivations et difficultés des entrepreneurs, puis benchmark des offres multirisques et RC professionnelles (positionnement, segmentation, modularité, services) et des parcours digitaux, à partir du scénario d’un micro-entrepreneur."
+          "detail": "Évolutions démographiques et économiques, dynamique de création, segmentation par statut et secteur, motivations et difficultés des entrepreneurs, puis benchmark des offres multirisques et RC professionnelles (positionnement, segmentation, modularité, services) et des parcours digitaux, à partir du scénario d’un micro-entrepreneur.",
+          "group": "Marchés et clientèles"
         },
         {
-          "title": "Prévention des risques climatiques",
-          "detail": "Évolution des risques, besoins d’accompagnement des TPE/PME, dispositifs des principaux assureurs et innovations (cartographie des risques, modélisation prédictive, données satellitaires). Quatre leviers dégagés : informer, sensibiliser, alerter, accompagner."
-        },
-        {
-          "title": "Alertes météorologiques",
-          "detail": "Comparaison des services d’assureurs et de prestataires : canaux (SMS, e-mail, application, notifications), risques couverts, accompagnement avant, pendant et après l’événement, modèles économiques. La personnalisation des alertes et les conseils de prévention ressortent comme différenciants."
-        },
-        {
-          "title": "Services liés à la transition écologique",
-          "detail": "Besoins, motivations et freins des associations et des TPE/PME dans leur démarche RSE, étude de partenaires potentiels dans l’énergie renouvelable et le numérique responsable, puis proposition de valeur et indicateurs pour évaluer les services envisagés."
-        },
-        {
-          "title": "Annulation de spectacles",
-          "detail": "Benchmark des assureurs et courtiers spécialisés, des architectures contractuelles (garantie intégrée, contrat autonome, option d’une assurance événementielle) et des parcours de souscription, pour situer une garantie existante et dégager des pistes d’amélioration : modularité, parcours digital."
+          "title": "Transformations du secteur associatif",
+          "detail": "Veille documentaire sur le bénévolat, la gouvernance, le financement, les risques émergents (cyber, climat, psychosociaux) et le numérique, structurée en analyse PESTEL puis traduite en enjeux assurantiels et en pistes de réflexion pour les offres.",
+          "group": "Marchés et clientèles"
         },
         {
           "title": "Distribution et intermédiation",
-          "detail": "Modèles de distribution sur le marché des associations et des TPE/PME (agents généraux, courtiers, assurtechs, assureurs sans intermédiaire), positionnement des acteurs par segment, recours au courtage, analyse SWOT et pistes de développement commercial."
+          "detail": "Modèles de distribution sur le marché des associations et des TPE/PME (agents généraux, courtiers, assurtechs, assureurs sans intermédiaire), positionnement des acteurs par segment, recours au courtage, analyse SWOT et pistes de développement commercial.",
+          "group": "Marchés et clientèles"
         },
         {
-          "title": "Conditions de résiliation des multirisques associations",
-          "detail": "Cadre juridique de la résiliation pour les personnes morales (Code des assurances), puis benchmark des conditions des principaux assureurs : échéances, préavis et modalités, avec leurs conséquences sur les parcours clients et les actions commerciales."
+          "title": "Annulation de spectacles",
+          "detail": "Benchmark des assureurs et courtiers spécialisés, des architectures contractuelles (garantie intégrée, contrat autonome, option d’une assurance événementielle) et des parcours de souscription, pour situer une garantie existante et dégager des pistes d’amélioration : modularité, parcours digital.",
+          "group": "Marchés et clientèles"
         },
         {
-          "title": "Faute inexcusable de l’employeur",
-          "detail": "Cadre juridique, mécanismes d’indemnisation des victimes d’accidents du travail et veille jurisprudentielle, puis grille de benchmark construite sous Excel : postes de préjudice couverts, plafonds et exclusions des principaux assureurs, pour situer l’offre étudiée et dégager des points de vigilance."
+          "title": "Cyber-assurance et prévention",
+          "detail": "Tendances de la cybercriminalité, acteurs du marché (assureurs, courtiers, assurtechs), benchmark des garanties et des services, besoins des associations et des TPE/PME, analyse SWOT, puis recommandations centrées sur la prévention.",
+          "group": "Prévention et nouveaux services"
+        },
+        {
+          "title": "Prévention des risques climatiques",
+          "detail": "Évolution des risques, besoins d’accompagnement des TPE/PME, dispositifs des principaux assureurs et innovations (cartographie des risques, modélisation prédictive, données satellitaires). Quatre leviers dégagés : informer, sensibiliser, alerter, accompagner.",
+          "group": "Prévention et nouveaux services"
+        },
+        {
+          "title": "Alertes météorologiques",
+          "detail": "Comparaison des services d’assureurs et de prestataires : canaux (SMS, e-mail, application, notifications), risques couverts, accompagnement avant, pendant et après l’événement, modèles économiques. La personnalisation des alertes et les conseils de prévention ressortent comme différenciants.",
+          "group": "Prévention et nouveaux services"
+        },
+        {
+          "title": "Services liés à la transition écologique",
+          "detail": "Besoins, motivations et freins des associations et des TPE/PME dans leur démarche RSE, étude de partenaires potentiels dans l’énergie renouvelable et le numérique responsable, puis proposition de valeur et indicateurs pour évaluer les services envisagés.",
+          "group": "Prévention et nouveaux services"
         },
         {
           "title": "Réforme de la facturation électronique",
-          "detail": "Obligations et changements pour les entreprises, préparation et besoins des TPE/PME, acteurs de la dématérialisation, puis comparaison de trois scénarios (solution technologique, partenariat avec un prestataire, service d’accompagnement) pour conclure sur la pertinence d’un nouveau service."
+          "detail": "Obligations et changements pour les entreprises, préparation et besoins des TPE/PME, acteurs de la dématérialisation, puis comparaison de trois scénarios (solution technologique, partenariat avec un prestataire, service d’accompagnement) pour conclure sur la pertinence d’un nouveau service.",
+          "group": "Prévention et nouveaux services"
+        },
+        {
+          "title": "Conditions de résiliation des multirisques associations",
+          "detail": "Cadre juridique de la résiliation pour les personnes morales (Code des assurances), puis benchmark des conditions des principaux assureurs : échéances, préavis et modalités, avec leurs conséquences sur les parcours clients et les actions commerciales.",
+          "group": "Garanties et cadre juridique"
+        },
+        {
+          "title": "Faute inexcusable de l’employeur",
+          "detail": "Cadre juridique, mécanismes d’indemnisation des victimes d’accidents du travail et veille jurisprudentielle, puis grille de benchmark construite sous Excel : postes de préjudice couverts, plafonds et exclusions des principaux assureurs, pour situer l’offre étudiée et dégager des points de vigilance.",
+          "group": "Garanties et cadre juridique"
+        },
+        {
+          "title": "Modes alternatifs de règlement des différends (MARD)",
+          "detail": "Évolutions juridiques favorisant la résolution amiable des litiges, avantages et limites pour les assurés et les assureurs, effets sur les garanties de protection juridique, les parcours et la gestion des sinistres, benchmark des services et des innovations (plateformes de médiation, legaltechs), puis analyse SWOT.",
+          "group": "Garanties et cadre juridique"
+        },
+        {
+          "title": "Accompagnement des victimes de violences",
+          "detail": "Enjeux des violences et du harcèlement, besoins de protection par secteur (entreprises, sport, culture, éducation, médico-social), obligations des organisations et dispositifs publics, puis benchmark des garanties : accompagnement psychologique, assistance juridique, frais de justice et conditions d’accès.",
+          "group": "Garanties et cadre juridique"
         }
       ]
     }

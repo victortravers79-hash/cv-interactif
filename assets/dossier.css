@@ -98,6 +98,7 @@ body{isolation:isolate}
 .page .case{position:relative;padding:28px;background:color-mix(in srgb,var(--surface) 88%,transparent);border-color:var(--rule);overflow:hidden}
 .page .case::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;
   background:radial-gradient(circle,color-mix(in srgb,var(--amber) 16%,transparent),transparent 70%);pointer-events:none}
+.page .case>h3{margin:22px 0 10px;font-size:var(--fs-13);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
 .page .axis{background:color-mix(in srgb,var(--paper) 70%,transparent);border-top-color:var(--amber);border-radius:0 0 var(--radius) var(--radius)}
 .page .axis li span{font-family:var(--mono);font-size:var(--fs-13)}
 .page .eval{position:relative;border:1px solid color-mix(in srgb,var(--amber) 35%,transparent);background:color-mix(in srgb,var(--amber) 8%,var(--surface))}

@@ -285,6 +285,16 @@ FOOT = """  <footer class="foot">
 """
 
 
+def cases_html(items):
+    out, grp = [], None
+    for x in items:
+        if x.get("group") and x["group"] != grp:
+            grp = x["group"]
+            out.append(f'<h3>{esc(grp)}</h3>')
+        out.append(f'<div class="item"><strong>{esc(x["title"])}</strong><p>{esc(x["detail"])}</p></div>')
+    return "".join(out)
+
+
 def items_block(title, items):
     out = [f'<section class="col"><h3>{esc(title)}</h3>']
     for it in items:
@@ -336,7 +346,7 @@ def proof_page(p, proofs, groups):
         b.append(f'    <section><h2>{ico("lightbulb", "../../", "h-ico")}{esc(ex["title"])}</h2><p>{esc(ex["text"])}</p>{lien}</section>\n')
     if p.get("cases"):
         c = p["cases"]
-        b.append(f'    <section class="case"><h2>{ico("layers", "../../", "h-ico")}{esc(c["title"])}</h2>' + "".join(f'<div class="item"><strong>{esc(x["title"])}</strong><p>{esc(x["detail"])}</p></div>' for x in c["items"]) + "</section>\n")
+        b.append(f'    <section class="case"><h2>{ico("layers", "../../", "h-ico")}{esc(c["title"])}</h2>' + cases_html(c["items"]) + "</section>\n")
     if p.get("diagnostic"):
         d = p["diagnostic"]
         b.append('    <section class="case"><h2>Ce que mon diagnostic a mis en évidence</h2>'

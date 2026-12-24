@@ -17,11 +17,11 @@ export const EXPERIENCES = [
     "id": "studies",
     "tag": "Études de marché · MAIF (2024–2026)",
     "title": "Benchmarks pour éclairer l’évolution des offres",
-    "context": "Étudier des besoins de marché et des réponses concurrentes avant les phases de précadrage et de cadrage des offres IARD et services.",
+    "context": "Étudier des marchés, des besoins clients, des offres concurrentes et des cadres juridiques pour faire évoluer les offres IARD et imaginer de nouveaux services, en priorité pour les associations et les TPE/PME.",
     "kpis": [
       {
-        "value": "4",
-        "label": "marchés et risques étudiés : mobilité, multirisque, cyber, climat"
+        "value": "13",
+        "label": "études de marché, benchmarks et analyses juridiques menés en deux ans"
       },
       {
         "value": "15 à 20",
@@ -29,13 +29,17 @@ export const EXPERIENCES = [
       }
     ],
     "method": [
-      "Définir le périmètre d’étude : mobilité des associations, multirisque, prévention cyber et risques climatiques.",
-      "Comparer les offres et initiatives concurrentes, puis identifier les tendances, écarts et opportunités.",
-      "Transformer les observations en pistes d’évolution utiles aux équipes offres."
+      "Analyser un marché et ses tendances : travailleurs indépendants, secteur associatif, cyber-assurance, annulation d’événements culturels, risques climatiques, transition écologique, distribution et intermédiation.",
+      "Comparer les offres concurrentes : garanties, plafonds et exclusions, architectures contractuelles, conditions de résiliation, modèles de distribution, services de prévention et parcours de souscription.",
+      "Se mettre à la place d’un client : scénario d’un micro-entrepreneur qui cherche à s’assurer, pour évaluer la lisibilité des offres, l’accès à l’information et les parcours de devis et de souscription en ligne.",
+      "Analyser le cadre juridique lorsqu’il pèse sur l’offre : résiliation des contrats des personnes morales, faute inexcusable de l’employeur, modes alternatifs de règlement des différends, accompagnement des victimes de violences, facturation électronique.",
+      "Étudier les besoins des associations et des TPE/PME, puis formaliser forces, faiblesses et opportunités, notamment par des analyses SWOT et PESTEL.",
+      "Comparer des scénarios de développement d’un service (solution interne, partenariat, accompagnement) selon leurs avantages, contraintes, coûts et risques, jusqu’à conclure sur la pertinence du projet.",
+      "Transformer les constats en recommandations : services de prévention, pistes d’amélioration d’une garantie, leviers de distribution, points de vigilance contractuels, proposition de valeur et indicateurs."
     ],
-    "deliverable": "Benchmarks sectoriels, synthèses de veille et recommandations pour les travaux de précadrage/cadrage.",
+    "deliverable": "Études de marché, benchmarks concurrentiels, grilles comparatives de garanties sous Excel, analyses SWOT et PESTEL, notes d’analyse juridique, études d’opportunité, propositions de valeur et recommandations pour les travaux de précadrage et de cadrage des offres.",
     "result": "Analyses utilisées pour alimenter les réflexions sur les garanties, les services de prévention et les parcours.",
-    "nuance": "",
+    "nuance": "Les données internes, les volumes et les orientations stratégiques non publiques ne sont pas présentés ici. Les analyses juridiques datent de l’alternance et ne constituent pas un état du droit actualisé.",
     "contribution": "Une capacité à passer de l’information de marché à des options concrètes d’évolution produit.",
     "behaviorHighlights": [
       {
@@ -47,12 +51,82 @@ export const EXPERIENCES = [
         "evidence": "Je me pose toujours la même question : le jour où l’assuré actionnera sa garantie, quel accompagnement et quel service attendra-t-il ?"
       }
     ],
-    "preview": "J’ai comparé les offres concurrentes sur plusieurs marchés et risques. Ces analyses ont alimenté les réflexions sur l’évolution des garanties, des services de prévention et des parcours.",
+    "preview": "J’ai mené des études de marché, des benchmarks et des analyses juridiques, de la cyber-assurance à la faute inexcusable de l’employeur, pour faire évoluer les garanties et imaginer de nouveaux services.",
     "shortTitle": "Benchmarks & études de marché",
     "category": "Études marketing",
     "example": {
       "title": "Un exemple : la prévention cyber des associations et des entreprises",
       "text": "Je cherchais à comprendre ce que les assurés attendent face au risque cyber : une indemnisation, un accompagnement le jour de l’attaque, ou des services bien en amont. J’ai croisé une quinzaine à une vingtaine de sources de référence (instituts de sondage, presse, études sectorielles) avec deux études menées auprès des sociétaires, puis présenté à mon manager une piste centrée sur les services de prévention."
+    },
+    "cases": {
+      "title": "Les treize études en bref",
+      "items": [
+        {
+          "title": "Travailleurs indépendants et micro-entrepreneurs",
+          "detail": "Évolutions démographiques et économiques, dynamique de création, segmentation par statut et secteur, motivations et difficultés des entrepreneurs, puis benchmark des offres multirisques et RC professionnelles (positionnement, segmentation, modularité, services) et des parcours digitaux, à partir du scénario d’un micro-entrepreneur.",
+          "group": "Marchés et clientèles"
+        },
+        {
+          "title": "Transformations du secteur associatif",
+          "detail": "Veille documentaire sur le bénévolat, la gouvernance, le financement, les risques émergents (cyber, climat, psychosociaux) et le numérique, structurée en analyse PESTEL puis traduite en enjeux assurantiels et en pistes de réflexion pour les offres.",
+          "group": "Marchés et clientèles"
+        },
+        {
+          "title": "Distribution et intermédiation",
+          "detail": "Modèles de distribution sur le marché des associations et des TPE/PME (agents généraux, courtiers, assurtechs, assureurs sans intermédiaire), positionnement des acteurs par segment, recours au courtage, analyse SWOT et pistes de développement commercial.",
+          "group": "Marchés et clientèles"
+        },
+        {
+          "title": "Annulation de spectacles",
+          "detail": "Benchmark des assureurs et courtiers spécialisés, des architectures contractuelles (garantie intégrée, contrat autonome, option d’une assurance événementielle) et des parcours de souscription, pour situer une garantie existante et dégager des pistes d’amélioration : modularité, parcours digital.",
+          "group": "Marchés et clientèles"
+        },
+        {
+          "title": "Cyber-assurance et prévention",
+          "detail": "Tendances de la cybercriminalité, acteurs du marché (assureurs, courtiers, assurtechs), benchmark des garanties et des services, besoins des associations et des TPE/PME, analyse SWOT, puis recommandations centrées sur la prévention.",
+          "group": "Prévention et nouveaux services"
+        },
+        {
+          "title": "Prévention des risques climatiques",
+          "detail": "Évolution des risques, besoins d’accompagnement des TPE/PME, dispositifs des principaux assureurs et innovations (cartographie des risques, modélisation prédictive, données satellitaires). Quatre leviers dégagés : informer, sensibiliser, alerter, accompagner.",
+          "group": "Prévention et nouveaux services"
+        },
+        {
+          "title": "Alertes météorologiques",
+          "detail": "Comparaison des services d’assureurs et de prestataires : canaux (SMS, e-mail, application, notifications), risques couverts, accompagnement avant, pendant et après l’événement, modèles économiques. La personnalisation des alertes et les conseils de prévention ressortent comme différenciants.",
+          "group": "Prévention et nouveaux services"
+        },
+        {
+          "title": "Services liés à la transition écologique",
+          "detail": "Besoins, motivations et freins des associations et des TPE/PME dans leur démarche RSE, étude de partenaires potentiels dans l’énergie renouvelable et le numérique responsable, puis proposition de valeur et indicateurs pour évaluer les services envisagés.",
+          "group": "Prévention et nouveaux services"
+        },
+        {
+          "title": "Réforme de la facturation électronique",
+          "detail": "Obligations et changements pour les entreprises, préparation et besoins des TPE/PME, acteurs de la dématérialisation, puis comparaison de trois scénarios (solution technologique, partenariat avec un prestataire, service d’accompagnement) pour conclure sur la pertinence d’un nouveau service.",
+          "group": "Prévention et nouveaux services"
+        },
+        {
+          "title": "Conditions de résiliation des multirisques associations",
+          "detail": "Cadre juridique de la résiliation pour les personnes morales (Code des assurances), puis benchmark des conditions des principaux assureurs : échéances, préavis et modalités, avec leurs conséquences sur les parcours clients et les actions commerciales.",
+          "group": "Garanties et cadre juridique"
+        },
+        {
+          "title": "Faute inexcusable de l’employeur",
+          "detail": "Cadre juridique, mécanismes d’indemnisation des victimes d’accidents du travail et veille jurisprudentielle, puis grille de benchmark construite sous Excel : postes de préjudice couverts, plafonds et exclusions des principaux assureurs, pour situer l’offre étudiée et dégager des points de vigilance.",
+          "group": "Garanties et cadre juridique"
+        },
+        {
+          "title": "Modes alternatifs de règlement des différends (MARD)",
+          "detail": "Évolutions juridiques favorisant la résolution amiable des litiges, avantages et limites pour les assurés et les assureurs, effets sur les garanties de protection juridique, les parcours et la gestion des sinistres, benchmark des services et des innovations (plateformes de médiation, legaltechs), puis analyse SWOT.",
+          "group": "Garanties et cadre juridique"
+        },
+        {
+          "title": "Accompagnement des victimes de violences",
+          "detail": "Enjeux des violences et du harcèlement, besoins de protection par secteur (entreprises, sport, culture, éducation, médico-social), obligations des organisations et dispositifs publics, puis benchmark des garanties : accompagnement psychologique, assistance juridique, frais de justice et conditions d’accès.",
+          "group": "Garanties et cadre juridique"
+        }
+      ]
     }
   },
   {
@@ -60,15 +134,27 @@ export const EXPERIENCES = [
     "tag": "Analyse marketing · MAIF (2024–2026)",
     "title": "Analyse de portefeuille, sinistralité et usages clients",
     "context": "Appuyer les décisions marketing sur la performance technique des produits et les comportements des sociétaires.",
-    "kpis": [],
+    "kpis": [
+      {
+        "value": "5",
+        "label": "critères de segmentation : secteur, taille, localisation, locaux, statut d’occupation"
+      },
+      {
+        "value": "2",
+        "label": "analyses détaillées : service de télésurveillance, appels d’offres associatifs"
+      }
+    ],
     "method": [
       "Examiner les données de portefeuille, la sinistralité et les indicateurs de surveillance produit.",
+      "Segmenter les associations et les entreprises selon leur secteur d’activité, leur taille, leur localisation, les caractéristiques de leurs locaux et leur statut d’occupation.",
+      "Construire des personas marketing et comparer les profils éligibles à un service à ceux des clients qui l’ont déjà souscrit.",
+      "Analyser la performance commerciale d’un marché : taux de transformation des appels d’offres selon les secteurs et rôle des courtiers dans la mise en concurrence.",
       "Croiser les constats chiffrés avec les comportements sociétaires et les enseignements d’études qualitatives et quantitatives.",
       "Formuler des points de vigilance et des pistes d’arbitrage sur garanties, ciblage ou parcours."
     ],
-    "deliverable": "Diagnostics de portefeuille et analyses destinées aux travaux d’évolution des offres.",
+    "deliverable": "Diagnostics de portefeuille, segmentations, personas marketing, analyses de performance commerciale et supports de synthèse destinés aux travaux d’évolution des offres.",
     "result": "Des diagnostics et des points de vigilance destinés aux équipes offres, pour éclairer leurs arbitrages.",
-    "nuance": "Données confidentielles : la taille des portefeuilles et les chiffres bruts ne sont pas présentés ici.",
+    "nuance": "Données confidentielles : volumes de portefeuille, taux de souscription et de transformation et chiffres bruts ne sont pas présentés ici.",
     "contribution": "Savoir articuler indicateurs techniques, compréhension des clients et stratégie d’offre.",
     "behaviorHighlights": [
       {
@@ -80,13 +166,21 @@ export const EXPERIENCES = [
         "evidence": "J’ai rapproché les constats chiffrés des enseignements des études qualitatives et quantitatives."
       }
     ],
-    "preview": "J’ai croisé les données de portefeuille, les indicateurs de sinistralité et les comportements des sociétaires pour éclairer les décisions et les évolutions des offres.",
+    "preview": "J’ai exploité des données de portefeuille pour segmenter une clientèle, construire des personas et analyser la performance commerciale sur les appels d’offres associatifs.",
     "shortTitle": "Analyse de portefeuille",
     "category": "Analyse marketing",
-    "example": {
-      "title": "L’exemple le plus complet",
-      "text": "L’audit d’un produit d’assurance auto de la MAIF réunit tout ce travail : rentabilité, sinistralité, portefeuille et usages des associations analysés ensemble, jusqu’aux recommandations.",
-      "link": "auto"
+    "cases": {
+      "title": "Deux analyses en bref",
+      "items": [
+        {
+          "title": "Qui souscrit un service de télésurveillance ?",
+          "detail": "À partir des données du portefeuille, j’ai segmenté les associations et les entreprises éligibles au service, construit des personas, puis comparé ces profils à ceux des clients qui l’avaient déjà souscrit. Les écarts de représentation entre segments ont été réunis dans des supports de synthèse pour éclairer la réflexion sur le ciblage."
+        },
+        {
+          "title": "Les appels d’offres du marché associatif",
+          "detail": "Cadre réglementaire des mises en concurrence, secteurs d’activité concernés, données de portefeuille et indicateurs commerciaux (taux de transformation selon les secteurs, rôle des courtiers) pour identifier des enjeux de développement et de fidélisation."
+        }
+      ]
     }
   },
   {

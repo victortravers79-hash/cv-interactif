@@ -285,6 +285,16 @@ FOOT = """  <footer class="foot">
 """
 
 
+def cases_html(items):
+    out, grp = [], None
+    for x in items:
+        if x.get("group") and x["group"] != grp:
+            grp = x["group"]
+            out.append(f'<h3>{esc(grp)}</h3>')
+        out.append(f'<div class="item"><strong>{esc(x["title"])}</strong><p>{esc(x["detail"])}</p></div>')
+    return "".join(out)
+
+
 def items_block(title, items):
     out = [f'<section class="col"><h3>{esc(title)}</h3>']
     for it in items:
@@ -334,6 +344,9 @@ def proof_page(p, proofs, groups):
         ex = p["example"]
         lien = (f'<p><a href="../{SLUGS[ex["link"]]}/">Voir la fiche : {esc(by_title(proofs, ex["link"]))}</a></p>' if ex.get("link") else "")
         b.append(f'    <section><h2>{ico("lightbulb", "../../", "h-ico")}{esc(ex["title"])}</h2><p>{esc(ex["text"])}</p>{lien}</section>\n')
+    if p.get("cases"):
+        c = p["cases"]
+        b.append(f'    <section class="case"><h2>{ico("layers", "../../", "h-ico")}{esc(c["title"])}</h2>' + cases_html(c["items"]) + "</section>\n")
     if p.get("diagnostic"):
         d = p["diagnostic"]
         b.append('    <section class="case"><h2>Ce que mon diagnostic a mis en évidence</h2>'
@@ -465,6 +478,8 @@ def llms_full(proofs, groups):
                 out.append(f"- Périmètre : {p['nuance']}\n")
             if p.get("example"):
                 out.append(f"- {p['example']['title']} : {p['example']['text']}\n")
+            if p.get("cases"):
+                out.append(f"- {p['cases']['title']} : " + " ".join(f"{x['title']} : {x['detail']}" for x in p["cases"]["items"]) + "\n")
             if p.get("diagnostic"):
                 d = p["diagnostic"]
                 out.append(f"- Question du diagnostic : {d['question']}\n")

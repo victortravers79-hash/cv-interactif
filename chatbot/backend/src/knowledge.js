@@ -126,7 +126,11 @@ export const EXPERIENCES = [
           "detail": "Enjeux des violences et du harcèlement, besoins de protection par secteur (entreprises, sport, culture, éducation, médico-social), obligations des organisations et dispositifs publics, puis benchmark des garanties : accompagnement psychologique, assistance juridique, frais de justice et conditions d’accès.",
           "group": "Garanties et cadre juridique"
         }
-      ]
+      ],
+      "link": {
+        "slug": "etudes-maif",
+        "label": "Voir les 15 études en détail, avec leurs méthodes"
+      }
     }
   },
   {
@@ -180,7 +184,11 @@ export const EXPERIENCES = [
           "title": "Les appels d’offres du marché associatif",
           "detail": "Cadre réglementaire des mises en concurrence, secteurs d’activité concernés, données de portefeuille et indicateurs commerciaux (taux de transformation selon les secteurs, rôle des courtiers) pour identifier des enjeux de développement et de fidélisation."
         }
-      ]
+      ],
+      "link": {
+        "slug": "etudes-maif",
+        "label": "Voir les 15 études en détail, avec leurs méthodes"
+      }
     }
   },
   {

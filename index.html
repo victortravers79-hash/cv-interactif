@@ -315,6 +315,23 @@ html:not(.motion) .mq-track ul{flex-wrap:wrap;row-gap:8px}
   .viz{justify-self:stretch;max-width:none}
 }
 .work-more{display:flex;justify-content:center;margin-top:clamp(48px,7vh,72px)}
+/* Panorama des études MAIF */
+.panorama{padding-top:clamp(30px,5vh,60px)}
+.pano-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.pano-col{padding:22px 20px 18px;border:1px solid var(--rule);border-top:3px solid var(--c);border-radius:var(--radius);background:var(--surface)}
+.pano-col h3{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;font:700 var(--fs-19)/1.2 var(--display);color:var(--ink)}
+.pano-n{font:700 clamp(30px,3vw,40px)/1 var(--display);color:var(--c)}
+.pano-col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pano-col a{display:block;padding:8px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--ink-2);font-size:var(--fs-14);line-height:1.35;text-decoration:none;transition:background-color .2s ease,color .2s ease}
+.pano-col a:hover{background:color-mix(in srgb,var(--c) 26%,transparent);color:var(--ink)}
+.pano-col a:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.pano-more{display:flex;justify-content:center;margin-top:clamp(32px,5vh,48px)}
+@media(max-width:1100px){.pano-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.pano-grid{grid-template-columns:1fr}.pano-col a{padding:11px 14px}}
+.proof-2{margin-top:14px}
+.proof-2 a{color:inherit;text-decoration:none}
+.proof-2 a:hover b{color:var(--teal)}
+
 .work-more .btn{box-shadow:0 18px 44px -18px rgba(255,90,78,.55)}
 
 /* Visuels des cartes : état final par défaut, état initial seulement quand le script est prêt. */
@@ -590,6 +607,7 @@ footer a:hover{color:var(--teal)}
     <nav class="nav" aria-label="Navigation principale">
       <span class="nav-ind" aria-hidden="true"></span>
       <a href="#realisations">Réalisations</a>
+      <a href="#etudes">Études</a>
       <a href="#expertises">Expertises</a>
       <a href="#parcours">Parcours</a>
       <a href="#apport">Apport</a>
@@ -629,6 +647,7 @@ footer a:hover{color:var(--teal)}
         <a class="btn btn-ghost" href="cv-victor-travers.pdf" download>Télécharger mon CV</a>
       </div>
       <p class="proof"><span class="proof-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><span><b>5 expériences en assurance</b><br>MAIF, MAIF VIE, Groupama et MAPA</span></p>
+      <p class="proof proof-2"><span class="proof-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16l4-6 4 3 5-7"/></svg></span><span><a href="#etudes"><b>15 études au marketing des offres</b></a><br>Marchés, benchmarks, juridique et données clients</span></p>
     </div>
 
     <div class="hero-visual">
@@ -781,6 +800,23 @@ footer a:hover{color:var(--teal)}
     <div class="work-more"><a class="btn btn-primary btn-xl" href="realisations/"><span class="btn-ic" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>Voir les 13 réalisations</a></div>
   </div>
 </section>
+
+<!-- 3 ter. Panorama des études MAIF (généré par tools/build_seo.py depuis tools/etudes_maif.json) -->
+<!-- etudes-maif:debut -->
+<section class="section panorama" id="etudes" aria-labelledby="etudesTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Alternance MAIF · 2024–2026</p>
+        <h2 class="h2" id="etudesTitle" data-split>Quinze études <em>en deux ans</em></h2>
+      </div>
+      <p class="lead" data-reveal>Au marketing des offres IARD de la MAIF : études de marché, benchmarks, analyses juridiques et données clients, surtout pour les associations et les TPE/PME.</p>
+    </div>
+    <div class="pano-grid"><div class="pano-col" style="--c:var(--theme-risques)" data-reveal><h3><span class="pano-n">4</span>Marchés et clientèles</h3><ul><li><a href="realisations/etudes-maif/#etude-travailleurs-independants">Travailleurs indépendants et micro-entrepreneurs</a></li><li><a href="realisations/etudes-maif/#etude-secteur-associatif">Transformations du secteur associatif</a></li><li><a href="realisations/etudes-maif/#etude-distribution">Distribution et intermédiation</a></li><li><a href="realisations/etudes-maif/#etude-annulation-spectacles">Annulation de spectacles</a></li></ul></div><div class="pano-col" style="--c:var(--theme-innovation)" data-reveal><h3><span class="pano-n">5</span>Prévention et nouveaux services</h3><ul><li><a href="realisations/etudes-maif/#etude-cyber">Cyber-assurance et prévention</a></li><li><a href="realisations/etudes-maif/#etude-risques-climatiques">Prévention des risques climatiques</a></li><li><a href="realisations/etudes-maif/#etude-alertes-meteo">Alertes météorologiques</a></li><li><a href="realisations/etudes-maif/#etude-transition-ecologique">Services liés à la transition écologique</a></li><li><a href="realisations/etudes-maif/#etude-facturation-electronique">Réforme de la facturation électronique</a></li></ul></div><div class="pano-col" style="--c:var(--theme-droit)" data-reveal><h3><span class="pano-n">4</span>Garanties et cadre juridique</h3><ul><li><a href="realisations/etudes-maif/#etude-resiliation">Résiliation des multirisques associations</a></li><li><a href="realisations/etudes-maif/#etude-faute-inexcusable">Faute inexcusable de l’employeur</a></li><li><a href="realisations/etudes-maif/#etude-mard">Modes alternatifs de règlement des différends</a></li><li><a href="realisations/etudes-maif/#etude-victimes-violences">Accompagnement des victimes de violences</a></li></ul></div><div class="pano-col" style="--c:var(--theme-marketing)" data-reveal><h3><span class="pano-n">2</span>Données clients</h3><ul><li><a href="realisations/etudes-maif/#etude-telesurveillance">Qui souscrit un service de télésurveillance ?</a></li><li><a href="realisations/etudes-maif/#etude-appels-offres">Les appels d’offres du marché associatif</a></li></ul></div></div>
+    <div class="pano-more"><a class="btn btn-ghost" href="realisations/etudes-maif/"><span class="btn-ic" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>Voir les 15 études et leurs méthodes</a></div>
+  </div>
+</section>
+<!-- etudes-maif:fin -->
 
 <!-- 3 bis. Outils, en bandeau défilant -->
 <section class="tools-band" aria-labelledby="toolsTitle">

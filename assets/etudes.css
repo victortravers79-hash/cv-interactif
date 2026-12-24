@@ -1,0 +1,64 @@
+/* Page « Mes études au marketing des offres de la MAIF » (realisations/etudes-maif/).
+   S'ajoute à commun.css, realisations/style.css, salle.css et dossier.css. */
+
+/* ---------- Méthodes × études ---------- */
+.etudes .methodes>p{color:var(--slate)}
+.mt{width:100%;border-collapse:collapse;margin-top:14px;font-size:var(--fs-15)}
+.mt th,.mt td{padding:12px 10px;border-top:1px solid var(--rule);text-align:left;vertical-align:top}
+.mt thead th{border-top:0;padding-top:0;font:500 var(--fs-13)/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--slate)}
+.mt tbody th{width:32%;font-weight:600;color:var(--ink)}
+.mt-n{width:96px;white-space:nowrap}
+.mt-n span:last-child{font-weight:700;color:var(--amber)}
+.mt-bar{display:inline-block;width:calc(44px * var(--v) / var(--max));min-width:6px;height:8px;margin-right:8px;border-radius:4px;background:var(--amber);vertical-align:middle}
+.mt-list{color:var(--slate);line-height:1.6}
+.mt-list a{color:var(--ink-2);text-underline-offset:3px}
+.mt-list a:hover{color:var(--teal)}
+.mt-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:32px;font-weight:600;color:var(--ink);border-radius:6px}
+.mt-btn::after{content:"";width:8px;height:8px;border:1.5px solid currentColor;border-radius:50%;opacity:.55}
+.mt-btn:hover{color:var(--teal)}
+.mt-btn[aria-pressed="true"]{color:var(--amber)}
+.mt-btn[aria-pressed="true"]::after{background:currentColor;opacity:1}
+.mt-btn:focus-visible{outline:3px solid var(--focus,var(--amber));outline-offset:3px}
+.mt tr.is-on th,.mt tr.is-on td{background:color-mix(in srgb,var(--amber) 9%,transparent)}
+
+@media(max-width:640px){
+  .mt thead{display:none}
+  .mt,.mt tbody,.mt tr,.mt th,.mt td{display:block;width:auto}
+  .mt tr{padding:12px 0;border-top:1px solid var(--rule)}
+  .mt th,.mt td{padding:2px 0;border:0}
+  .mt tbody th{width:auto}
+  .mt-n{display:flex!important;align-items:center}
+}
+
+/* ---------- Filtres ---------- */
+.filtres{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 12px}
+.filtres button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:1.5px solid var(--rule-strong);border-radius:999px;background:transparent;color:var(--ink);font:600 var(--fs-15)/1.2 var(--sans);cursor:pointer;transition:background-color .2s ease,border-color .2s ease}
+.filtres button span{font:500 var(--fs-13)/1 var(--mono);color:var(--slate)}
+.filtres button[style]{border-color:color-mix(in srgb,var(--c) 55%,var(--rule-strong))}
+.filtres button:hover{border-color:var(--ink)}
+.filtres button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.filtres button[aria-pressed="true"] span{color:var(--on-ink)}
+.filtres button:focus-visible{outline:3px solid var(--focus,var(--amber));outline-offset:3px}
+.filtre-etat{min-height:1.5em;margin:0 0 8px;font-size:var(--fs-15);color:var(--slate)}
+.filtre-reset{all:unset;cursor:pointer;margin-left:6px;font-weight:600;color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.filtre-reset:focus-visible{outline:3px solid var(--focus,var(--amber));outline-offset:3px}
+
+/* ---------- Familles et cartes ---------- */
+.famille{margin:26px 0 0}
+.famille>h3{display:flex;align-items:center;gap:10px;margin:0 0 14px;font:600 var(--fs-13)/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.famille>h3::before{content:"";width:22px;height:3px;border-radius:2px;background:var(--c)}
+.etudes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.etude{display:flex;flex-direction:column;padding:20px 20px 18px;border:1px solid var(--rule);border-top:3px solid var(--c);border-radius:var(--radius);background:color-mix(in srgb,var(--surface) 88%,transparent);scroll-margin-top:90px}
+.etude:target{box-shadow:0 0 0 2px var(--c)}
+.etude h4{margin:0 0 8px;font:700 var(--fs-19)/1.25 var(--display);color:var(--ink)}
+.etude-obj{margin:0 0 12px;font-size:var(--fs-15);line-height:1.6;color:var(--ink-2)}
+.etude-actions{margin:0 0 14px;padding-left:18px;font-size:var(--fs-14);line-height:1.6;color:var(--slate)}
+.etude-actions li+li{margin-top:4px}
+.etude-tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:auto 0 12px;padding:0}
+.etude-tags li{padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--ink-2);font:500 var(--fs-12)/1.3 var(--mono)}
+.etude-comp{margin:0;font-size:var(--fs-14);line-height:1.55;color:var(--slate)}
+.etude-comp strong{color:var(--ink)}
+.etude[hidden],.famille[hidden],.filtre-reset[hidden],.filtres[hidden]{display:none}
+.etudes .note{margin-top:28px}
+
+@media(prefers-reduced-motion:reduce){.filtres button,.mt-btn{transition:none}}

@@ -20,7 +20,7 @@ export const EXPERIENCES = [
     "context": "Étudier des marchés, des besoins clients, des offres concurrentes et des cadres juridiques pour faire évoluer les offres IARD et imaginer de nouveaux services, en priorité pour les associations et les TPE/PME.",
     "kpis": [
       {
-        "value": "9",
+        "value": "10",
         "label": "études de marché, benchmarks et analyses juridiques menés en deux ans"
       },
       {
@@ -29,8 +29,9 @@ export const EXPERIENCES = [
       }
     ],
     "method": [
-      "Analyser un marché et ses tendances : cyber-assurance, annulation d’événements culturels, risques climatiques, transition écologique, réseaux de distribution et intermédiation.",
+      "Analyser un marché et ses tendances : cyber-assurance, travailleurs indépendants, annulation d’événements culturels, risques climatiques, transition écologique, réseaux de distribution et intermédiation.",
       "Comparer les offres concurrentes : garanties, plafonds et exclusions, architectures contractuelles, conditions de résiliation, modèles de distribution, services de prévention et parcours de souscription.",
+      "Se mettre à la place d’un client : scénario d’un micro-entrepreneur qui cherche à s’assurer, pour évaluer la lisibilité des offres, l’accès à l’information et les parcours de devis et de souscription en ligne.",
       "Analyser le cadre juridique lorsqu’il pèse sur l’offre : résiliation des contrats des personnes morales, faute inexcusable de l’employeur, réforme de la facturation électronique.",
       "Étudier les besoins des associations et des TPE/PME, puis formaliser forces, faiblesses et opportunités, notamment par une analyse SWOT.",
       "Comparer des scénarios de développement d’un service (solution interne, partenariat, accompagnement) selon leurs avantages, contraintes, coûts et risques, jusqu’à conclure sur la pertinence du projet.",
@@ -58,11 +59,15 @@ export const EXPERIENCES = [
       "text": "Je cherchais à comprendre ce que les assurés attendent face au risque cyber : une indemnisation, un accompagnement le jour de l’attaque, ou des services bien en amont. J’ai croisé une quinzaine à une vingtaine de sources de référence (instituts de sondage, presse, études sectorielles) avec deux études menées auprès des sociétaires, puis présenté à mon manager une piste centrée sur les services de prévention."
     },
     "cases": {
-      "title": "Les neuf études en bref",
+      "title": "Les dix études en bref",
       "items": [
         {
           "title": "Cyber-assurance et prévention",
           "detail": "Tendances de la cybercriminalité, acteurs du marché (assureurs, courtiers, assurtechs), benchmark des garanties et des services, besoins des associations et des TPE/PME, analyse SWOT, puis recommandations centrées sur la prévention."
+        },
+        {
+          "title": "Travailleurs indépendants et micro-entrepreneurs",
+          "detail": "Évolutions démographiques et économiques, dynamique de création, segmentation par statut et secteur, motivations et difficultés des entrepreneurs, puis benchmark des offres multirisques et RC professionnelles (positionnement, segmentation, modularité, services) et des parcours digitaux, à partir du scénario d’un micro-entrepreneur."
         },
         {
           "title": "Prévention des risques climatiques",

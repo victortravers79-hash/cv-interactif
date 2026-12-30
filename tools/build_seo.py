@@ -32,6 +32,7 @@ LINKEDIN = "https://www.linkedin.com/in/victor-travers"
 # Adresse lisible de chaque réalisation (ne pas modifier une fois publiée : ce sont des URL indexées).
 SLUGS = {
     "studies": "etudes-marketing-offres-maif",
+    "cd79": "etude-contrat-assurance-departement-deux-sevres",
     "auto": "audit-produit-assurance-auto-maif",
     "newsletter": "newsletter-de-veille-assurance",
     "social": "reseau-linkedin-assurance",
@@ -57,6 +58,7 @@ REDIRECTS = {
 # Titre court affiché dans l'onglet et les résultats de recherche (moins de 50 caractères avant « | Victor Travers »).
 SEO_TITLES = {
     "studies": "Études au marketing des offres de la MAIF",
+    "cd79": "Coût du contrat d’assurance d’un Département",
     "auto": "Audit d’un produit d’assurance auto de la MAIF",
     "newsletter": "Newsletter de veille assurance à la MAIF",
     "social": "Réseau LinkedIn de l’assurance : 300 à 4 800",
@@ -76,6 +78,7 @@ ORGS = {
     "MAIF VIE": {"@type": "Organization", "@id": BASE + "#org-maif-vie", "name": "MAIF VIE", "parentOrganization": {"@id": BASE + "#org-maif"}},
     "Groupama": {"@type": "Organization", "@id": BASE + "#org-groupama", "name": "Groupama", "url": "https://www.groupama.fr/"},
     "MAPA": {"@type": "Organization", "@id": BASE + "#org-mapa", "name": "MAPA", "url": "https://www.mapa-assurances.fr/"},
+    "Département des Deux-Sèvres": {"@type": "GovernmentOrganization", "@id": BASE + "#org-cd79", "name": "Département des Deux-Sèvres", "url": "https://www.deux-sevres.fr/"},
     "France Assureurs": {"@type": "Organization", "@id": BASE + "#org-france-assureurs", "name": "France Assureurs", "url": "https://www.franceassureurs.fr/"},
     "Rotaract Niort": {"@type": "Organization", "@id": BASE + "#org-rotaract-niort", "name": "Rotaract Niort"},
 }
@@ -108,7 +111,7 @@ PERSON = {
         "Assurance de personnes", "Veille stratégique", "Marketing de contenu", "Automatisation avec l'IA",
     ],
     # Établissements de formation, puis entreprises du parcours (alternances et CDD décrits sur le site).
-    "alumniOf": [ref(UNIV), ref(IUT), ref(IFPASS), ref(ICD), ref(ORGS["MAIF"]), ref(ORGS["MAIF VIE"]), ref(ORGS["Groupama"]), ref(ORGS["MAPA"])],
+    "alumniOf": [ref(UNIV), ref(IUT), ref(IFPASS), ref(ICD), ref(ORGS["MAIF"]), ref(ORGS["MAIF VIE"]), ref(ORGS["Groupama"]), ref(ORGS["MAPA"]), ref(ORGS["Département des Deux-Sèvres"])],
     "hasCredential": [
         {"@type": "EducationalOccupationalCredential", "name": "Titre RNCP Bac+5 Management du marketing et de la relation client en assurance", "credentialCategory": "Titre RNCP niveau 7",
          "recognizedBy": [ref(IFPASS), ref(ICD)], "url": "https://www.ifpass.fr/niveau-7-ou-bac5/manager-du-marketing-et-de-la-relation-client-en-assurance-formation-en-alternance"},
@@ -144,14 +147,14 @@ esc = lambda s: html.escape(str(s), quote=True)
 PROJ_ICONS = {
     "studies": "scan-search", "auto": "gauge", "newsletter": "newspaper",
     "social": "network", "underwriting": "file-pen-line", "claims_mapa": "heart-pulse", "claims_groupama": "car-front",
-    "claims_life": "heart-handshake", "memoire": "landmark", "automation": "bot",
+    "claims_life": "heart-handshake", "memoire": "landmark", "cd79": "chart-spline", "automation": "bot",
     "smart": "trophy", "rotaract": "hand-heart",
 }
 H2_ICONS = {
     "Contexte": "compass", "Ma méthode de travail": "route", "Ce que j’ai produit": "folder-check",
     "Résultat et portée réelle": "target", "Ce que cette expérience montre de ma façon de travailler": "user-round-check",
     "Ce que vous pouvez évaluer": "clipboard-check", "Ce que mon diagnostic a mis en évidence": "search-check",
-    "Le dispositif de pilotage conçu": "layout-dashboard", "Problématique, constats et pistes d’amélioration": "lightbulb",
+    "Le dispositif de pilotage conçu": "layout-dashboard", "Problématique, constats et pistes d’amélioration": "lightbulb", "La question, mes constats et mes conclusions": "lightbulb",
 }
 BTN_ICONS = {"mailto:": "mail", "#projet": "panels-top-left", ".pdf": "file-down", "#realisations": "panels-top-left"}
 SHIELD = ('<svg class="dossier-shield" aria-hidden="true" focusable="false" viewBox="0 0 240 280" fill="none">'
@@ -371,11 +374,12 @@ def proof_page(p, proofs, groups):
                      + "".join(f"<li>{esc(k[0])} <span>{esc(k[1])}</span></li>" for k in ax["kpis"]) + "</ul></section>")
         b.append(f'</div><p class="note">{esc(fw.get("note", ""))}</p></section>\n')
     if p.get("researchQuestion"):
-        b.append('    <section class="case"><h2>Problématique, constats et pistes d’amélioration</h2>'
+        lab = p.get("researchLabels", ["Ce que j’ai constaté", "Les pistes que j’ai explorées"])
+        b.append(f'    <section class="case"><h2>{esc(p.get("researchHeading", "Problématique, constats et pistes d’amélioration"))}</h2>'
                  f'<p class="question"><strong>La question étudiée.</strong> {esc(p["researchQuestion"])}</p><div class="cols">'
-                 + items_block("Ce que j’ai constaté", p["researchFindings"]) + items_block("Les pistes que j’ai explorées", p["researchProposals"])
+                 + items_block(lab[0], p["researchFindings"]) + items_block(lab[1], p["researchProposals"])
                  + f'</div><p class="note">{esc(p["researchCriticalNote"])}</p>'
-                 '<p class="note">Source : mémoire de Master 2, rédigé en 2023. Synthèse réalisée pour ce portfolio ; le document intégral n’est pas publié.</p></section>\n')
+                 f'<p class="note">{esc(p.get("researchSource", "Source : mémoire de Master 2, rédigé en 2023. Synthèse réalisée pour ce portfolio ; le document intégral n’est pas publié."))}</p></section>\n')
     if pid == "smart":
         b.append('    <figure class="photos"><img src="../../assets/challenge-smart-action.webp" alt="Victor Travers en pleine réflexion pendant le Challenge S.M.A.R.T. de France Assureurs" loading="lazy">'
                  '<img src="../../assets/challenge-smart-portrait.webp" alt="Victor Travers portant un sweat France Assureurs au Challenge S.M.A.R.T." loading="lazy"></figure>\n')
@@ -437,14 +441,14 @@ INTRO = """# Victor Travers — Droit et marketing des offres d’assurance
 
 > Portfolio de Victor Travers, diplômé en droit des assurances (Master) et en marketing et relation client en assurance (titre RNCP Bac+5). Il recherche un poste de chargé de projets marketing ou de chargé d’études marketing dans l’assurance. Il est basé à Niort.
 
-Parcours : CDD en gestion des sinistres auto chez Groupama (été 2022), alternance en souscription des collectivités et associations chez Groupama (2022–2023), CDD en sinistres corporels chez MAPA (2023–2024), deux ans d’alternance au marketing des offres IARD de la MAIF (2024–2026), puis CDD en assurance de personnes chez MAIF VIE (septembre–décembre 2026). Chaque réalisation distingue ce qui a été produit, ce qui a été repris par les équipes et ce qui reste au stade de la recommandation.
+Parcours : stage au service juridique et assurance du Département des Deux-Sèvres (mars 2021, étude financière du contrat d’assurance et chiffrage du coût de la sinistralité), CDD en gestion des sinistres auto chez Groupama (été 2022), alternance en souscription des collectivités et associations chez Groupama (2022–2023), CDD en sinistres corporels chez MAPA (2023–2024), deux ans d’alternance au marketing des offres IARD de la MAIF (2024–2026), puis CDD en assurance de personnes chez MAIF VIE (septembre–décembre 2026). Chaque réalisation distingue ce qui a été produit, ce qui a été repris par les équipes et ce qui reste au stade de la recommandation.
 ## En bref
 
 Faits repris du portfolio, pour répondre directement aux questions les plus fréquentes.
 
 - Nom : Victor Travers.
 - Postes recherchés : chargé de projets marketing ou chargé d’études marketing en assurance.
-- Marché de prédilection : les associations et les collectivités (souscription chez Groupama, mémoire de Master, audit d’un contrat auto destiné aux associations à la MAIF).
+- Marché de prédilection : les associations et les collectivités (stage au Département des Deux-Sèvres, souscription chez Groupama, mémoire de Master, audit d’un contrat auto destiné aux associations à la MAIF).
 - Ville : Niort.
 - Formation : DUT Gestion des entreprises et des administrations (IUT de Niort, 2016–2018) ; Licence de droit des assurances (Pôle universitaire de Niort, Université de Poitiers, 2018–2021) ; Master de droit des assurances (Pôle universitaire de Niort, Université de Poitiers, 2021–2023) ; titre RNCP Bac+5 Management du marketing et de la relation client en assurance (IFPASS et ICD Business School, 2024–2026, en alternance à la MAIF).
 - Domaines : marketing des offres IARD, études de marché et benchmarks, analyse de portefeuille et de sinistralité, indicateurs de pilotage (KPI), souscription IARD, gestion des sinistres, assurance de personnes, droit des assurances, veille stratégique.

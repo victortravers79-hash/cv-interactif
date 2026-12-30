@@ -2,7 +2,7 @@ export const PROFILE = {
   "nom": "Victor Travers",
   "positionnement": "Profil spécialisé en assurance, double formation marketing et droit des assurances. Recherche un poste de chargé de projets ou d’études marketing en assurance ; marché de prédilection : les associations et les collectivités.",
   "formation": "Master en droit des assurances (2023) ; Bac+5 management du marketing et de la relation client en assurance (2026).",
-  "parcours": "Souscription des collectivités et associations chez Groupama (2022–2023) ; sinistres Auto chez Groupama (2022), sinistres corporels chez MAPA (2023–2024) ; marketing des offres IARD et services MAIF (2024–2026) ; assurance de personnes MAIF VIE (2026).",
+  "parcours": "Stage au service juridique et assurance du Département des Deux-Sèvres (mars 2021, un mois, pendant la Licence) : étude financière du contrat d’assurance du Département souscrit auprès de la SMACL (dommages aux biens, véhicules, responsabilité civile), rapport chiffrant le coût de sa sinistralité, sous Excel ; souscription des collectivités et associations chez Groupama (2022–2023) ; sinistres Auto chez Groupama (2022), sinistres corporels chez MAPA (2023–2024) ; marketing des offres IARD et services MAIF (2024–2026) ; assurance de personnes MAIF VIE (2026).",
   "outils": "Excel, outil principal pour les analyses ; Make, outils d’IA et WordPress pour la veille.",
   "contact": "victortravers79@gmail.com ; 06 69 23 03 03 ; linkedin.com/in/victor-travers",
   "vigilances": [
@@ -744,6 +744,91 @@ export const EXPERIENCES = [
       }
     ],
     "researchCriticalNote": "Le mémoire examine aussi l’idée d’une assurance obligatoire des collectivités, mais souligne les difficultés et risques majeurs d’une telle généralisation (pp. 77–78). Cette proposition n’est pas présentée comme une recommandation opérationnelle."
+  },
+  {
+    "id": "cd79",
+    "tag": "Analyse de sinistralité · Département des Deux-Sèvres (2021)",
+    "title": "Mesurer le coût réel du contrat d’assurance d’un Département",
+    "context": "Stage d’un mois au service juridique et assurance du Département des Deux-Sèvres, pendant ma Licence (mars 2021). En 2016, le Département avait renouvelé son contrat d’assurance auprès de la SMACL, avec des franchises plus élevées sur les véhicules et les dommages aux biens. Ma mission : déterminer si ce nouveau contrat était plus intéressant que l’ancien.",
+    "kpis": [
+      {
+        "value": "5 ans",
+        "label": "de sinistralité analysés (2016–2020)"
+      },
+      {
+        "value": "3",
+        "label": "garanties étudiées : dommages aux biens, véhicules, responsabilité civile"
+      },
+      {
+        "value": "2",
+        "label": "comparaisons : l’ancien contrat et la formule écartée en 2016"
+      }
+    ],
+    "method": [
+      "Construire sous Excel une base de sinistres fiable à partir des tableaux annuels : garder les informations utiles et supprimer les doublons des sinistres suivis sur plusieurs années, avec la gestionnaire d’assurance.",
+      "Déterminer pour chaque sinistre si la franchise s’applique (responsabilité du Département, montant supérieur à la franchise), puis simuler la même sinistralité avec les franchises de l’ancien contrat.",
+      "Analyser l’évolution des cotisations de 2011 à 2020, garantie par garantie et par catégorie de véhicules, en tenant compte des indices (FFB pour les bâtiments, SRA pour les véhicules).",
+      "Croiser franchises et cotisations dans des tableaux croisés dynamiques pour obtenir le coût réel du contrat et son coût théorique avec l’ancien.",
+      "Comparer enfin le contrat retenu à l’autre formule proposée en 2016, puis en tirer des conclusions pour le marché suivant."
+    ],
+    "deliverable": "Un tableau de bord Excel filtrable et réutilisable, un rapport d’analyse du coût du contrat et des comptes rendus d’expertise de sinistres.",
+    "result": "Mon rapport a chiffré le coût de la sinistralité et le coût réel du contrat, garantie par garantie. Il devait servir de base au service pour préparer le marché d’assurance suivant, prévu en 2023.",
+    "nuance": "Les montants du Département ne sont pas publiés ici. Étude réalisée en stage de Licence, en 2021 : je n’ai pas suivi son usage pour le marché suivant.",
+    "contribution": "Savoir évaluer un contrat d’assurance par les chiffres : construire une base fiable, simuler un scénario, relier franchises, primes et sinistralité, puis en tirer une conclusion utile à la décision.",
+    "behaviorHighlights": [
+      {
+        "label": "Rigueur",
+        "evidence": "J’ai fiabilisé la base sinistre par sinistre avant toute analyse, avec l’aide de la gestionnaire d’assurance."
+      },
+      {
+        "label": "Autonomie",
+        "evidence": "J’ai choisi la méthode et l’outil, organisé mes semaines et rendu l’étude dans le délai du stage."
+      },
+      {
+        "label": "Regard de l’assuré",
+        "evidence": "En assistant à des expertises de sinistres (vol dans un collège, dégâts de la foudre), j’ai vu la gestion d’un sinistre du côté de l’assuré, et j’en ai rédigé les comptes rendus."
+      }
+    ],
+    "preview": "En stage au Département des Deux-Sèvres, j’ai construit sous Excel une base de cinq ans de sinistres pour mesurer si le contrat d’assurance renouvelé en 2016, aux franchises plus élevées, était plus intéressant que l’ancien.",
+    "shortTitle": "Coût du contrat d’assurance d’un Département",
+    "category": "Analyse de sinistralité",
+    "researchQuestion": "Le contrat d’assurance renouvelé en 2016, avec des franchises plus élevées, est-il plus intéressant pour le Département que l’ancien ?",
+    "researchFindings": [
+      {
+        "title": "Une indemnisation plus faible",
+        "detail": "Avec des franchises plus élevées, l’assureur prend en charge une part plus faible des sinistres, surtout pour la flotte automobile."
+      },
+      {
+        "title": "Des cotisations en hausse malgré tout",
+        "detail": "Contrairement à ce qu’on attendrait, les primes ont augmenté, principalement sur les véhicules, ce que le service reliait à une sinistralité automobile défavorable."
+      },
+      {
+        "title": "Une hausse en partie justifiée pour les bâtiments",
+        "detail": "Pour les dommages aux biens, une partie de la hausse finance de nouvelles garanties utiles au Département ; l’effet du changement de franchise y reste limité."
+      }
+    ],
+    "researchProposals": [
+      {
+        "title": "Le bon choix en 2016",
+        "detail": "Comparé à l’autre formule proposée, qui gardait les anciennes franchises, le contrat retenu évitait une hausse de cotisations bien plus forte : relever les franchises était le choix le plus économique."
+      },
+      {
+        "title": "Agir d’abord sur la sinistralité automobile",
+        "detail": "Réduire la sinistralité de la flotte est la priorité pour faire baisser les primes."
+      },
+      {
+        "title": "Maîtriser la composition de la flotte",
+        "detail": "Les véhicules assurés tous risques et les camions pèsent lourd dans le coût : leur nombre doit évoluer de façon maîtrisée."
+      }
+    ],
+    "researchCriticalNote": "Ces conclusions reposent sur la sinistralité 2016–2020 et sur les éléments fournis par le service ; elles ne tiennent pas compte des évolutions du marché depuis.",
+    "researchKicker": "Étude de cas · Stage 2021",
+    "researchHeading": "La question, mes constats et mes conclusions",
+    "researchLabels": [
+      "Ce que l’analyse a montré",
+      "Mes conclusions"
+    ],
+    "researchSource": "Source : rapport de stage de Licence, 2021. Synthèse réalisée pour ce portfolio ; le rapport et les montants ne sont pas publiés."
   },
   {
     "id": "rotaract",

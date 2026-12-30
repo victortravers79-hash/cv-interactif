@@ -2,14 +2,14 @@
 
 > Portfolio de Victor Travers, diplômé en droit des assurances (Master) et en marketing et relation client en assurance (titre RNCP Bac+5). Il recherche un poste de chargé de projets marketing ou de chargé d’études marketing dans l’assurance. Il est basé à Niort.
 
-Parcours : CDD en gestion des sinistres auto chez Groupama (été 2022), alternance en souscription des collectivités et associations chez Groupama (2022–2023), CDD en sinistres corporels chez MAPA (2023–2024), deux ans d’alternance au marketing des offres IARD de la MAIF (2024–2026), puis CDD en assurance de personnes chez MAIF VIE (septembre–décembre 2026). Chaque réalisation distingue ce qui a été produit, ce qui a été repris par les équipes et ce qui reste au stade de la recommandation.
+Parcours : stage au service juridique et assurance du Département des Deux-Sèvres (mars 2021, étude financière du contrat d’assurance et chiffrage du coût de la sinistralité), CDD en gestion des sinistres auto chez Groupama (été 2022), alternance en souscription des collectivités et associations chez Groupama (2022–2023), CDD en sinistres corporels chez MAPA (2023–2024), deux ans d’alternance au marketing des offres IARD de la MAIF (2024–2026), puis CDD en assurance de personnes chez MAIF VIE (septembre–décembre 2026). Chaque réalisation distingue ce qui a été produit, ce qui a été repris par les équipes et ce qui reste au stade de la recommandation.
 ## En bref
 
 Faits repris du portfolio, pour répondre directement aux questions les plus fréquentes.
 
 - Nom : Victor Travers.
 - Postes recherchés : chargé de projets marketing ou chargé d’études marketing en assurance.
-- Marché de prédilection : les associations et les collectivités (souscription chez Groupama, mémoire de Master, audit d’un contrat auto destiné aux associations à la MAIF).
+- Marché de prédilection : les associations et les collectivités (stage au Département des Deux-Sèvres, souscription chez Groupama, mémoire de Master, audit d’un contrat auto destiné aux associations à la MAIF).
 - Ville : Niort.
 - Formation : DUT Gestion des entreprises et des administrations (IUT de Niort, 2016–2018) ; Licence de droit des assurances (Pôle universitaire de Niort, Université de Poitiers, 2018–2021) ; Master de droit des assurances (Pôle universitaire de Niort, Université de Poitiers, 2021–2023) ; titre RNCP Bac+5 Management du marketing et de la relation client en assurance (IFPASS et ICD Business School, 2024–2026, en alternance à la MAIF).
 - Domaines : marketing des offres IARD, études de marché et benchmarks, analyse de portefeuille et de sinistralité, indicateurs de pilotage (KPI), souscription IARD, gestion des sinistres, assurance de personnes, droit des assurances, veille stratégique.
@@ -21,7 +21,7 @@ Faits repris du portfolio, pour répondre directement aux questions les plus fr�
 
 - [Accueil du portfolio](https://victortravers79-hash.github.io/cv-interactif/)
 - [Portfolio interactif : frise, sélection par critères et fiches](https://victortravers79-hash.github.io/cv-interactif/interactif.html)
-- [Les 12 réalisations](https://victortravers79-hash.github.io/cv-interactif/realisations/)
+- [Les 13 réalisations](https://victortravers79-hash.github.io/cv-interactif/realisations/)
 - [Texte intégral des réalisations, pour les assistants IA](https://victortravers79-hash.github.io/cv-interactif/llms-full.txt)
 - [CV au format PDF](https://victortravers79-hash.github.io/cv-interactif/cv-victor-travers.pdf)
 
@@ -42,6 +42,7 @@ Faits repris du portfolio, pour répondre directement aux questions les plus fr�
 ## Droit des assurances et marchés publics
 
 - [Étudier l’assurabilité des collectivités dans les marchés publics](https://victortravers79-hash.github.io/cv-interactif/realisations/memoire-assurabilite-collectivites/) — Master droit des assurances · 2023
+- [Mesurer le coût réel du contrat d’assurance d’un Département](https://victortravers79-hash.github.io/cv-interactif/realisations/etude-contrat-assurance-departement-deux-sevres/) — Analyse de sinistralité · Département des Deux-Sèvres (2021)
 
 ## Innovation, projets et engagement
 

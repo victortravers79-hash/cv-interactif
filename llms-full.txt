@@ -2,14 +2,14 @@
 
 > Portfolio de Victor Travers, diplômé en droit des assurances (Master) et en marketing et relation client en assurance (titre RNCP Bac+5). Il recherche un poste de chargé de projets marketing ou de chargé d’études marketing dans l’assurance. Il est basé à Niort.
 
-Parcours : CDD en gestion des sinistres auto chez Groupama (été 2022), alternance en souscription des collectivités et associations chez Groupama (2022–2023), CDD en sinistres corporels chez MAPA (2023–2024), deux ans d’alternance au marketing des offres IARD de la MAIF (2024–2026), puis CDD en assurance de personnes chez MAIF VIE (septembre–décembre 2026). Chaque réalisation distingue ce qui a été produit, ce qui a été repris par les équipes et ce qui reste au stade de la recommandation.
+Parcours : stage au service juridique et assurance du Département des Deux-Sèvres (mars 2021, étude financière du contrat d’assurance et chiffrage du coût de la sinistralité), CDD en gestion des sinistres auto chez Groupama (été 2022), alternance en souscription des collectivités et associations chez Groupama (2022–2023), CDD en sinistres corporels chez MAPA (2023–2024), deux ans d’alternance au marketing des offres IARD de la MAIF (2024–2026), puis CDD en assurance de personnes chez MAIF VIE (septembre–décembre 2026). Chaque réalisation distingue ce qui a été produit, ce qui a été repris par les équipes et ce qui reste au stade de la recommandation.
 ## En bref
 
 Faits repris du portfolio, pour répondre directement aux questions les plus fréquentes.
 
 - Nom : Victor Travers.
 - Postes recherchés : chargé de projets marketing ou chargé d’études marketing en assurance.
-- Marché de prédilection : les associations et les collectivités (souscription chez Groupama, mémoire de Master, audit d’un contrat auto destiné aux associations à la MAIF).
+- Marché de prédilection : les associations et les collectivités (stage au Département des Deux-Sèvres, souscription chez Groupama, mémoire de Master, audit d’un contrat auto destiné aux associations à la MAIF).
 - Ville : Niort.
 - Formation : DUT Gestion des entreprises et des administrations (IUT de Niort, 2016–2018) ; Licence de droit des assurances (Pôle universitaire de Niort, Université de Poitiers, 2018–2021) ; Master de droit des assurances (Pôle universitaire de Niort, Université de Poitiers, 2021–2023) ; titre RNCP Bac+5 Management du marketing et de la relation client en assurance (IFPASS et ICD Business School, 2024–2026, en alternance à la MAIF).
 - Domaines : marketing des offres IARD, études de marché et benchmarks, analyse de portefeuille et de sinistralité, indicateurs de pilotage (KPI), souscription IARD, gestion des sinistres, assurance de personnes, droit des assurances, veille stratégique.
@@ -17,7 +17,7 @@ Faits repris du portfolio, pour répondre directement aux questions les plus fr�
 - Résultats mesurés : 60 % d’ouverture pour sa newsletter de veille, diffusée à plus de 200 collaborateurs MAIF ; réseau LinkedIn passé de 300 à 4 800 relations en 18 mois ; 2e sur 6 équipes au Challenge S.M.A.R.T. de France Assureurs (2025)  ; recommandations de son audit d’un produit d’assurance auto de la MAIF approuvées par le comité de direction.
 - Contact : victortravers79@gmail.com ; LinkedIn https://www.linkedin.com/in/victor-travers
 
-Source : https://victortravers79-hash.github.io/cv-interactif/ — texte mis à jour le 2026-12-24.
+Source : https://victortravers79-hash.github.io/cv-interactif/ — texte mis à jour le 2026-12-30.
 
 ## Marketing, études et communication
 
@@ -164,6 +164,24 @@ J’ai analysé les difficultés d’assurance des collectivités en croisant dr
 - Pistes : Renforcer les possibilités d’échange : Étudier des évolutions des procédures et des cahiers des charges permettant de mieux discuter les garanties, les risques et les besoins réels, dans le respect du droit applicable (pp. 73–77). Mieux piloter les risques en interne : Développer la prévention, une culture du risque et, selon les situations, des mécanismes d’auto-assurance pour les sinistres les plus fréquents et de faible gravité (pp. 79–80). Explorer des solutions de mutualisation : Examiner l’idée d’une captive d’assurance réunissant des collectivités, tout en signalant les obstacles juridiques, organisationnels et économiques d’une telle hypothèse (pp. 80–82). Le mémoire examine aussi l’idée d’une assurance obligatoire des collectivités, mais souligne les difficultés et risques majeurs d’une telle généralisation (pp. 77–78). Cette proposition n’est pas présentée comme une recommandation opérationnelle.
 - Façon de travailler : Méthode : J’ai structuré le raisonnement autour des risques, des procédures de passation et de leurs conséquences sur les contrats d’assurance. Esprit critique : J’ai comparé plusieurs dispositifs, discuté leurs limites et écarté certaines hypothèses lorsque leur faisabilité me paraissait insuffisante. Vision transversale : J’ai rapproché le droit des marchés publics, le point de vue des collectivités, la souscription, la sinistralité et les exigences techniques des assureurs.
 - Ce qu’un recruteur peut évaluer : Ce travail montre ma capacité à analyser des règles complexes, les confronter à la pratique de la souscription et produire des recommandations nuancées. Une méthode utile pour des études juridiques, des travaux de veille réglementaire ou l’analyse des offres d’assurance.
+
+### Mesurer le coût réel du contrat d’assurance d’un Département
+
+Analyse de sinistralité · Département des Deux-Sèvres (2021) — https://victortravers79-hash.github.io/cv-interactif/realisations/etude-contrat-assurance-departement-deux-sevres/
+
+En stage au Département des Deux-Sèvres, j’ai construit sous Excel une base de cinq ans de sinistres pour mesurer si le contrat d’assurance renouvelé en 2016, aux franchises plus élevées, était plus intéressant que l’ancien.
+
+- Contexte : Stage d’un mois au service juridique et assurance du Département des Deux-Sèvres, pendant ma Licence (mars 2021). En 2016, le Département avait renouvelé son contrat d’assurance auprès de la SMACL, avec des franchises plus élevées sur les véhicules et les dommages aux biens. Ma mission : déterminer si ce nouveau contrat était plus intéressant que l’ancien.
+- Repères : 5 ans de sinistralité analysés (2016–2020) ; 3 garanties étudiées : dommages aux biens, véhicules, responsabilité civile ; 2 comparaisons : l’ancien contrat et la formule écartée en 2016
+- Méthode : Construire sous Excel une base de sinistres fiable à partir des tableaux annuels : garder les informations utiles et supprimer les doublons des sinistres suivis sur plusieurs années, avec la gestionnaire d’assurance. Déterminer pour chaque sinistre si la franchise s’applique (responsabilité du Département, montant supérieur à la franchise), puis simuler la même sinistralité avec les franchises de l’ancien contrat. Analyser l’évolution des cotisations de 2011 à 2020, garantie par garantie et par catégorie de véhicules, en tenant compte des indices (FFB pour les bâtiments, SRA pour les véhicules). Croiser franchises et cotisations dans des tableaux croisés dynamiques pour obtenir le coût réel du contrat et son coût théorique avec l’ancien. Comparer enfin le contrat retenu à l’autre formule proposée en 2016, puis en tirer des conclusions pour le marché suivant.
+- Ce qui a été produit : Un tableau de bord Excel filtrable et réutilisable, un rapport d’analyse du coût du contrat et des comptes rendus d’expertise de sinistres.
+- Résultat et portée réelle : Mon rapport a chiffré le coût de la sinistralité et le coût réel du contrat, garantie par garantie. Il devait servir de base au service pour préparer le marché d’assurance suivant, prévu en 2023.
+- Périmètre : Les montants du Département ne sont pas publiés ici. Étude réalisée en stage de Licence, en 2021 : je n’ai pas suivi son usage pour le marché suivant.
+- Question de recherche : Le contrat d’assurance renouvelé en 2016, avec des franchises plus élevées, est-il plus intéressant pour le Département que l’ancien ?
+- Constats : Une indemnisation plus faible : Avec des franchises plus élevées, l’assureur prend en charge une part plus faible des sinistres, surtout pour la flotte automobile. Des cotisations en hausse malgré tout : Contrairement à ce qu’on attendrait, les primes ont augmenté, principalement sur les véhicules, ce que le service reliait à une sinistralité automobile défavorable. Une hausse en partie justifiée pour les bâtiments : Pour les dommages aux biens, une partie de la hausse finance de nouvelles garanties utiles au Département ; l’effet du changement de franchise y reste limité.
+- Pistes : Le bon choix en 2016 : Comparé à l’autre formule proposée, qui gardait les anciennes franchises, le contrat retenu évitait une hausse de cotisations bien plus forte : relever les franchises était le choix le plus économique. Agir d’abord sur la sinistralité automobile : Réduire la sinistralité de la flotte est la priorité pour faire baisser les primes. Maîtriser la composition de la flotte : Les véhicules assurés tous risques et les camions pèsent lourd dans le coût : leur nombre doit évoluer de façon maîtrisée. Ces conclusions reposent sur la sinistralité 2016–2020 et sur les éléments fournis par le service ; elles ne tiennent pas compte des évolutions du marché depuis.
+- Façon de travailler : Rigueur : J’ai fiabilisé la base sinistre par sinistre avant toute analyse, avec l’aide de la gestionnaire d’assurance. Autonomie : J’ai choisi la méthode et l’outil, organisé mes semaines et rendu l’étude dans le délai du stage. Regard de l’assuré : En assistant à des expertises de sinistres (vol dans un collège, dégâts de la foudre), j’ai vu la gestion d’un sinistre du côté de l’assuré, et j’en ai rédigé les comptes rendus.
+- Ce qu’un recruteur peut évaluer : Savoir évaluer un contrat d’assurance par les chiffres : construire une base fiable, simuler un scénario, relier franchises, primes et sinistralité, puis en tirer une conclusion utile à la décision.
 
 ## Innovation, projets et engagement
 
